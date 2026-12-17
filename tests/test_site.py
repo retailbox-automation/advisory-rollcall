@@ -13,6 +13,20 @@ ROOT = Path(__file__).resolve().parent.parent
 BUILD_SCRIPT = ROOT / "scripts" / "build_site.py"
 
 
+def _recording_event_count(recording: Path) -> int:
+    return sum(1 for line in recording.read_text(encoding="utf-8").splitlines() if line.strip())
+
+
+def _recording_type_count(recording: Path, event_type: str) -> int:
+    import json
+
+    count = 0
+    for line in recording.read_text(encoding="utf-8").splitlines():
+        if line.strip() and json.loads(line).get("type") == event_type:
+            count += 1
+    return count
+
+
 def _load_build_module():
     spec = importlib.util.spec_from_file_location("build_site", BUILD_SCRIPT)
     assert spec is not None and spec.loader is not None
@@ -129,18 +143,23 @@ def test_static_replay_js_replays_recording(built_site: Path) -> None:
     assert data["latest"] == {"run_id": None}
     assert data["started"]["mode"] == "replay"
     assert isinstance(data["started"]["run_id"], str) and data["started"]["run_id"]
-    assert data["count"] == 780
-    assert data["extra"] == 780
+    expected = _recording_event_count(built_site / "replay" / "demo-run.jsonl")
+    assert data["count"] == expected
+    assert data["extra"] == expected
     assert data["last"]["type"] == "done"
     assert data["last"]["replayed"] is True
-    assert data["last"]["seq"] == 779
+    assert data["last"]["seq"] == expected - 1
     snap = data["snapshot"]
     assert snap["status"] == "done"
     assert snap["mode"] == "replay"
     assert len(snap["facts"]) == 70
-    assert len(snap["rollups"]) == 63
+    assert len(snap["rollups"]) == _recording_type_count(
+        built_site / "replay" / "demo-run.jsonl", "rollup"
+    )
     assert len(snap["emails"]) == 31
-    assert snap["calls"]["count"] == 123
+    assert snap["calls"]["count"] == _recording_type_count(
+        built_site / "replay" / "demo-run.jsonl", "call"
+    )
     assert data["missing"] == 404
     assert data["closed"] == 2
 
@@ -190,4 +209,5 @@ def test_static_replay_js_speed_zero_from_page_url(built_site: Path) -> None:
     import json
 
     data = json.loads(result.stdout)
-    assert data["count"] == 780
+    expected = _recording_event_count(built_site / "replay" / "demo-run.jsonl")
+    assert data["count"] == expected
