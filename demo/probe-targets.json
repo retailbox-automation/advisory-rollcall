@@ -1,0 +1,15 @@
+{
+  "n8n-a.harborpine.test": {
+    "url": "http://127.0.0.1:5671"
+  },
+  "n8n-b.harborpine.test": {
+    "url": "http://127.0.0.1:5672",
+    "email_env": "ROLLCALL_N8N_B_EMAIL",
+    "password_env": "ROLLCALL_N8N_B_PASSWORD"
+  },
+  "n8n-c.harborpine.test": {
+    "url": "http://127.0.0.1:5673",
+    "email_env": "ROLLCALL_N8N_C_EMAIL",
+    "password_env": "ROLLCALL_N8N_C_PASSWORD"
+  }
+}
