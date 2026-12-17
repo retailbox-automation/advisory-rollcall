@@ -293,9 +293,21 @@ Each verdict carries `reasons` that cite the fact/condition used.
 - Refuse (raise `ProbeNotAllowed`) when the host is not in the allow-list (`demo/probe-targets.json`:
   `{"n8n-a.harborpine.test": "http://<host>:5671", ...}`). This is a hard rule: Rollcall never probes a host
   the agency has not listed as its own.
-- `GET {base}/rest/settings` (no auth) → `data.userManagement.showSetupOnFirstLoad` = owner_setup_pending.
-- `GET {base}/` → collect `/assets/*.js` URLs; fetch up to 25 (size cap 3 MB each) and find the version string
-  (pattern documented in the code; verify against a real container). Return the first match with a 60-char snippet.
+- n8n does NOT reveal its version to anonymous visitors (verified on 2.8.3: not in `/rest/settings`, not in the
+  public JS assets). Rollcall therefore uses what an owner has, in this order:
+  1. `GET {base}/rest/settings` (no auth) → `data.userManagement.showSetupOnFirstLoad` = `owner_setup_pending`
+     (true = the owner account was never created; anyone who reaches the URL can claim it).
+  2. `GET {base}/metrics` (Prometheus, present when the owner set `N8N_METRICS=true`) → line
+     `n8n_version_info{version="v2.8.3",major="2",minor="8",patch="3"} 1` → version `2.8.3`, method `"metrics"`.
+  3. If the allow-list entry has credentials (env var names, never values in files):
+     `POST {base}/rest/login` `{"emailOrLdapLoginId": email, "password": pw}` → cookie →
+     `GET {base}/rest/settings` → `data.versionCli`, method `"owner_login"`.
+  4. Nothing worked → version None, method `"none"`, error explains what to enable.
+- `ProbeResult(host, version, method, owner_setup_pending, evidence_url, snippet, error)`.
+- Allow-list file `demo/probe-targets.json`:
+  `{"n8n-a.harborpine.test": {"url": "http://127.0.0.1:5671"}, "n8n-b.harborpine.test": {"url": "...",
+  "email_env": "ROLLCALL_N8N_B_EMAIL", "password_env": "ROLLCALL_N8N_B_PASSWORD"}, ...}`.
+- Timeouts 5 s per request, no redirects to other hosts, response size cap 2 MB.
 
 ## `emails.py`
 One LLM call per client with ≥1 AFFECTED or CHECK_VERSION verdict. Plain English, ≤ 180 words, what happened,
