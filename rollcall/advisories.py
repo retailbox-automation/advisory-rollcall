@@ -8,6 +8,7 @@ then to the committed snapshot, and is reported in ``FeedResult.errors``.
 
 from __future__ import annotations
 
+import asyncio
 import json
 import os
 from dataclasses import dataclass, field
@@ -90,6 +91,24 @@ def _resolve(product: str | Product) -> Product:
     return found
 
 
+def _fetch_url(prod: Product) -> str:
+    return (
+        f"{GITHUB_API}/repos/{prod.repo}/security-advisories"
+        "?state=published&per_page=100&sort=published&direction=desc"
+    )
+
+
+def _fetch_headers(token: str | None) -> dict[str, str]:
+    token = token or os.environ.get("GITHUB_TOKEN")
+    headers = {
+        "Accept": "application/vnd.github+json",
+        "X-GitHub-Api-Version": "2022-11-28",
+    }
+    if token:
+        headers["Authorization"] = f"Bearer {token}"
+    return headers
+
+
 def fetch_product(
     product: str | Product,
     *,
@@ -99,23 +118,35 @@ def fetch_product(
 ) -> list[Advisory]:
     """Fetch the published repository security advisories for one product from the GitHub API."""
     prod = _resolve(product)
-    token = token or os.environ.get("GITHUB_TOKEN")
-    headers = {
-        "Accept": "application/vnd.github+json",
-        "X-GitHub-Api-Version": "2022-11-28",
-    }
-    if token:
-        headers["Authorization"] = f"Bearer {token}"
-    url = (
-        f"{GITHUB_API}/repos/{prod.repo}/security-advisories"
-        "?state=published&per_page=100&sort=published&direction=desc"
-    )
+    headers = _fetch_headers(token)
+    url = _fetch_url(prod)
     if client is not None:
         response = client.get(url, headers=headers)
         response.raise_for_status()
         return _to_advisories(response.json(), prod.key)
     with httpx.Client(timeout=timeout) as own:
         response = own.get(url, headers=headers)
+        response.raise_for_status()
+        return _to_advisories(response.json(), prod.key)
+
+
+async def fetch_product_async(
+    product: str | Product,
+    *,
+    token: str | None = None,
+    client: httpx.AsyncClient | None = None,
+    timeout: float = 20,
+) -> list[Advisory]:
+    """Async twin of ``fetch_product`` for one product from the GitHub API."""
+    prod = _resolve(product)
+    headers = _fetch_headers(token)
+    url = _fetch_url(prod)
+    if client is not None:
+        response = await client.get(url, headers=headers)
+        response.raise_for_status()
+        return _to_advisories(response.json(), prod.key)
+    async with httpx.AsyncClient(timeout=timeout) as own:
+        response = await own.get(url, headers=headers)
         response.raise_for_status()
         return _to_advisories(response.json(), prod.key)
 
@@ -144,6 +175,77 @@ def _write_cache(path: Path, advisories: list[Advisory]) -> None:
     path.write_text(json.dumps(payload, indent=1), encoding="utf-8")
 
 
+def _apply_live_outcome(
+    result: FeedResult,
+    prod: Product,
+    outcome: list[Advisory] | Exception,
+    *,
+    since: date | None,
+    cache_dir: Path,
+    snapshot_dir: str | Path,
+) -> None:
+    """Record one product's live fetch outcome (or its error fallback) into ``result``."""
+    if not isinstance(outcome, Exception):
+        _write_cache(cache_dir / f"{prod.key}.json", outcome)
+        result.advisories.extend(_since(outcome, since))
+        result.sources[prod.key] = "live"
+        return
+
+    reason = f"{prod.key}: live fetch failed ({outcome})"
+    cache_path = cache_dir / f"{prod.key}.json"
+    if cache_path.exists():
+        try:
+            advisories = _load_cache(cache_path)
+            result.advisories.extend(_since(advisories, since))
+            result.sources[prod.key] = "cache"
+            result.errors.append(f"{reason}; using cache")
+        except (OSError, json.JSONDecodeError, ValidationError) as cache_exc:
+            result.errors.append(f"{reason}; cache unreadable ({cache_exc})")
+            result.sources[prod.key] = "error"
+        result.stale = True
+        return
+    try:
+        advisories = load_snapshot(prod.key, dir=str(snapshot_dir))
+        result.advisories.extend(_since(advisories, since))
+        result.sources[prod.key] = "snapshot"
+        result.errors.append(f"{reason}; using snapshot")
+    except (OSError, json.JSONDecodeError, ValidationError) as snap_exc:
+        result.errors.append(f"{reason}; snapshot unavailable ({snap_exc})")
+        result.sources[prod.key] = "error"
+    result.stale = True
+
+
+def _apply_snapshot(
+    result: FeedResult,
+    prod: Product,
+    *,
+    since: date | None,
+    snapshot_dir: str | Path,
+) -> None:
+    try:
+        advisories = load_snapshot(prod.key, dir=str(snapshot_dir))
+    except (OSError, json.JSONDecodeError, ValidationError) as exc:
+        result.errors.append(f"{prod.key}: snapshot unavailable ({exc})")
+        result.sources[prod.key] = "error"
+        return
+    result.advisories.extend(_since(advisories, since))
+    result.sources[prod.key] = "snapshot"
+
+
+def _resolve_all(
+    products: Iterable[str | Product], result: FeedResult
+) -> list[tuple[Product | None, str | None]]:
+    """Resolve product keys in order; unknown keys are reported in ``result`` and kept as placeholders."""
+    entries: list[tuple[Product | None, str | None]] = []
+    for product in products:
+        try:
+            entries.append((_resolve(product), None))
+        except KeyError as exc:
+            result.stale = True
+            entries.append((None, str(exc)))
+    return entries
+
+
 def get_advisories(
     products: Iterable[str | Product],
     *,
@@ -162,51 +264,86 @@ def get_advisories(
     """
     result = FeedResult()
     cache_dir = Path(cache_dir)
-    for product in products:
-        try:
-            prod = _resolve(product)
-        except KeyError as exc:
-            result.stale = True
-            result.errors.append(str(exc))
+    entries = _resolve_all(products, result)
+    for prod, resolve_error in entries:
+        if prod is None:
+            result.errors.append(resolve_error or "unknown product")
             continue
         if mode == "snapshot":
-            try:
-                advisories = load_snapshot(prod.key, dir=str(snapshot_dir))
-            except (OSError, json.JSONDecodeError, ValidationError) as exc:
-                result.errors.append(f"{prod.key}: snapshot unavailable ({exc})")
-                result.sources[prod.key] = "error"
-                continue
-            result.advisories.extend(_since(advisories, since))
-            result.sources[prod.key] = "snapshot"
+            _apply_snapshot(result, prod, since=since, snapshot_dir=snapshot_dir)
             continue
 
         # live mode
         try:
-            advisories = fetch_product(prod, token=token, client=client)
-            _write_cache(cache_dir / f"{prod.key}.json", advisories)
-            result.advisories.extend(_since(advisories, since))
-            result.sources[prod.key] = "live"
+            outcome: list[Advisory] | Exception = fetch_product(prod, token=token, client=client)
         except Exception as exc:  # noqa: BLE001 - one bad product must not break the feed
-            reason = f"{prod.key}: live fetch failed ({exc})"
-            cache_path = cache_dir / f"{prod.key}.json"
-            if cache_path.exists():
-                try:
-                    advisories = _load_cache(cache_path)
-                    result.advisories.extend(_since(advisories, since))
-                    result.sources[prod.key] = "cache"
-                    result.errors.append(f"{reason}; using cache")
-                except (OSError, json.JSONDecodeError, ValidationError) as cache_exc:
-                    result.errors.append(f"{reason}; cache unreadable ({cache_exc})")
-                    result.sources[prod.key] = "error"
-                result.stale = True
-                continue
-            try:
-                advisories = load_snapshot(prod.key, dir=str(snapshot_dir))
-                result.advisories.extend(_since(advisories, since))
-                result.sources[prod.key] = "snapshot"
-                result.errors.append(f"{reason}; using snapshot")
-            except (OSError, json.JSONDecodeError, ValidationError) as snap_exc:
-                result.errors.append(f"{reason}; snapshot unavailable ({snap_exc})")
-                result.sources[prod.key] = "error"
-            result.stale = True
+            outcome = exc
+        _apply_live_outcome(
+            result, prod, outcome, since=since, cache_dir=cache_dir, snapshot_dir=snapshot_dir
+        )
+    return result
+
+
+async def get_advisories_async(
+    products: Iterable[str | Product],
+    *,
+    since: date | None = None,
+    mode: str = "live",
+    cache_dir: str | Path = "data/cache",
+    snapshot_dir: str | Path = "data/advisories-snapshot",
+    token: str | None = None,
+    client: httpx.AsyncClient | None = None,
+) -> FeedResult:
+    """Async twin of ``get_advisories``; live mode fetches all products concurrently.
+
+    Uses one shared ``httpx.AsyncClient`` (created here when ``client`` is None) and
+    ``asyncio.gather`` so total wall time is the slowest product, not the sum. Per-product
+    fallback and ``stale``/``errors``/``sources`` semantics match ``get_advisories``.
+    """
+    if mode != "live":
+        return get_advisories(
+            products,
+            since=since,
+            mode=mode,
+            cache_dir=cache_dir,
+            snapshot_dir=snapshot_dir,
+            token=token,
+        )
+
+    result = FeedResult()
+    cache_dir = Path(cache_dir)
+    entries = _resolve_all(products, result)
+    resolved = [prod for prod, _ in entries if prod is not None]
+    if not resolved:
+        for _prod, resolve_error in entries:
+            result.errors.append(resolve_error or "unknown product")
+        return result
+
+    async def fetch_one(
+        prod: Product, http_client: httpx.AsyncClient
+    ) -> list[Advisory] | Exception:
+        try:
+            return await fetch_product_async(prod, token=token, client=http_client)
+        except Exception as exc:  # noqa: BLE001 - one bad product must not break the feed
+            return exc
+
+    if client is not None:
+        outcomes = await asyncio.gather(*(fetch_one(prod, client) for prod in resolved))
+    else:
+        async with httpx.AsyncClient(timeout=20) as shared:
+            outcomes = await asyncio.gather(*(fetch_one(prod, shared) for prod in resolved))
+
+    outcome_iter = iter(outcomes)
+    for prod, resolve_error in entries:
+        if prod is None:
+            result.errors.append(resolve_error or "unknown product")
+            continue
+        _apply_live_outcome(
+            result,
+            prod,
+            next(outcome_iter),
+            since=since,
+            cache_dir=cache_dir,
+            snapshot_dir=snapshot_dir,
+        )
     return result

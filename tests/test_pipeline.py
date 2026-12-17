@@ -272,18 +272,21 @@ async def test_pipeline_end_to_end(tmp_path):
 
     types = [event["type"] for event in events]
 
-    # --- event order: agency < advisories < facts < conditions < verdicts < probe < emails < done ---
+    # --- event order: agency first; advisories and facts may interleave, both before conditions;
+    #     conditions < verdicts < probe < emails < done ---
     assert types[0] == "agency"
-    assert types[1] == "advisories"
     assert types[-1] == "done"
-    assert types.index("advisories") < types.index("fact")
+    advisories_index = types.index("advisories")
+    # Advisories and extraction run concurrently: either may come first, but both finish
+    # before conditions are read.
+    assert advisories_index < types.index("condition")
     assert max(i for i, t in enumerate(types) if t == "fact") < types.index("condition")
     assert max(i for i, t in enumerate(types) if t == "condition") < types.index("verdict")
     assert types.index("probe") < max(i for i, t in enumerate(types) if t == "verdict")
     assert max(i for i, t in enumerate(types) if t == "verdict") < types.index("email")
     assert max(i for i, t in enumerate(types) if t == "email") < types.index("done")
 
-    # --- agency event: ids, names and doc ids before advisories ---
+    # --- agency event: ids, names and doc ids ---
     agency_event = events[0]
     assert [c["client_id"] for c in agency_event["clients"]] == ["c101", "c102", "c103"]
     assert [c["name"] for c in agency_event["clients"]] == [
@@ -295,7 +298,7 @@ async def test_pipeline_end_to_end(tmp_path):
     assert agency_event["clients"][1]["docs"] == ["2026-11-05_notes.txt"]
 
     # --- advisories event ---
-    advisories_event = events[1]
+    advisories_event = next(e for e in events if e["type"] == "advisories")
     assert advisories_event["count"] == 3  # two n8n + one flowise
     assert advisories_event["stale"] is False
     assert advisories_event["source"]["n8n"] == "snapshot"
@@ -396,6 +399,16 @@ async def test_pipeline_end_to_end(tmp_path):
     assert last_provisional < first_final
     # Provisional rollups arrive as soon as extraction finishes, before conditions are read.
     assert last_provisional < types.index("condition")
+    # A provisional rollup waits for both the client's facts and the advisories.
+    for i, event in enumerate(events):
+        if event["type"] == "rollup" and event.get("provisional") is True:
+            client_id = event["client"]["client_id"]
+            assert i > advisories_index
+            assert i > max(
+                j
+                for j, fact_event in enumerate(events)
+                if fact_event["type"] == "fact" and fact_event["client_id"] == client_id
+            )
     first_rollup_index = first_final
     assert max(i for i, t in enumerate(types) if t == "verdict" and i < types.index("probe")) < first_rollup_index
     assert first_rollup_index < types.index("probe")
@@ -604,4 +617,87 @@ async def test_pipeline_retries_extraction_and_conditions_once(tmp_path):
     assert len([e for e in events if e["type"] == "condition"]) == 1
     assert summary.errors == 0
     assert summary.status_counts["AFFECTED"] == 1
+    store.close()
+
+
+async def test_pipeline_emits_facts_before_slow_advisories(tmp_path, monkeypatch):
+    """Extraction starts right after the agency event; slow advisories arrive after the facts."""
+    import asyncio
+
+    import rollcall.pipeline as pipeline_module
+    from rollcall.nexus import FakeNexus
+
+    agency = write_agency(tmp_path)
+    snapshot = write_snapshot(tmp_path)
+    allowlist = tmp_path / "probe-targets.json"
+    allowlist.write_text(json.dumps({}), encoding="utf-8")
+
+    real_get_advisories_async = pipeline_module.get_advisories_async
+
+    async def slow_advisories(*args, **kwargs):
+        await asyncio.sleep(0.1)
+        return await real_get_advisories_async(*args, **kwargs)
+
+    monkeypatch.setattr(pipeline_module, "get_advisories_async", slow_advisories)
+
+    events: list[dict] = []
+    nexus = FakeNexus(fake_handler)
+    store = Store(":memory:")
+    cfg = RunConfig(
+        agency_dir=agency,
+        products=["n8n", "flowise"],
+        since=None,
+        advisories_mode="snapshot",
+        snapshot_dir=snapshot,
+        allowlist_path=allowlist,
+        concurrency=4,
+        nexus=nexus,
+        store=store,
+        run_id="run-slow-advisories",
+    )
+    summary = await run(cfg, events.append)
+
+    types = [event["type"] for event in events]
+    advisories_index = types.index("advisories")
+    fact_indices = [i for i, t in enumerate(types) if t == "fact"]
+
+    assert types[0] == "agency"
+    assert len(fact_indices) == 2
+    # Facts are emitted while the advisory fetch is still in flight.
+    assert max(fact_indices) < advisories_index
+    assert types.index("condition") > advisories_index
+
+    provisional = [
+        (i, event)
+        for i, event in enumerate(events)
+        if event["type"] == "rollup" and event.get("provisional") is True
+    ]
+    assert sorted(event["client"]["client_id"] for _, event in provisional) == ["c101", "c102"]
+    # Provisional rollups for clients that finished before advisories arrive right after them.
+    assert all(i > advisories_index for i, _ in provisional)
+    assert all(i < types.index("condition") for i, _ in provisional)
+    c101_provisional = next(
+        event["client"] for _, event in provisional if event["client"]["client_id"] == "c101"
+    )
+    assert c101_provisional["status"] == "AFFECTED"
+    assert c101_provisional["products"][0]["exploitability"] == "UNKNOWN"
+
+    # Final counts are unchanged by the concurrency change (no allow-listed host to probe).
+    assert summary.facts == 2
+    assert summary.status_counts == {
+        "AFFECTED": 2,
+        "CHECK_VERSION": 2,
+        "NOT_AFFECTED": 0,
+        "VENDOR_MANAGED": 0,
+    }
+    assert summary.clients_by_status == {
+        "AFFECTED": 1,
+        "CHECK_VERSION": 1,
+        "NOT_AFFECTED": 1,
+        "VENDOR_MANAGED": 0,
+    }
+    assert summary.emails == 2
+    assert summary.errors == 1
+    assert events[-1]["type"] == "done"
+    assert {r.client_id for r in summary.rollups} == {"c101", "c102", "c103"}
     store.close()

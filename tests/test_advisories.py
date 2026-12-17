@@ -1,12 +1,20 @@
 """Advisories tests — offline only (snapshot files and httpx.MockTransport)."""
 
+import asyncio
 import json
+import time
 from datetime import date
 from pathlib import Path
 
 import httpx
 
-from rollcall.advisories import fetch_product, get_advisories, load_snapshot
+from rollcall.advisories import (
+    fetch_product,
+    fetch_product_async,
+    get_advisories,
+    get_advisories_async,
+    load_snapshot,
+)
 from rollcall.catalog import PRODUCTS
 from rollcall.models import Advisory
 from rollcall.versions import check
@@ -228,3 +236,58 @@ def test_unknown_product_reported_not_raised(tmp_path):
     assert result.stale is True
     assert result.errors
     assert result.advisories == []
+
+
+# --- async concurrent fetch ----------------------------------------------------
+
+
+async def test_async_live_fetch_maps_fields():
+    async def handler(request: httpx.Request) -> httpx.Response:
+        return _ok_handler(request)
+
+    async with httpx.AsyncClient(transport=httpx.MockTransport(handler)) as client:
+        advisories = await fetch_product_async("n8n", client=client)
+    assert [a.ghsa_id for a in advisories] == ["GHSA-test-0001-aaaa", "GHSA-test-0002-bbbb"]
+
+
+async def test_get_advisories_async_fetches_concurrently(tmp_path):
+    async def slow_handler(request: httpx.Request) -> httpx.Response:
+        await asyncio.sleep(0.15)
+        return httpx.Response(200, json=[])
+
+    products = ["n8n", "flowise", "directus", "nocodb"]
+    async with httpx.AsyncClient(transport=httpx.MockTransport(slow_handler)) as client:
+        started = time.monotonic()
+        result = await get_advisories_async(
+            products, since=None, mode="live", cache_dir=tmp_path, client=client
+        )
+        elapsed = time.monotonic() - started
+
+    assert result.stale is False
+    assert result.errors == []
+    assert result.sources == {product: "live" for product in products}
+    assert all((tmp_path / f"{product}.json").exists() for product in products)
+    # Sequential would take 4 * 0.15 = 0.6 s; concurrent takes about one delay.
+    assert elapsed >= 0.13
+    assert elapsed < 0.4
+
+
+async def test_get_advisories_async_keeps_fallback_semantics(tmp_path):
+    async def handler(request: httpx.Request) -> httpx.Response:
+        if "/n8n-io/n8n/" in request.url.path:
+            return httpx.Response(403, json={"message": "API rate limit exceeded"})
+        return httpx.Response(200, json=[])
+
+    async with httpx.AsyncClient(transport=httpx.MockTransport(handler)) as client:
+        result = await get_advisories_async(
+            ["n8n", "flowise"],
+            since=None,
+            mode="live",
+            cache_dir=tmp_path,
+            snapshot_dir=SNAPSHOT_DIR,
+            client=client,
+        )
+    assert result.stale is True
+    assert result.sources == {"n8n": "snapshot", "flowise": "live"}
+    assert any("n8n" in e and "403" in e and "snapshot" in e for e in result.errors)
+    assert len(result.advisories) == len(load_snapshot("n8n", dir=str(SNAPSHOT_DIR)))

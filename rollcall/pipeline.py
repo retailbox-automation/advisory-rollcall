@@ -3,8 +3,10 @@
 ``run(cfg, emit)`` executes the whole Rollcall run in order:
 
 1. load the agency's clients;
-2. fetch advisories (snapshot or live, since ``cfg.since``);
-3. extract the stack for every client concurrently (one Nexus call each);
+2. fetch advisories (snapshot or live, since ``cfg.since``) concurrently with step 3;
+3. extract the stack for every client concurrently (one Nexus call each), emitting ``fact``
+   events as they come and provisional rollups once both the client's facts and the
+   advisories are available;
 4. read conditions for advisories of products that appear in at least one verified fact;
 5. decide verdicts for every (verified fact x advisory of that product);
 6. probe CHECK_VERSION rows whose host is on the allow-list, update the fact and re-decide;
@@ -28,7 +30,7 @@ from typing import Any, Callable
 
 import httpx
 
-from .advisories import FeedResult, get_advisories
+from .advisories import FeedResult, get_advisories_async
 from .agency import load_agency
 from .catalog import PRODUCTS
 from .conditions import get_conditions
@@ -320,35 +322,77 @@ async def run(cfg: RunConfig, emit: Emit) -> RunSummary:
             },
         )
 
-        # 2. Fetch advisories.
-        feed: FeedResult = get_advisories(
-            cfg.products or list(PRODUCTS.keys()),
-            since=cfg.since,
-            mode=cfg.advisories_mode,
-            cache_dir=cfg.cache_dir,
-            snapshot_dir=cfg.snapshot_dir,
-        )
-        for advisory in feed.advisories:
-            store.save_advisory(advisory)
-        await _emit(
-            emit,
-            {
-                "type": "advisories",
-                "count": len(feed.advisories),
-                "stale": feed.stale,
-                "source": dict(feed.sources),
-                "errors": list(feed.errors),
-            },
-        )
-        for message in feed.errors:
-            await emit_error("advisories", message)
-
-        advisories: list[Advisory] = list(feed.advisories)
+        # 2. Fetch advisories concurrently with client extraction (step 3).
+        advisories: list[Advisory] = []
         adv_by_product: dict[str, list[Advisory]] = defaultdict(list)
         adv_by_id: dict[str, Advisory] = {}
-        for advisory in advisories:
-            adv_by_product[advisory.product].append(advisory)
-            adv_by_id[advisory.ghsa_id] = advisory
+        advisories_ready = False
+        pending_provisional: dict[str, tuple[Client, list[StackFact]]] = {}
+
+        async def emit_provisional(client: Client, client_facts: list[StackFact]) -> None:
+            # Provisional rollup: status is already final (it does not depend on conditions),
+            # only exploitability may change once the advisory conditions are read.
+            provisional_verdicts: list[Verdict] = []
+            for fact in client_facts:
+                if not fact.verified:
+                    continue
+                for advisory in adv_by_product.get(fact.product, []):
+                    provisional_verdicts.append(decide(fact, advisory, None))
+            for client_rollup in rollup(
+                provisional_verdicts, client_facts, [client], advisories=advisories
+            ):
+                await _emit(
+                    emit,
+                    {
+                        "type": "rollup",
+                        "client": client_rollup.model_dump(mode="json"),
+                        "provisional": True,
+                    },
+                )
+
+        async def maybe_emit_provisional(client: Client, client_facts: list[StackFact]) -> None:
+            # Wait for both the client's facts and the advisories before rolling up.
+            if not advisories_ready:
+                pending_provisional[client.client_id] = (client, client_facts)
+                return
+            await emit_provisional(client, client_facts)
+
+        async def fetch_advisories() -> None:
+            nonlocal feed, advisories_ready
+            feed = await get_advisories_async(
+                cfg.products or list(PRODUCTS.keys()),
+                since=cfg.since,
+                mode=cfg.advisories_mode,
+                cache_dir=cfg.cache_dir,
+                snapshot_dir=cfg.snapshot_dir,
+            )
+            for advisory in feed.advisories:
+                store.save_advisory(advisory)
+            await _emit(
+                emit,
+                {
+                    "type": "advisories",
+                    "count": len(feed.advisories),
+                    "stale": feed.stale,
+                    "source": dict(feed.sources),
+                    "errors": list(feed.errors),
+                },
+            )
+            for message in feed.errors:
+                await emit_error("advisories", message)
+
+            advisories.extend(feed.advisories)
+            for advisory in advisories:
+                adv_by_product[advisory.product].append(advisory)
+                adv_by_id[advisory.ghsa_id] = advisory
+            advisories_ready = True
+            # Clients extracted before the advisories arrived roll up right now.
+            pending = list(pending_provisional.values())
+            pending_provisional.clear()
+            for client, client_facts in pending:
+                await emit_provisional(client, client_facts)
+
+        advisories_task = asyncio.create_task(fetch_advisories())
 
         # 3. Extract every client concurrently. One failed extraction is retried once before
         # the error is emitted.
@@ -384,28 +428,13 @@ async def run(cfg: RunConfig, emit: Emit) -> RunSummary:
                         "fact": fact.model_dump(mode="json"),
                     },
                 )
-            # Provisional rollup: status is already final (it does not depend on conditions),
-            # only exploitability may change once the advisory conditions are read.
-            provisional_verdicts: list[Verdict] = []
-            for fact in client_facts:
-                if not fact.verified:
-                    continue
-                for advisory in adv_by_product.get(fact.product, []):
-                    provisional_verdicts.append(decide(fact, advisory, None))
-            for client_rollup in rollup(
-                provisional_verdicts, client_facts, [client], advisories=advisories
-            ):
-                await _emit(
-                    emit,
-                    {
-                        "type": "rollup",
-                        "client": client_rollup.model_dump(mode="json"),
-                        "provisional": True,
-                    },
-                )
+            await maybe_emit_provisional(client, client_facts)
             return client_facts
 
-        extracted = await asyncio.gather(*(extract_one(client) for client in clients))
+        extracted, _ = await asyncio.gather(
+            asyncio.gather(*(extract_one(client) for client in clients)),
+            advisories_task,
+        )
         facts: list[StackFact] = [fact for group in extracted for fact in group]
         fact_by_key: dict[tuple[str, str], StackFact] = {
             (fact.client_id, fact.product): fact for fact in facts if fact.verified
