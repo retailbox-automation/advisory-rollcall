@@ -130,6 +130,109 @@ async def test_metrics_absent_owner_login_returns_version_cli(monkeypatch):
     ]
 
 
+async def test_owner_login_sends_browser_id_on_login_and_settings(monkeypatch):
+    """n8n 2.41.5 only returns versionCli when browser-id matches the login's."""
+    monkeypatch.setenv("ROLLCALL_N8N_B_EMAIL", "owner-b@harborpine.test")
+    monkeypatch.setenv("ROLLCALL_N8N_B_PASSWORD", "s3cret-demo-pass-b")
+    login_browser_id: list[str | None] = []
+    settings_browser_ids: list[str | None] = []
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        if request.url.path == "/rest/settings":
+            browser_id = request.headers.get("browser-id")
+            if "n8n-auth" in request.headers.get("cookie", ""):
+                settings_browser_ids.append(browser_id)
+                # Real n8n omits versionCli when the browser-id header is missing.
+                if browser_id is None:
+                    return httpx.Response(
+                        200,
+                        json={"data": {"userManagement": {"showSetupOnFirstLoad": False}}},
+                    )
+                return httpx.Response(200, json=OWNER_SETTINGS)
+            return httpx.Response(200, json=READY_SETTINGS_ANON)
+        if request.url.path == "/metrics":
+            return httpx.Response(404, text="not found")
+        if request.url.path == "/rest/login" and request.method == "POST":
+            login_browser_id.append(request.headers.get("browser-id"))
+            return httpx.Response(
+                200,
+                json={"data": {"id": "u1"}},
+                headers={"set-cookie": "n8n-auth=session-token; Path=/"},
+            )
+        return httpx.Response(404)
+
+    async with make_client(handler) as client:
+        result = await probe_n8n(HOST_B, ALLOWLIST, client=client)
+
+    assert result.version == "2.41.5"
+    assert result.method == "owner_login"
+    assert result.error is None
+    assert login_browser_id == ["rollcall-probe"]
+    assert settings_browser_ids == ["rollcall-probe"]
+
+
+async def test_secure_auth_cookie_is_forwarded_over_http(monkeypatch):
+    """A Secure n8n-auth cookie must still be sent back over plain http."""
+    monkeypatch.setenv("ROLLCALL_N8N_B_EMAIL", "owner-b@harborpine.test")
+    monkeypatch.setenv("ROLLCALL_N8N_B_PASSWORD", "s3cret-demo-pass-b")
+    cookie_value = "secure-session-token-do-not-leak-123"
+    settings_cookies: list[str | None] = []
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        if request.url.path == "/rest/settings":
+            cookie_header = request.headers.get("cookie")
+            if cookie_header is not None:
+                settings_cookies.append(cookie_header)
+                if f"n8n-auth={cookie_value}" in cookie_header:
+                    return httpx.Response(200, json=OWNER_SETTINGS)
+                return httpx.Response(401, json={"message": "Unauthorized"})
+            return httpx.Response(200, json=READY_SETTINGS_ANON)
+        if request.url.path == "/metrics":
+            return httpx.Response(404, text="not found")
+        if request.url.path == "/rest/login" and request.method == "POST":
+            return httpx.Response(
+                200,
+                json={"data": {"id": "u1"}},
+                headers={
+                    "set-cookie": f"n8n-auth={cookie_value}; Path=/; HttpOnly; Secure"
+                },
+            )
+        return httpx.Response(404)
+
+    async with make_client(handler) as client:
+        result = await probe_n8n(HOST_B, ALLOWLIST, client=client)
+
+    assert result.version == "2.41.5"
+    assert result.method == "owner_login"
+    assert result.error is None
+    assert settings_cookies == [f"n8n-auth={cookie_value}"]
+    # The session cookie must never leak into the result.
+    for blob in (repr(result), str(result), result.model_dump_json()):
+        assert cookie_value not in blob
+
+
+async def test_login_without_auth_cookie_reports_error_not_crash(monkeypatch):
+    monkeypatch.setenv("ROLLCALL_N8N_B_EMAIL", "owner-b@harborpine.test")
+    monkeypatch.setenv("ROLLCALL_N8N_B_PASSWORD", "s3cret-demo-pass-b")
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        if request.url.path == "/rest/settings":
+            return httpx.Response(200, json=READY_SETTINGS_ANON)
+        if request.url.path == "/metrics":
+            return httpx.Response(404)
+        if request.url.path == "/rest/login":
+            return httpx.Response(200, json={"data": {"id": "u1"}})
+        return httpx.Response(404)
+
+    async with make_client(handler) as client:
+        result = await probe_n8n(HOST_B, ALLOWLIST, client=client)
+
+    assert result.version is None
+    assert result.method == "none"
+    assert result.error is not None
+    assert "n8n-auth" in result.error
+
+
 async def test_login_failure_gives_none_version_and_helpful_error(monkeypatch):
     monkeypatch.setenv("ROLLCALL_N8N_B_EMAIL", "owner-b@harborpine.test")
     monkeypatch.setenv("ROLLCALL_N8N_B_PASSWORD", "wrong-demo-pass-b")

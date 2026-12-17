@@ -8,11 +8,14 @@ owner has, in this order:
 2. ``GET /metrics`` (Prometheus, present when ``N8N_METRICS=true``) -> the
    ``n8n_version_info{version="vX.Y.Z",...} 1`` line gives the version.
 3. Owner login (``POST /rest/login`` then ``GET /rest/settings`` with the
-   session cookie) -> ``data.versionCli``.
+   session cookie) -> ``data.versionCli``. n8n binds the session to a
+   ``browser-id`` header (sent on both requests), and sets the ``n8n-auth``
+   cookie with ``Secure``, so over plain http the cookie is read from the
+   login response and sent back explicitly as a ``Cookie`` header.
 
 Hard rule: Rollcall only probes hosts present in the allow-list. Credential
-values are read from environment variables named in the allow-list entry and
-are never written to results, logs or exceptions.
+values (and the session cookie) are never written to results, logs or
+exceptions.
 """
 
 from __future__ import annotations
@@ -31,6 +34,9 @@ REQUEST_TIMEOUT = 5.0
 MAX_RESPONSE_BYTES = 2 * 1024 * 1024
 SNIPPET_LIMIT = 300
 DEMO_HOST_ENV = "ROLLCALL_DEMO_HOST"
+BROWSER_ID_HEADER = "browser-id"
+BROWSER_ID_VALUE = "rollcall-probe"
+SESSION_COOKIE_NAME = "n8n-auth"
 
 ProbeMethod = Literal["metrics", "owner_login", "none"]
 
@@ -55,10 +61,19 @@ _LABEL_RE = re.compile(r'([A-Za-z_][A-Za-z0-9_]*)="((?:[^"\\]|\\.)*)"')
 
 
 class _Response:
-    def __init__(self, status: int, body: bytes, truncated: bool = False):
+    def __init__(
+        self,
+        status: int,
+        body: bytes,
+        truncated: bool = False,
+        cookies: dict[str, str] | None = None,
+    ):
         self.status = status
         self.body = body
         self.truncated = truncated
+        # Cookies set by this response, including ``Secure`` ones that the
+        # client's cookie jar would refuse to send back over plain http.
+        self.cookies = cookies or {}
 
     @property
     def text(self) -> str:
@@ -170,7 +185,8 @@ async def _fetch(
                 break
             chunks.append(chunk)
             size += len(chunk)
-        return _Response(resp.status_code, b"".join(chunks), truncated)
+        cookies = {cookie.name: cookie.value for cookie in resp.cookies.jar}
+        return _Response(resp.status_code, b"".join(chunks), truncated, cookies)
 
 
 def _short(text: str) -> str:
@@ -317,12 +333,16 @@ async def probe_n8n(
             )
             return
 
+        # n8n binds the login session to the browser-id header, so both the
+        # login and the follow-up settings request must carry the same value.
+        browser_headers = {BROWSER_ID_HEADER: BROWSER_ID_VALUE}
         try:
             resp = await _fetch(
                 c,
                 "POST",
                 login_url,
                 json={"emailOrLdapLoginId": email, "password": password},
+                headers=browser_headers,
             )
         except httpx.HTTPError as exc:
             diagnostics.append(f"owner_login: login request failed: {type(exc).__name__}: {exc}")
@@ -338,8 +358,22 @@ async def probe_n8n(
             )
             return
 
+        session_cookie = resp.cookies.get(SESSION_COOKIE_NAME)
+        if not session_cookie:
+            diagnostics.append(
+                f"owner_login: login response did not set the {SESSION_COOKIE_NAME} cookie"
+            )
+            return
+        secrets.append(session_cookie)
+
+        # The cookie is Secure, so httpx will not send it back over plain http.
+        # Forward it explicitly; the value never leaves this request.
+        settings_headers = {
+            BROWSER_ID_HEADER: BROWSER_ID_VALUE,
+            "Cookie": f"{SESSION_COOKIE_NAME}={session_cookie}",
+        }
         try:
-            resp = await _fetch(c, "GET", settings_url)
+            resp = await _fetch(c, "GET", settings_url, headers=settings_headers)
         except httpx.HTTPError as exc:
             diagnostics.append(f"owner_login: settings request failed: {type(exc).__name__}: {exc}")
             return
