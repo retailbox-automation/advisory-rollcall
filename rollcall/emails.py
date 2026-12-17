@@ -24,6 +24,21 @@ MAX_WORDS = 120
 _VERSION_TOKEN_RE = re.compile(r"\d+\.\d+(?:\.\d+)?")
 _GHSA_RE = re.compile(r"GHSA-[0-9a-z]{4}-[0-9a-z]{4}-[0-9a-z]{4}", re.IGNORECASE)
 
+_MONTHS = (
+    "January", "February", "March", "April", "May", "June", "July", "August",
+    "September", "October", "November", "December",
+    "Jan", "Feb", "Mar", "Apr", "Jun", "Jul", "Aug", "Sep", "Sept", "Oct", "Nov", "Dec",
+)
+_WEEKDAYS = (
+    "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday",
+    "Mon", "Tue", "Tues", "Wed", "Thu", "Thur", "Thurs", "Fri", "Sat", "Sun",
+)
+_CALENDAR_RE = re.compile(
+    r"\b(?:\d{4}-\d{2}-\d{2}|\d{1,2}/\d{1,2}(?:/\d{2,4})?|\d{1,2}:\d{2})\b"
+    r"|\b(?:" + "|".join(_MONTHS) + r"|" + "|".join(_WEEKDAYS) + r")\b",
+    re.IGNORECASE,
+)
+
 
 def _field(obj: Any, name: str, default: Any = None) -> Any:
     if isinstance(obj, dict):
@@ -52,7 +67,10 @@ def build_messages(
         "5. No blame, no panic, no hype.\n"
         "6. Only mention version numbers and GHSA ids that appear in the information below. Never "
         "invent a version number or an advisory id.\n"
-        f"7. End the body with \"{SIGNATURE}\" on its own line.\n"
+        "7. Never state calendar dates, weekdays, clock times or time zones. Use relative timing "
+        "only (for example \"within two business days\", \"this week\"). Never promise a "
+        "maintenance window.\n"
+        f"8. End the body with \"{SIGNATURE}\" on its own line.\n"
         "Respond with a single JSON object: {\"subject\": \"...\", \"body\": \"...\"}"
     )
 
@@ -141,10 +159,12 @@ def _draft_text(draft: Any) -> tuple[str, str]:
 
 
 def check(draft: Any, allowed_tokens: set[str] | Iterable[str]) -> list[str]:
-    """Return problems for every unknown version token or GHSA id in the draft's subject/body.
+    """Return problems for every unknown version token, GHSA id, or calendar date/time.
 
     ``draft`` may be a dict with ``subject``/``body`` or an ``EmailDraft``. ``allowed_tokens`` is
-    the set built by :func:`allowed_tokens` (comparison is case-insensitive).
+    the set built by :func:`allowed_tokens` (comparison is case-insensitive). Month names,
+    weekday names, clock times and date patterns are flagged unless the exact matched string is
+    an allowed token.
     """
     allowed = {str(token).strip().lower() for token in allowed_tokens if token}
     subject, body = _draft_text(draft)
@@ -169,6 +189,17 @@ def check(draft: Any, allowed_tokens: set[str] | Iterable[str]) -> list[str]:
             seen_ids.add(key)
             if key not in allowed:
                 problems.append(f"advisory id {ghsa_id.upper()} in {where} is not in the advisories")
+        seen_calendar: set[str] = set()
+        for match in _CALENDAR_RE.finditer(text):
+            token = match.group(0)
+            key = token.lower()
+            if key in seen_calendar or key in allowed:
+                continue
+            seen_calendar.add(key)
+            problems.append(
+                f"date or time \"{token}\" in {where} must not state calendar dates, weekdays, "
+                "clock times or time zones"
+            )
     return problems
 
 

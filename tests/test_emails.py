@@ -119,6 +119,9 @@ def test_build_messages_contains_client_issues_and_tone_rules():
     assert "what we will do and when" in system
     assert "— Harbor & Pine Automation" in system
     assert "RCE" in system  # jargon example
+    assert "Never state calendar dates, weekdays, clock times or time zones" in system
+    assert "relative timing" in system
+    assert "Never promise a maintenance window" in system
     assert "Brightline Dental" in user
     assert "GHSA-2hp6-wg77-qcr7" in user
     assert "2.41.3" in user and "2.41.4" in user
@@ -198,6 +201,69 @@ def test_check_allows_summarising_unmentioned_advisory_ids_as_and_n_more():
     assert check(draft, allowed) == []
 
 
+def test_check_flags_month_names_in_body_and_subject():
+    allowed = allowed_tokens([make_fact()], [make_verdict()], [make_advisory()])
+    draft = {
+        "subject": "June security update",
+        "body": "We will upgrade it on 12 June or in Dec.",
+    }
+    problems = check(draft, allowed)
+    assert any("June" in p and "subject" in p for p in problems)
+    assert any("June" in p and "body" in p for p in problems)
+    assert any("Dec" in p and "body" in p for p in problems)
+
+
+def test_check_flags_weekday_names():
+    allowed = allowed_tokens([make_fact()], [make_verdict()], [make_advisory()])
+    draft = {
+        "subject": "Security update",
+        "body": "We will upgrade it on Thursday between 02:00 and 04:00 UTC.",
+    }
+    problems = check(draft, allowed)
+    assert any("Thursday" in p for p in problems)
+
+
+def test_check_flags_clock_times():
+    allowed = allowed_tokens([make_fact()], [make_verdict()], [make_advisory()])
+    draft = {"subject": "Security update", "body": "The window starts at 02:00 UTC."}
+    problems = check(draft, allowed)
+    assert any("02:00" in p for p in problems)
+
+
+def test_check_flags_iso_dates():
+    allowed = allowed_tokens([make_fact()], [make_verdict()], [make_advisory()])
+    draft = {"subject": "Security update", "body": "We will act on 2026-12-17."}
+    problems = check(draft, allowed)
+    assert any("2026-12-17" in p for p in problems)
+
+
+def test_check_flags_slash_dates():
+    allowed = allowed_tokens([make_fact()], [make_verdict()], [make_advisory()])
+    draft = {
+        "subject": "Security update",
+        "body": "We will act on 12/17 or 12/17/2026.",
+    }
+    problems = check(draft, allowed)
+    assert any("12/17/2026" in p for p in problems)
+    assert any('"12/17"' in p for p in problems)
+
+
+def test_check_allows_relative_timing_words():
+    allowed = allowed_tokens([make_fact()], [make_verdict()], [make_advisory()])
+    draft = {
+        "subject": "Security update",
+        "body": "We will update it within two business days and confirm this week.",
+    }
+    assert check(draft, allowed) == []
+
+
+def test_check_does_not_flag_month_inside_another_word():
+    allowed = allowed_tokens([make_fact()], [make_verdict()], [make_advisory()])
+    draft = {"subject": "Update", "body": "The Januarys and Marches are not words here."}
+    # Whole-word month names only: "Januarys"/"Marches" are not month names.
+    assert check(draft, allowed) == []
+
+
 # --- draft_email ---------------------------------------------------------------------
 
 
@@ -255,3 +321,32 @@ async def test_draft_email_still_bad_after_regeneration_is_unchecked():
     assert len(nexus.requests) == 2
     assert any("8.8.8" in p for p in draft.problems)
     assert draft.body == bad_again["body"]
+
+
+async def test_draft_email_regenerates_on_invented_date_and_flags_if_still_bad():
+    dated = {
+        "subject": "An n8n security update",
+        "body": (
+            "We will upgrade it to a fixed version on Thursday, 12 June, between 02:00 and "
+            "04:00 UTC."
+        ),
+    }
+    nexus = FakeNexus({"email": [dated, GOOD_DRAFT]})
+    draft = await draft_email(
+        make_client(), [make_verdict()], [make_fact()], [make_advisory()], nexus, run_id="run-1"
+    )
+    assert draft.checked is True
+    assert draft.problems == []
+    assert len(nexus.requests) == 2
+    repair_prompt = nexus.requests[1]["messages"][-1]["content"]
+    assert "Thursday" in repair_prompt
+    assert "June" in repair_prompt
+    assert "02:00" in repair_prompt
+
+    nexus_bad = FakeNexus({"email": [dated, dated]})
+    unchecked = await draft_email(
+        make_client(), [make_verdict()], [make_fact()], [make_advisory()], nexus_bad, run_id="run-1"
+    )
+    assert unchecked.checked is False
+    assert any("Thursday" in p for p in unchecked.problems)
+    assert len(nexus_bad.requests) == 2
