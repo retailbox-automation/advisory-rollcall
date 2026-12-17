@@ -1,0 +1,20 @@
+From: Luis <luis@harbor-pine.test>
+To: Hana <hana@birchwood-carpentry.test>
+Date: 2026-03-29
+Subject: Re: your automations
+
+Hi Hana,
+
+Hope things are going well on your side. Need to clean up the CSV export before importing the contact list. Sheet sync is throwing a permissions error since Tuesday, still looking. Still getting form spam from a few repeat IPs, will add a rate limit.
+
+n8n was moved onto our Hetzner box (box-01) when we rebuilt the stack. They keep n8n open to the internet so the website can trigger workflows. As far as the client knows, 3 people edit Flowise workflows.
+
+Their office is closed over the long weekend, so nothing will run until Tuesday. Half the CSV import rows have the wrong date format, fixing by hand. Asked the client to resend the CSV with UTF-8 encoding.
+
+Best,
+Luis
+Harbor & Pine Automation
++1 (555) 010-4722
+
+> On 2026-03-27, Hana wrote:
+> The invoice came through fine, thanks. One question about the hosting line.

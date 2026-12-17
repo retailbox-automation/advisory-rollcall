@@ -1,0 +1,11 @@
+Maple Street Carpentry - account notes (2026-06-16)
+Attending: Ana, Luis (H&P), Jo (client)
+
+Notes:
+- Client sent a CSV import from their old system, about 800 rows.
+- Acct confirmed the payment cleared for last month's retainer.
+- At the moment only Priya logs in to n8n, so access is easy to manage.
+
+Actions:
+- Ana to chase the overdue invoice and confirm the payment date
+- Ana to book the next review call for the week after

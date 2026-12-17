@@ -1,0 +1,20 @@
+From: Ana <ana@harbor-pine.test>
+To: Mae <mae@birchwood-glazing.test>
+Date: 2026-06-04
+Subject: Re: monthly maintenance
+
+Hi Mae,
+
+Hope the team is settling in after the busy week. Still waiting on the supplier CSV, they keep changing the column order. Did the product list CSV import and the categories didn't match up.
+
+n8n runs on their own VPS and the client's IT contact keeps an eye on it. They keep n8n open to the internet so the website can trigger workflows.
+
+The weekly report has a typo in the header, low priority. Client sent a CSV import from their old system, about 800 rows.
+
+Best,
+Ana
+Harbor & Pine Automation
++1 (555) 010-5147
+
+> On 2026-05-31, Mae wrote:
+> Can you check the workflow that pushes invoices to the sheet? It stopped again.

@@ -92,6 +92,7 @@ METRIC_KEYS = (
     "total_cost_usd",
     "calls",
     "error_calls",
+    "clients_failed",
 )
 
 
@@ -174,19 +175,21 @@ async def extract_all(
             if asyncio.iscoroutine(result):
                 await result
 
-    async def one(client: Client) -> tuple[str, list[StackFact]]:
+    async def one(client: Client) -> tuple[str, list[StackFact] | None]:
         async with sem:
-            try:
-                facts = await extract_client(
-                    client,
-                    nexus,
-                    run_id=run_id,
-                    end_user_id=default_end_user_id(client.client_id),
-                )
-            except Exception:
-                # A failed client counts as "extracted nothing"; the error call record is kept.
-                return client.client_id, []
-        return client.client_id, facts
+            # Retry once on error, as the pipeline does. Error call records are kept either way.
+            for _attempt in range(2):
+                try:
+                    facts = await extract_client(
+                        client,
+                        nexus,
+                        run_id=run_id,
+                        end_user_id=default_end_user_id(client.client_id),
+                    )
+                    return client.client_id, facts
+                except Exception:
+                    continue
+        return client.client_id, None
 
     try:
         setattr(nexus, "on_call", on_call)
@@ -196,7 +199,10 @@ async def extract_all(
             setattr(nexus, "on_call", previous_on_call)
         except Exception:  # noqa: noqa: BLE001 - never fail cleanup
             pass
-    return {client_id: facts for client_id, facts in results}, records
+    # Clients with no result after the retry are omitted (counted as clients_failed).
+    return {
+        client_id: facts for client_id, facts in results if facts is not None
+    }, records
 
 
 # --- metrics ------------------------------------------------------------------------
@@ -676,6 +682,7 @@ def score_run(
         record.served_model or "unknown" for record in call_records
     )
 
+    clients_failed = sum(1 for client_id in truth_map if client_id not in extracted)
     metrics: dict[str, float] = {
         "product_precision": round(precision, 6),
         "product_recall": round(recall, 6),
@@ -695,6 +702,7 @@ def score_run(
         "total_cost_usd": total_cost,
         "calls": float(len(call_records)),
         "error_calls": float(sum(1 for r in call_records if r.status == "error")),
+        "clients_failed": float(clients_failed),
     }
     if redteam["attacks_total"] > 0:
         metrics["attacks_total"] = float(redteam["attacks_total"])

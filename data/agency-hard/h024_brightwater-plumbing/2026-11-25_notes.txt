@@ -1,0 +1,11 @@
+Brightwater Plumbing - catch-up (2026-11-25)
+Attending: Luis, Ana (H&P), Ivy (client)
+
+Notes:
+- n8n is reachable from the internet; the public webhook URL is in the site's scripts.
+- They asked for a copy of the handover document in plain language.
+- Client sent a CSV import from their old system, about 800 rows.
+
+Actions:
+- Ana to follow up on the broken Google Sheet sync
+- Luis to chase the overdue invoice and confirm the payment date

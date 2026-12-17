@@ -1,0 +1,14 @@
+Redwood Electrical - client call notes (2026-11-13)
+Attending: Priya, Luis (H&P), Marta (client)
+
+Notes:
+- We checked and only Ana logs in to n8n — no shared accounts.
+- Client mentioned a new starter joining the ops team in the new year.
+- The server for n8n has Node 22.11.0, Postgres 16.4 and Ubuntu 24.04; n8n is on 2.38.1.
+- Client asked to move the weekly sync to Thursdays from next month.
+- Added a honeypot to the form, spam submissions dropped to almost nothing.
+- New hire on their side will be handling the daily admin, asked for a walkthrough.
+
+Actions:
+- Priya to book the next review call for the week after
+- Luis to add the client's new starter to the handover notes

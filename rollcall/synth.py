@@ -106,6 +106,21 @@ CLIENT_LABELS = [
     "their own VPS", "their DigitalOcean droplet", "their Mac mini in the office",
     "their Synology NAS",
 ]
+VENDOR_CLOUD_LABELS = [
+    "n8n Cloud", "Directus Cloud", "NocoDB Cloud", "Budibase Cloud",
+    "FlowiseAI Cloud", "DataStax Langflow",
+]
+# Short host column values for the pattern-e table; each maps back to its hosting label.
+HARD_TABLE_HOSTS = {
+    "our Hetzner box": "hetzner",
+    "our Zeabur project": "zeabur-01",
+    "our Hetzner box (box-01)": "hetzner-01",
+    "our Hetzner box (box-02)": "hetzner-02",
+    "their own VPS": "client-vps",
+    "their DigitalOcean droplet": "digitalocean",
+    "their Mac mini in the office": "mac-mini",
+    "their Synology NAS": "synology-nas",
+}
 
 # Versions chosen from the real advisories snapshot for each product.
 OTHER_VERSIONS = {
@@ -1674,13 +1689,21 @@ def _hard_version_pair(rng: random.Random, product: str) -> tuple[str, str]:
     return lower, higher
 
 
+def _hard_choose_hosting(rng: random.Random) -> tuple[str, str]:
+    hosting = "ours" if rng.random() < 0.65 else "client"
+    label = rng.choice(OURS_LABELS if hosting == "ours" else CLIENT_LABELS)
+    return hosting, label
+
+
 def _hard_fact_support(
     rng: random.Random, fact: dict, idx: int, contact: str,
 ) -> None:
     """Attach hosting/exposure to a hard fact and build its support lines."""
     disp = fact.get("disp") or PRODUCTS[fact["product"]].name
-    hosting = "ours" if rng.random() < 0.65 else "client"
-    label = rng.choice(OURS_LABELS if hosting == "ours" else CLIENT_LABELS)
+    if "hosting" in fact and "host_label" in fact:
+        hosting, label = fact["hosting"], fact["host_label"]
+    else:
+        hosting, label = _hard_choose_hosting(rng)
     exposure = {
         "internet_exposed": [True, False, None][idx % 3],
         "user_count": [1, 3, None][idx % 3],
@@ -1770,18 +1793,29 @@ def _hard_pattern_facts(
         (p1, v1), (p2, v2) = pair
         used.update({p1, p2})
         d1, d2 = PRODUCTS[p1].name, PRODUCTS[p2].name
-        line = rng.choice([
-            "{d1} is on {v1} and {d2} is on {v2} on the same box",
-            "{d1} runs {v1} while {d2} is on {v2}",
-            "Both on one box: {d1} {v1} and {d2} {v2}",
-        ]).format(d1=d1, v1=v1, d2=d2, v2=v2)
+        hosting1, label1 = _hard_choose_hosting(rng)
+        if rng.random() < 0.5:
+            hosting2, label2 = hosting1, label1
+        else:
+            hosting2, label2 = _hard_choose_hosting(rng)
+        same_box = (hosting1, label1) == (hosting2, label2)
+        lines = ["{d1} runs {v1} while {d2} is on {v2}"]
+        if same_box:
+            lines = [
+                "{d1} is on {v1} and {d2} is on {v2} on the same box",
+                "{d1} runs {v1} while {d2} is on {v2}",
+                "Both on one box: {d1} {v1} and {d2} {v2}",
+            ]
+        line = rng.choice(lines).format(d1=d1, v1=v1, d2=d2, v2=v2)
         return [
             {
                 "product": p1, "version": v1, "version_kind": "exact",
+                "hosting": hosting1, "host_label": label1,
                 "version_lines": [line], "blocks": [], "quote": None, "compose": None,
             },
             {
                 "product": p2, "version": v2, "version_kind": "exact",
+                "hosting": hosting2, "host_label": label2,
                 "version_lines": [line], "blocks": [], "quote": None, "compose": None,
             },
         ], decoys
@@ -1803,10 +1837,12 @@ def _hard_pattern_facts(
     if pattern == "e":
         product = pick_product("n8n")
         version = _hard_pick_version(rng, product)
-        host = rng.choice(["hetzner-02", "hetzner-01", "zeabur-01"])
+        hosting, label = _hard_choose_hosting(rng)
+        host = HARD_TABLE_HOSTS[label]
         block = f"Product | Version | Host\n{product} | {version} | {host}"
         return [{
             "product": product, "version": version, "version_kind": "exact",
+            "hosting": hosting, "host_label": label,
             "version_lines": [], "blocks": [block], "quote": None, "compose": None,
         }], decoys
 
@@ -1935,14 +1971,20 @@ def _hard_client_docs(
     ]
     prose_idxs = [i for i, k in enumerate(slots) if k in ("notes", "email", "chat")]
     newest_prose = prose_idxs[-1]
+    # Blocks are multi-line tables: keep them in a notes/email doc where they render verbatim.
+    block_targets = [i for i in prose_idxs if slots[i] in ("notes", "email")]
+    block_target = (
+        newest_prose if slots[newest_prose] in ("notes", "email")
+        else (block_targets[-1] if block_targets else newest_prose)
+    )
 
     for fact in facts:
         for line in fact["version_lines"]:
             if line not in docs[newest_prose]["lines"]:
                 docs[newest_prose]["lines"].append(line)
         for block in fact["blocks"]:
-            if block not in docs[newest_prose]["blocks"]:
-                docs[newest_prose]["blocks"].append(block)
+            if block not in docs[block_target]["blocks"]:
+                docs[block_target]["blocks"].append(block)
         if fact.get("quote"):
             email_idx = slots.index("email")
             docs[email_idx]["quote"] = fact["quote"]

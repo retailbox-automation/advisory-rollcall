@@ -1,0 +1,14 @@
+Brightwater Wellness - catch-up (2026-05-12)
+Attending: Tom, Luis (H&P), Fay (client)
+
+Notes:
+- The n8n webhook URL is public — the lead form needs it that way.
+- They hired a second bookkeeper, she starts after the holidays.
+- Client complained about spam in the form inbox, forwarded a few examples.
+- Acct confirmed the payment cleared for last month's retainer.
+- n8n runs on our Hetzner box (box-01) and we handle the backups and restarts.
+
+Actions:
+- Fay to share the updated office hours for the holiday period
+- Fay to send over the new CSV export when it's ready
+- Tom to book the next review call for the week after

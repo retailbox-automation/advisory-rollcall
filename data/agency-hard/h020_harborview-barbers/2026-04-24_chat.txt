@@ -1,5 +1,0 @@
-# H&P internal chat export - 2026-04-24 - Harborview Barbers
-[11:32] Tom: new hire starts monday apparently
-[11:39] Ana: i'll take a look after lunch
-[11:42] Tom: N8N was moved onto our Hetzner box when we rebuilt the stack.
-[11:46] Ana: not yet, asked again

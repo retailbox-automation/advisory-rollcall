@@ -1,0 +1,20 @@
+From: Dana <dana@harbor-pine.test>
+To: Dev <dev@wrenfield-garden-centre.test>
+Date: 2026-03-27
+Subject: Re: quick status update
+
+Hi Dev,
+
+Just checking in after the call on Monday. They want the reminder emails to go out an hour later. Client wants all invoices sent to the shared mailbox from now on.
+
+We keep n8n on our Hetzner box and patch it during the monthly window. Flowwise runs on our Hetzner box and we handle the backups and restarts.
+
+Did the product list CSV import and the categories didn't match up. Rescheduled the monthly review to the Wednesday after the bank holiday.
+
+Best,
+Dana
+Harbor & Pine Automation
++1 (555) 010-6452
+
+> On 2026-03-25, Dev wrote:
+> The invoice came through fine, thanks. One question about the hosting line.

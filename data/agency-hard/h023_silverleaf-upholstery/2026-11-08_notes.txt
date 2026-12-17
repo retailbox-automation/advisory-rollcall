@@ -1,0 +1,12 @@
+Silverleaf Upholstery - client call notes (2026-11-08)
+Attending: Luis, Priya (H&P), Hugo (client)
+
+Notes:
+- We reconnected the Google Sheet sync after the client changed its sharing settings.
+- They said the invoice is with their bookkeeper and will be paid this week.
+- Need to resend the August invoice to the new accounts email address.
+- We checked and only Luis logs in to n8n — no shared accounts.
+
+Actions:
+- Hugo to send over the new CSV export when it's ready
+- Luis to chase the overdue invoice and confirm the payment date

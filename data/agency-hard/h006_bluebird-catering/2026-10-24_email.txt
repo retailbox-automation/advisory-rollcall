@@ -1,0 +1,20 @@
+From: Priya <priya@harbor-pine.test>
+To: Nora <nora@bluebird-catering.test>
+Date: 2026-10-24
+Subject: Re: this week's notes
+
+Hi Nora,
+
+Hope the team is settling in after the busy week. Ana flagged that the separate staging login is still active, clean it up. The Google Sheet sync broke again after someone renamed a tab.
+
+Their n8m instance is on 2.38.1 and the nightly sync runs clean. n8m is exposed publicly because the booking widget calls its webhook.
+
+The shared drive is nearly full, client will clear out old exports. Client asked us to block the spam coming through the contact form.
+
+Best,
+Priya
+Harbor & Pine Automation
++1 (555) 010-7424
+
+> On 2026-10-16, Nora wrote:
+> Are we still on for the review call next week?

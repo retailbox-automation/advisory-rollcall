@@ -1,0 +1,20 @@
+From: Dana <dana@harbor-pine.test>
+To: Hugo <hugo@silverleaf-pet-care.test>
+Date: 2026-10-21
+Subject: Re: quick status update
+
+Hi Hugo,
+
+A few things to flag from our side this week. New starter at the client will need access to the shared inbox. The weekly report has a typo in the header, low priority.
+
+After the Thursday upgrade to 2.47.6 broke the Gmail node, we rolled n8n back to 2.44.1. Yes, n8n is publicly exposed — the order form posts to its webhook URL.
+
+They're on holiday from the 22nd to the 29th, so keep deploys out of that week. They're seeing junk enquiries through the website form every morning.
+
+Best,
+Dana
+Harbor & Pine Automation
++1 (555) 010-5902
+
+> On 2026-10-17, Hugo wrote:
+> Any news on the change we talked about?

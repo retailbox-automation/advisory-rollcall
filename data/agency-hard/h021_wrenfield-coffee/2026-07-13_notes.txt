@@ -1,0 +1,15 @@
+Wrenfield Coffee - account notes (2026-07-13)
+Attending: Ana, Dana (H&P), Ken (client)
+
+Notes:
+- Half the CSV import rows have the wrong date format, fixing by hand.
+- Sheet sync is throwing a permissions error since Tuesday, still looking.
+- They keep editing the sheet while the sync runs, which causes duplicates.
+- n8n sits on their DigitalOcean droplet; access goes through Ken when we need it.
+- They dropped a CSV in the shared drive, still waiting on the column mapping.
+- They keep n8n open to the internet so the website can trigger workflows.
+
+Actions:
+- Ken to confirm access for the next change window
+- Ken to send over the new CSV export when it's ready
+- Ana to book the next review call for the week after

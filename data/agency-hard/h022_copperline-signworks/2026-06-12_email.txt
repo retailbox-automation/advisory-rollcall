@@ -1,0 +1,20 @@
+From: Luis <luis@harbor-pine.test>
+To: Nora <nora@copperline-signworks.test>
+Date: 2026-06-12
+Subject: Re: quick status update
+
+Hi Nora,
+
+Hope things are going well on your side. The weekly report has a typo in the header, low priority.
+
+You'll find n8n on our Hetzner box (box-01) under our maintenance retainer.
+
+Contact form is getting a lot of spam again, maybe add a captcha. Team is off on the 25th and 26th for the public holiday, support is email only.
+
+Best,
+Luis
+Harbor & Pine Automation
++1 (555) 010-6299
+
+> On 2026-06-03, Nora wrote:
+> Can you check the workflow that pushes invoices to the sheet? It stopped again.

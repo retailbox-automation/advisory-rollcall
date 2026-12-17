@@ -1,0 +1,6 @@
+# H&P internal chat export - 2026-06-18 - Bluebird Catering
+[15:25] Priya: Everything for n8m sits on our Hetzner box (box-01), so we can restart it remotely.
+[15:28] Dana: their sheet sync broke again lol
+[15:30] Priya: works for me
+[15:33] Dana: did the backup run last night?
+[15:36] Priya: invoice still unpaid btw

@@ -1,0 +1,20 @@
+From: Luis <luis@harbor-pine.test>
+To: Nora <nora@redwood-bookkeeping.test>
+Date: 2026-10-03
+Subject: Re: invoice and next steps
+
+Hi Nora,
+
+A few things to flag from our side this week. Client wants all invoices sent to the shared mailbox from now on. Spam form submissions tripled this week, most of it is nonsense links. Need to resend the August invoice to the new accounts email address. Client asked to move the weekly sync to Thursdays from next month.
+
+Budibase runs 4.5.0 while Langflow is on 1.13.0. We just moved n8n to 2.50.9, so the nightly sync is clean again. The Budibase instance is reachable from the internet on a public webhook URL. Langflow is not public; access goes through the office VPN.
+
+Client asked us to block the spam coming through the contact form. Client has a new office manager starting on Monday, needs an intro call. New hire on their side will be handling the daily admin, asked for a walkthrough. Client wants the old contacts moved over by CSV rather than retyped.
+
+Best,
+Luis
+Harbor & Pine Automation
++1 (555) 010-4018
+
+> On 2026-09-27, Nora wrote:
+> we're on 2.44.1 at the moment, please let us know if anything needs updating

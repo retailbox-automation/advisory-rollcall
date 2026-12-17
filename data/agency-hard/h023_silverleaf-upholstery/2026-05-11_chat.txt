@@ -1,6 +1,0 @@
-# H&P internal chat export - 2026-05-11 - Silverleaf Upholstery
-[10:45] Tom: can we push the call to thurs?
-[10:50] Luis: yes, office closed fri
-[10:54] Tom: We checked and only Ana logs in to n8n — no shared accounts.
-[10:59] Luis: anyone got the csv from them?
-[11:01] Tom: yep, on it

@@ -1,0 +1,16 @@
+Willowbrook Plumbing - client call notes (2026-06-01)
+Attending: Dana, Luis (H&P), Mae (client)
+
+Notes:
+- Everything for Directus sits on our Hetzner box (box-02), so we can restart it remotely.
+- On the client side 3 people edit NocoDB workflows; we have one admin seat.
+- Pls recieve the updated scedule, I seperate d the notes into two files.
+- They dropped a CSV in the shared drive, still waiting on the column mapping.
+- Client's new admin starts next week, we should add her to the handover notes.
+- Fixed the broken Google Sheet sync by mapping the new column name.
+- The Directus instance is reachable from the internet on a public webhook URL.
+
+Actions:
+- Mae to share the updated office hours for the holiday period
+- Mae to send over the new CSV export when it's ready
+- Dana to send the June invoice reminder (acct still waiting)

@@ -1,0 +1,20 @@
+From: Tom <tom@harbor-pine.test>
+To: Ivy <ivy@brightwater-plumbing.test>
+Date: 2026-09-14
+Subject: Re: invoice and next steps
+
+Hi Ivy,
+
+A few things to flag from our side this week. Team is off on the 25th and 26th for the public holiday, support is email only.
+
+n8n runs on our Hetzner box (box-02) and we handle the backups and restarts.
+
+Pls recieve the updated scedule, I seperate d the notes into two files. The shared drive is nearly full, client will clear out old exports.
+
+Best,
+Tom
+Harbor & Pine Automation
++1 (555) 010-9424
+
+> On 2026-09-12, Ivy wrote:
+> The invoice came through fine, thanks. One question about the hosting line.

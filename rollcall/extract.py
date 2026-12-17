@@ -24,6 +24,7 @@ _DATE_PREFIX_RE = re.compile(r"^(\d{4}-\d{2}-\d{2})")
 _VERSION_TOKEN_RE = re.compile(
     r"[vV]?(\d+(?:\.\d+){0,2}(?:-[0-9A-Za-z][0-9A-Za-z.\-]*)?(?:\+[0-9A-Za-z.\-]+)?)"
 )
+_TOKEN_RE = re.compile(r"[a-z0-9]+")
 _HOSTING_VALUES = {"ours", "client", "vendor_cloud", "unknown"}
 _VERSION_KINDS = {"exact", "docker_tag", "approximate", "unknown"}
 
@@ -95,6 +96,63 @@ def _alias_needles(product_key: str) -> list[str]:
     return sorted(set(normalised), key=len, reverse=True)
 
 
+def _damerau_within_one(a: str, b: str) -> bool:
+    """True when the Damerau-Levenshtein distance between ``a`` and ``b`` is at most 1."""
+    if a == b:
+        return True
+    if abs(len(a) - len(b)) > 1:
+        return False
+    if len(a) == len(b):
+        diffs = [i for i in range(len(a)) if a[i] != b[i]]
+        if len(diffs) == 1:
+            return True
+        # Adjacent transposition counts as one edit.
+        return (
+            len(diffs) == 2
+            and diffs[1] == diffs[0] + 1
+            and a[diffs[0]] == b[diffs[1]]
+            and a[diffs[1]] == b[diffs[0]]
+        )
+    shorter, longer = (a, b) if len(a) < len(b) else (b, a)
+    i = j = 0
+    skipped = False
+    while i < len(shorter) and j < len(longer):
+        if shorter[i] == longer[j]:
+            i += 1
+            j += 1
+        elif skipped:
+            return False
+        else:
+            skipped = True
+            j += 1
+    return True
+
+
+def fuzzy_alias_in(text: str, aliases: list[str]) -> bool:
+    """True when a token of ``text`` is an alias or a small misspelling of one.
+
+    An alias matches a token when they are equal, or when their Damerau-Levenshtein distance is
+    at most 1 and the alias is long enough to be distinctive: length >= 5, or length == 3 with
+    the first two characters equal (so "n8m" matches "n8n" but "nan" does not).
+    """
+    tokens = _TOKEN_RE.findall(text.lower())
+    if not tokens:
+        return False
+    for raw_alias in aliases:
+        alias = str(raw_alias).strip().lower()
+        if not alias:
+            continue
+        for token in tokens:
+            if token == alias:
+                return True
+            if abs(len(token) - len(alias)) > 1:
+                continue
+            if len(alias) >= 5 or (len(alias) == 3 and token[:2] == alias[:2]):
+                if _damerau_within_one(token, alias):
+                    return True
+    return False
+
+
 def _version_in_text(version: str, normalised_text: str) -> bool:
     """True when the version appears in the normalised text as a standalone version token."""
     needle = normalise(version)
@@ -132,6 +190,16 @@ def build_messages(client: Client) -> list[dict]:
         "documents state them; otherwise use null.\n"
         "7. `hosting` is one of: ours, client, vendor_cloud, unknown.\n"
         "8. `version_kind` is one of: exact, docker_tag, approximate, unknown.\n"
+        "9. Product names in the notes may be misspelled (e.g. \"n8m\", \"Flowwise\"): map them to "
+        "the catalog key and copy the quote exactly as written, spelling included.\n"
+        "10. `hosting` \"ours\" means any server or PaaS project that belongs to the agency "
+        "(\"our Hetzner box\", \"our Zeabur project\", \"our Railway project\").\n"
+        "11. `hosting` \"vendor_cloud\" is ONLY for the product vendor's own hosted service "
+        "(\"n8n Cloud\", \"Directus Cloud\", \"NocoDB Cloud\", \"Budibase Cloud\", "
+        "\"FlowiseAI Cloud\", \"DataStax Langflow\").\n"
+        "12. `hosting` \"client\" means the client's own machines or accounts.\n"
+        "13. Planned/future versions and rolled-back versions are not the current version; report "
+        "the version that is running now.\n"
         "Respond with a single JSON object: {\"facts\": [ ... ]}."
     )
 
@@ -167,6 +235,12 @@ def build_messages(client: Client) -> list[dict]:
 # --- verification --------------------------------------------------------------------
 
 
+class _Evidence(Evidence):
+    """Evidence with an optional verification note (kept here; ``models.Evidence`` is the contract)."""
+
+    note: str | None = None
+
+
 def _parse_evidence(raw: Any) -> list[Evidence]:
     if not isinstance(raw, list):
         return []
@@ -180,7 +254,7 @@ def _parse_evidence(raw: Any) -> list[Evidence]:
         doc_id = item.get("doc_id")
         quote = item.get("quote")
         if isinstance(doc_id, str) and isinstance(quote, str) and doc_id.strip() and quote.strip():
-            out.append(Evidence(doc_id=doc_id.strip(), quote=quote))
+            out.append(_Evidence(doc_id=doc_id.strip(), quote=quote))
     return out
 
 
@@ -289,17 +363,28 @@ def verify(fact_dict: dict | StackFact, client: Client) -> StackFact:
         return build(verified=False, reason="unknown product")
 
     docs = _doc_texts(client)
-    verified_quotes: list[str] = []
+    verified_evidence: list[tuple[Evidence, str]] = []
     for ev in evidence:
         doc_text = docs.get(ev.doc_id)
         if doc_text is None:
             continue
         quote = normalise(ev.quote)
         if quote and quote in doc_text:
-            verified_quotes.append(quote)
+            verified_evidence.append((ev, quote))
 
+    verified_quotes = [quote for _ev, quote in verified_evidence]
     needles = _alias_needles(product_key)
-    if not any(needle in quote for quote in verified_quotes for needle in needles):
+    matched = any(needle in quote for quote in verified_quotes for needle in needles)
+    if not matched:
+        product = catalog.get(product_key)
+        aliases = [product.key, product.name, *product.aliases] if product else [product_key]
+        for ev, quote in verified_evidence:
+            if fuzzy_alias_in(quote, aliases):
+                if isinstance(ev, _Evidence):
+                    ev.note = "product name misspelled in source"
+                matched = True
+                break
+    if not matched:
         return build(verified=False, reason="product not in evidence")
 
     if version is not None and not any(_version_in_text(version, q) for q in verified_quotes):

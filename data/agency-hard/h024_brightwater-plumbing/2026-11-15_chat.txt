@@ -1,0 +1,6 @@
+# H&P internal chat export - 2026-11-15 - Brightwater Plumbing
+[15:49] Tom: As far as we know only Priya logs in to n8n; Ivy hasn't asked for extra seats.
+[15:53] Luis: did the backup run last night?
+[15:58] Tom: their sheet sync broke again lol
+[16:04] Luis: yep, all green
+[16:06] Tom: ok thanks, will do

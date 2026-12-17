@@ -1,0 +1,6 @@
+# H&P internal chat export - 2026-05-05 - Wrenfield Garden Centre
+[09:15] Dana: cool, ping me when it's done
+[09:18] Luis: The client said 3 people edit Flowwise workflows day to day.
+[09:25] Dana: The client told us that only Priya logs in to n8n.
+[09:28] Luis: invoice still unpaid btw
+[09:33] Dana: yes, office closed fri

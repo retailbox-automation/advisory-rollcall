@@ -1,6 +1,0 @@
-# H&P internal chat export - 2026-08-01 - Redwood Bookkeeping
-[14:50] Tom: These days only Luis logs in to Budibase, so there's little to clean up on the user side.
-[14:54] Ana: yes, office closed fri
-[14:58] Tom: client ok with that?
-[15:02] Ana: On the client side 3 people edit Langflow workflows; we have one admin seat.
-[15:04] Tom: their sheet sync broke again lol

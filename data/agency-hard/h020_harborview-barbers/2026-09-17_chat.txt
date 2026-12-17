@@ -1,0 +1,6 @@
+# H&P internal chat export - 2026-09-17 - Harborview Barbers
+[11:14] Priya: We confirmed N8N is on 2.47.6 during the Friday call.
+[11:19] Dana: Yes, N8N is publicly exposed — the order form posts to its webhook URL.
+[11:23] Priya: yep, on it
+[11:29] Dana: ok thanks, will do
+[11:33] Priya: i'll take a look after lunch

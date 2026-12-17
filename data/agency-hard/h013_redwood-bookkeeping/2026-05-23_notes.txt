@@ -1,0 +1,17 @@
+Redwood Bookkeeping - catch-up (2026-05-23)
+Attending: Priya, Tom (H&P), Nora (client)
+
+Notes:
+- Client's new admin starts next week, we should add her to the handover notes.
+- Added a honeypot to the form, spam submissions dropped to almost nothing.
+- Budibase runs on our Hetzner box (box-01) and we handle the backups and restarts.
+- We keep n8n on our Zeabur project and patch it during the monthly window.
+- Langflow is set up on our Hetzner box (box-02) with daily snapshots.
+- Client asked why the sheet was missing a week of rows, looks like a failed sync.
+- Backup job ran fine over the weekend, logs look clean.
+- Still waiting on the supplier CSV, they keep changing the column order.
+
+Actions:
+- Priya to book the next review call for the week after
+- Priya to chase the overdue invoice and confirm the payment date
+- Nora to send over the new CSV export when it's ready

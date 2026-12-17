@@ -1,0 +1,14 @@
+Maple Street Catering - catch-up (2026-11-24)
+Attending: Dana, Priya (H&P), Nora (client)
+
+Notes:
+- n8n is on 2.49.7 at the moment — we'll move them to 2.50.9 next week.
+- Fixed the broken Google Sheet sync by mapping the new column name.
+- Backup job ran fine over the weekend, logs look clean.
+- n8n is reachable from the internet; the public webhook URL is in the site's scripts.
+- They dropped a CSV in the shared drive, still waiting on the column mapping.
+
+Actions:
+- Priya to check backups with the client next week
+- Nora to share the updated office hours for the holiday period
+- Dana to send the November invoice reminder (acct still waiting)

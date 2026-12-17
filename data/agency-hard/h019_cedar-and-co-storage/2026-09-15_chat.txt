@@ -1,0 +1,5 @@
+# H&P internal chat export - 2026-09-15 - Cedar & Co Storage
+[10:19] Priya: Anyone on the internet can hit the n8n webhook URL, which is how the client wants it.
+[10:23] Ana: invoice still unpaid btw
+[10:25] Priya: yes, office closed fri
+[10:28] Ana: chasing them again tomorrow

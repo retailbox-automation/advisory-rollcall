@@ -1,0 +1,20 @@
+From: Dana <dana@harbor-pine.test>
+To: Hugo <hugo@silverleaf-upholstery.test>
+Date: 2026-09-04
+Subject: Re: this week's notes
+
+Hi Hugo,
+
+Hope things are going well on your side. Pls recieve the updated scedule, I seperate d the notes into two files.
+
+The n8n container is on our Hetzner box; Luis has root access.
+
+Their new office coordinator starts on the 1st, wants a short tour of the tools. Backup job ran fine over the weekend, logs look clean.
+
+Best,
+Dana
+Harbor & Pine Automation
++1 (555) 010-2516
+
+> On 2026-08-31, Hugo wrote:
+> Could we move the Friday sync to Thursday?

@@ -1,0 +1,6 @@
+# H&P internal chat export - 2026-07-19 - Redwood Bookkeeping
+[10:38] Dana: new hire starts monday apparently
+[10:40] Tom: As far as the client knows, 3 people edit Langflow workflows.
+[10:46] Dana: Right now only Dana logs in to Budibase, and everyone else just reads the reports.
+[10:51] Tom: sounds good, i'll update the sheet
+[10:57] Dana: typo in the weekly report header, fixing

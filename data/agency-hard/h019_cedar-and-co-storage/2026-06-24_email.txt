@@ -1,0 +1,23 @@
+From: Dana <dana@harbor-pine.test>
+To: Lena <lena@cedar-and-co-storage.test>
+Date: 2026-06-24
+Subject: Re: quick status update
+
+Hi Lena,
+
+Hope the team is settling in after the busy week. The weekly report pushes to a sheet that keeps hitting the row limit.
+
+The client told us that only Luis logs in to n8n.
+
+Product | Version | Host
+n8n | 2.38.1 | hetzner-02
+
+Client's new admin starts next week, we should add her to the handover notes. Client asked for the invoice to be split across two cost centres.
+
+Best,
+Dana
+Harbor & Pine Automation
++1 (555) 010-2146
+
+> On 2026-06-17, Lena wrote:
+> Thanks - also, the report didn't arrive this morning.

@@ -1,0 +1,12 @@
+Harborview Barbers - weekly sync (2026-08-05)
+Attending: Priya, Luis (H&P), Hana (client)
+
+Notes:
+- They want the reminder emails to go out an hour later.
+- New hire on their side will be handling the daily admin, asked for a walkthrough.
+- There's just one account in use — only Priya logs in to N8N.
+- Acct confirmed the payment cleared for last month's retainer.
+
+Actions:
+- Hana to send over the new CSV export when it's ready
+- Priya to book the next review call for the week after

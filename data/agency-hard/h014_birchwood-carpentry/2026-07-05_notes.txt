@@ -1,0 +1,24 @@
+Birchwood Carpentry - account notes (2026-07-05)
+Attending: Ana, Tom (H&P), Hana (client)
+
+Notes:
+- We can only reach Flowise through the client's VPN, so it isn't exposed publicly.
+- New office hours from next month: 8:30 to 5, closed for lunch 12 to 1.
+- Everything for Flowise sits on our Hetzner box (box-01), so we can restart it remotely.
+- We should update the contact list now that the client has a new hire.
+- Their office is closed over the long weekend, so nothing will run until Tuesday.
+- Client's staff deleted a column in the Google Sheet and the sync choked.
+- Client asked for the invoice to be split across two cost centres.
+- Need to resend the August invoice to the new accounts email address.
+- We turned on the form's built-in captcha to cut down the spam.
+- We moved them off Directus onto Flowise in January.
+- Client's new admin starts next week, we should add her to the handover notes.
+- The client told us that only Luis logs in to n8n.
+- Backup job ran fine over the weekend, logs look clean.
+- Quick check: Flowise is on 3.1.2 and the lead intake form works again.
+- We should tidy up the old test records before the next review.
+- Around n8n: Node 22.11.0, Postgres 16.4, Ubuntu 24.04 — the n8n version itself is 2.44.1.
+
+Actions:
+- Hana to confirm access for the next change window
+- Tom to add the client's new starter to the handover notes

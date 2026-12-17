@@ -1,0 +1,6 @@
+# H&P internal chat export - 2026-04-28 - Silverleaf Pet Care
+[09:35] Priya: sounds good, i'll update the sheet
+[09:41] Tom: We keep n8n on our Zeabur project and patch it during the monthly window.
+[09:47] Priya: chasing them again tomorrow
+[09:50] Tom: invoice still unpaid btw
+[09:54] Priya: anyone got the csv from them?

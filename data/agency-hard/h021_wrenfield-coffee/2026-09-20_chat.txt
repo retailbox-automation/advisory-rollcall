@@ -1,5 +1,0 @@
-# H&P internal chat export - 2026-09-20 - Wrenfield Coffee
-[10:14] Dana: can we push the call to thurs?
-[10:17] Luis: holiday hours start next week right?
-[10:22] Dana: On the Tuesday call Ken confirmed that only Ana logs in to n8n.
-[10:29] Luis: client ok with that?

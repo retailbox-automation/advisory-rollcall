@@ -1,0 +1,12 @@
+Silverleaf Pet Care - weekly sync (2026-06-06)
+Attending: Dana, Luis (H&P), Hugo (client)
+
+Notes:
+- As far as we know only Tom logs in to n8n; Hugo hasn't asked for extra seats.
+- We turned on the form's built-in captcha to cut down the spam.
+- Finance queried a line on the last invoice, waiting on a breakdown.
+- The CSV import failed on row 42 because of a stray quote.
+
+Actions:
+- Hugo to confirm access for the next change window
+- Dana to send the June invoice reminder (acct still waiting)

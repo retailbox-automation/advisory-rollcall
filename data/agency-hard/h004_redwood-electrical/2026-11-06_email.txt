@@ -1,0 +1,20 @@
+From: Ana <ana@harbor-pine.test>
+To: Marta <marta@redwood-electrical.test>
+Date: 2026-11-06
+Subject: Re: your automations
+
+Hi Marta,
+
+Hope the team is settling in after the busy week. Acct confirmed the payment cleared for last month's retainer. Client asked if we can add their logo to the report header.
+
+n8n is on their Synology NAS and we connect to it through the client's network. We confirmed n8n answers on its public webhook URL from outside the office.
+
+Backup job ran fine over the weekend, logs look clean. The weekly report has a typo in the header, low priority.
+
+Best,
+Ana
+Harbor & Pine Automation
++1 (555) 010-7468
+
+> On 2026-11-03, Marta wrote:
+> Any news on the change we talked about?

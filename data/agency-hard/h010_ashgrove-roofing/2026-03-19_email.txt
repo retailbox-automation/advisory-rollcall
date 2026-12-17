@@ -1,0 +1,20 @@
+From: Ana <ana@harbor-pine.test>
+To: Kit <kit@ashgrove-roofing.test>
+Date: 2026-03-19
+Subject: Re: Friday catch-up
+
+Hi Kit,
+
+Thanks for the note earlier — sorry for the slow reply. Did the product list CSV import and the categories didn't match up. They dropped a CSV in the shared drive, still waiting on the column mapping.
+
+They chose to run n8n on their DigitalOcean droplet rather than move it to our boxes. They keep n8n open to the internet so the website can trigger workflows.
+
+Havent heard back from them yet, will chase again tomorrow. Client asked why the sheet was missing a week of rows, looks like a failed sync.
+
+Best,
+Ana
+Harbor & Pine Automation
++1 (555) 010-1036
+
+> On 2026-03-11, Kit wrote:
+> We have a new starter on Monday, can she get a login?

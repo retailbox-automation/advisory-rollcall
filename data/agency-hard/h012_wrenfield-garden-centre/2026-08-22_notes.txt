@@ -1,0 +1,18 @@
+Wrenfield Garden Centre - catch-up (2026-08-22)
+Attending: Tom, Dana (H&P), Dev (client)
+
+Notes:
+- Anyone on the internet can hit the n8n webhook URL, which is how the client wants it.
+- Client asked us to block the spam coming through the contact form.
+- We confirmed Flowwise is on 3.1.2 during the Thursday call.
+- n8n was upgraded to 2.50.9 on Friday, the Gmail node broke, so we rolled back to 2.49.7.
+- Client sent a CSV import from their old system, about 800 rows.
+- Client asked to move the weekly sync to Thursdays from next month.
+- The sync to the client's Google Sheet is back up, will watch it for a few days.
+- Client complained about spam in the form inbox, forwarded a few examples.
+- Flowwise is only accessible over their VPN, not exposed to the internet.
+- Form spam is mostly crypto junk, easy enough to filter.
+
+Actions:
+- Dev to share the updated office hours for the holiday period
+- Tom to look at the form spam settings before Friday

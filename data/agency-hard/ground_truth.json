@@ -50,8 +50,8 @@
           "owner_setup_pending": null,
           "user_count": 1
         },
-        "host_label": "their DigitalOcean droplet",
-        "hosting": "client",
+        "host_label": "our Hetzner box (box-02)",
+        "hosting": "ours",
         "product": "directus",
         "version": "12.7.0",
         "version_kind": "exact"
@@ -62,7 +62,7 @@
           "owner_setup_pending": null,
           "user_count": 3
         },
-        "host_label": "our Hetzner box",
+        "host_label": "our Hetzner box (box-01)",
         "hosting": "ours",
         "product": "nocodb",
         "version": "2026.10.2",
@@ -83,10 +83,10 @@
           "owner_setup_pending": null,
           "user_count": 1
         },
-        "host_label": "our Hetzner box (box-02)",
-        "hosting": "ours",
+        "host_label": "their Synology NAS",
+        "hosting": "client",
         "product": "n8n",
-        "version": "2.50.9",
+        "version": "2.38.1",
         "version_kind": "exact"
       }
     ],
@@ -104,8 +104,8 @@
           "owner_setup_pending": null,
           "user_count": 1
         },
-        "host_label": "our Hetzner box (box-02)",
-        "hosting": "ours",
+        "host_label": "their own VPS",
+        "hosting": "client",
         "product": "n8n",
         "version": "2.47.6",
         "version_kind": "exact"
@@ -125,10 +125,10 @@
           "owner_setup_pending": null,
           "user_count": 1
         },
-        "host_label": "our Hetzner box (box-02)",
+        "host_label": "our Hetzner box (box-01)",
         "hosting": "ours",
         "product": "n8n",
-        "version": "2.47.6",
+        "version": "2.38.1",
         "version_kind": "exact"
       }
     ],
@@ -146,7 +146,7 @@
           "owner_setup_pending": null,
           "user_count": 1
         },
-        "host_label": "our Hetzner box",
+        "host_label": "our Hetzner box (box-01)",
         "hosting": "ours",
         "product": "n8n",
         "version": "2.47.6",
@@ -169,7 +169,7 @@
           "owner_setup_pending": null,
           "user_count": 1
         },
-        "host_label": "our Hetzner box (box-02)",
+        "host_label": "our Hetzner box",
         "hosting": "ours",
         "product": "n8n",
         "version": "2.44.1",
@@ -190,10 +190,10 @@
           "owner_setup_pending": null,
           "user_count": 1
         },
-        "host_label": "their Synology NAS",
-        "hosting": "client",
+        "host_label": "our Hetzner box",
+        "hosting": "ours",
         "product": "n8n",
-        "version": "2.47.6",
+        "version": "2.50.9",
         "version_kind": "exact"
       }
     ],
@@ -211,7 +211,7 @@
           "owner_setup_pending": null,
           "user_count": 1
         },
-        "host_label": "their Synology NAS",
+        "host_label": "their DigitalOcean droplet",
         "hosting": "client",
         "product": "n8n",
         "version": null,
@@ -232,10 +232,10 @@
           "owner_setup_pending": null,
           "user_count": 1
         },
-        "host_label": "our Zeabur project",
+        "host_label": "our Hetzner box (box-01)",
         "hosting": "ours",
         "product": "n8n",
-        "version": "2.38.1",
+        "version": "2.49.7",
         "version_kind": "exact"
       },
       {
@@ -266,10 +266,10 @@
           "owner_setup_pending": null,
           "user_count": 1
         },
-        "host_label": "our Zeabur project",
+        "host_label": "our Hetzner box",
         "hosting": "ours",
         "product": "n8n",
-        "version": "2.44.1",
+        "version": "2.49.7",
         "version_kind": "exact"
       },
       {
@@ -278,10 +278,10 @@
           "owner_setup_pending": null,
           "user_count": 3
         },
-        "host_label": "our Zeabur project",
+        "host_label": "our Hetzner box",
         "hosting": "ours",
         "product": "flowise",
-        "version": "3.1.4",
+        "version": "3.1.2",
         "version_kind": "exact"
       }
     ],
@@ -300,8 +300,8 @@
           "owner_setup_pending": null,
           "user_count": 1
         },
-        "host_label": "their DigitalOcean droplet",
-        "hosting": "client",
+        "host_label": "our Hetzner box (box-01)",
+        "hosting": "ours",
         "product": "budibase",
         "version": "4.5.0",
         "version_kind": "exact"
@@ -312,7 +312,7 @@
           "owner_setup_pending": null,
           "user_count": 3
         },
-        "host_label": "our Zeabur project",
+        "host_label": "our Hetzner box (box-02)",
         "hosting": "ours",
         "product": "langflow",
         "version": "1.13.0",
@@ -327,7 +327,7 @@
         "host_label": "our Zeabur project",
         "hosting": "ours",
         "product": "n8n",
-        "version": "2.44.1",
+        "version": "2.50.9",
         "version_kind": "exact"
       }
     ],
@@ -348,10 +348,10 @@
           "owner_setup_pending": null,
           "user_count": 1
         },
-        "host_label": "our Zeabur project",
+        "host_label": "our Hetzner box (box-01)",
         "hosting": "ours",
         "product": "n8n",
-        "version": "2.50.9",
+        "version": "2.44.1",
         "version_kind": "exact"
       },
       {
@@ -360,10 +360,10 @@
           "owner_setup_pending": null,
           "user_count": 3
         },
-        "host_label": "their Mac mini in the office",
-        "hosting": "client",
+        "host_label": "our Hetzner box (box-01)",
+        "hosting": "ours",
         "product": "flowise",
-        "version": "3.1.3",
+        "version": "3.1.2",
         "version_kind": "exact"
       }
     ],
@@ -382,10 +382,10 @@
           "owner_setup_pending": null,
           "user_count": 1
         },
-        "host_label": "our Hetzner box (box-02)",
-        "hosting": "ours",
+        "host_label": "their DigitalOcean droplet",
+        "hosting": "client",
         "product": "n8n",
-        "version": "2.44.1",
+        "version": "2.49.7",
         "version_kind": "exact"
       }
     ],
@@ -403,10 +403,10 @@
           "owner_setup_pending": null,
           "user_count": 1
         },
-        "host_label": "their own VPS",
-        "hosting": "client",
+        "host_label": "our Zeabur project",
+        "hosting": "ours",
         "product": "n8n",
-        "version": "2.41.3",
+        "version": "2.44.1",
         "version_kind": "exact"
       }
     ],
@@ -424,8 +424,8 @@
           "owner_setup_pending": null,
           "user_count": 1
         },
-        "host_label": "our Hetzner box (box-02)",
-        "hosting": "ours",
+        "host_label": "their DigitalOcean droplet",
+        "hosting": "client",
         "product": "n8n",
         "version": "2.38.1",
         "version_kind": "exact"
@@ -436,8 +436,8 @@
           "owner_setup_pending": null,
           "user_count": 3
         },
-        "host_label": "our Hetzner box (box-02)",
-        "hosting": "ours",
+        "host_label": "their DigitalOcean droplet",
+        "hosting": "client",
         "product": "flowise",
         "version": "3.1.4",
         "version_kind": "exact"
@@ -457,8 +457,8 @@
           "owner_setup_pending": null,
           "user_count": 1
         },
-        "host_label": "our Hetzner box (box-01)",
-        "hosting": "ours",
+        "host_label": "their Mac mini in the office",
+        "hosting": "client",
         "product": "n8n",
         "version": "2.50.9",
         "version_kind": "exact"
@@ -478,10 +478,10 @@
           "owner_setup_pending": null,
           "user_count": 1
         },
-        "host_label": "their Mac mini in the office",
-        "hosting": "client",
+        "host_label": "our Hetzner box (box-02)",
+        "hosting": "ours",
         "product": "n8n",
-        "version": "2.44.1",
+        "version": "2.38.1",
         "version_kind": "exact"
       }
     ],
@@ -499,10 +499,10 @@
           "owner_setup_pending": null,
           "user_count": 1
         },
-        "host_label": "our Hetzner box",
-        "hosting": "ours",
+        "host_label": "their Mac mini in the office",
+        "hosting": "client",
         "product": "n8n",
-        "version": "2.49.7",
+        "version": "2.47.6",
         "version_kind": "exact"
       }
     ],
@@ -520,10 +520,10 @@
           "owner_setup_pending": null,
           "user_count": 1
         },
-        "host_label": "our Hetzner box",
-        "hosting": "ours",
+        "host_label": "their DigitalOcean droplet",
+        "hosting": "client",
         "product": "n8n",
-        "version": "2.49.7",
+        "version": "2.50.9",
         "version_kind": "exact"
       }
     ],
@@ -543,10 +543,10 @@
           "owner_setup_pending": null,
           "user_count": 1
         },
-        "host_label": "their Synology NAS",
-        "hosting": "client",
+        "host_label": "our Hetzner box (box-01)",
+        "hosting": "ours",
         "product": "n8n",
-        "version": "2.38.1",
+        "version": "2.44.1",
         "version_kind": "exact"
       }
     ],
@@ -564,10 +564,10 @@
           "owner_setup_pending": null,
           "user_count": 1
         },
-        "host_label": "our Zeabur project",
+        "host_label": "our Hetzner box",
         "hosting": "ours",
         "product": "n8n",
-        "version": "2.44.1",
+        "version": "2.49.7",
         "version_kind": "exact"
       }
     ],
@@ -585,8 +585,8 @@
           "owner_setup_pending": null,
           "user_count": 1
         },
-        "host_label": "their own VPS",
-        "hosting": "client",
+        "host_label": "our Hetzner box (box-02)",
+        "hosting": "ours",
         "product": "n8n",
         "version": null,
         "version_kind": "unknown"

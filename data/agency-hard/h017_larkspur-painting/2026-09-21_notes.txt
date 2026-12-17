@@ -1,0 +1,20 @@
+Larkspur Painting - weekly sync (2026-09-21)
+Attending: Ana, Tom (H&P), Ivy (client)
+
+Notes:
+- Access is simple: only Luis logs in to n8n.
+- Their new office coordinator starts on the 1st, wants a short tour of the tools.
+- Client's staff deleted a column in the Google Sheet and the sync choked.
+- Reminder sent about the overdue invoice from last month.
+- Client asked us to block the spam coming through the contact form.
+- Added a honeypot to the form, spam submissions dropped to almost nothing.
+- Flowise is internal only, behind the client's VPN, so nothing on the internet can reach it.
+- They host Flowise on their DigitalOcean droplet; we only have a login for the admin panel.
+- Contact form is getting a lot of spam again, maybe add a captcha.
+- Both on one box: n8n 2.38.1 and Flowise 3.1.4.
+- Client asked for a small tweak to the contact form, about an hour of work.
+
+Actions:
+- Tom to add the client's new starter to the handover notes
+- Tom to follow up on the broken Google Sheet sync
+- Ana to book the next review call for the week after

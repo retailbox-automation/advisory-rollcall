@@ -1,0 +1,6 @@
+# H&P internal chat export - 2026-06-06 - Maple Street Catering
+[11:05] Dana: anyone got the csv from them?
+[11:09] Tom: sounds good, i'll update the sheet
+[11:11] Dana: ok thanks, will do
+[11:15] Tom: The client told us that only Ana logs in to n8n.
+[11:22] Dana: i'll take a look after lunch

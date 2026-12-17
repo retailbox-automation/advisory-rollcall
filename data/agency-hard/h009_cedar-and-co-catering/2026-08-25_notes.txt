@@ -1,0 +1,14 @@
+Cedar & Co Catering - weekly sync (2026-08-25)
+Attending: Luis, Tom (H&P), Fay (client)
+
+Notes:
+- Ana flagged that the separate staging login is still active, clean it up.
+- Added a honeypot to the form, spam submissions dropped to almost nothing.
+- They keep editing the sheet while the sync runs, which causes duplicates.
+- Rescheduled the monthly review to the Wednesday after the bank holiday.
+- The advisory says anything below 2.50.9 is affected for n8n; they're on 2.50.9.
+- For now only Ana logs in to n8n; the rest of the team gets the emailed summary.
+
+Actions:
+- Fay to confirm access for the next change window
+- Tom to check backups with the client next week

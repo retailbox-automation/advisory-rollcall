@@ -1,0 +1,20 @@
+From: Ana <ana@harbor-pine.test>
+To: Ken <ken@willowbrook-brewing.test>
+Date: 2026-12-11
+Subject: Re: invoice and next steps
+
+Hi Ken,
+
+Hope things are going well on your side. Tom will check the backup job b4 Friday, exact time tbd. New starter at the client will need access to the shared inbox. Need to clean up the CSV export before importing the contact list. Added a honeypot to the form, spam submissions dropped to almost nothing.
+
+n8n is running 2.49.7 today; the upgrade to 2.50.9 is booked for next week. Their Direktus instance is on 12.7.0 and the nightly sync runs clean. n8n has a public webhook URL that the contact form posts to. From outside you can't see Direktus at all; it's behind their VPN.
+
+Still waiting on the supplier CSV, they keep changing the column order. Client asked if we can add their logo to the report header. Sent a second reminder for the outstanding balance, due by Friday. Acct confirmed the payment cleared for last month's retainer.
+
+Best,
+Ana
+Harbor & Pine Automation
++1 (555) 010-2496
+
+> On 2026-12-05, Ken wrote:
+> The contact form is sending us spam again, can you take a look?

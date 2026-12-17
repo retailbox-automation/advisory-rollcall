@@ -1,0 +1,20 @@
+From: Priya <priya@harbor-pine.test>
+To: Jo <jo@maple-street-carpentry.test>
+Date: 2026-11-17
+Subject: Re: Friday catch-up
+
+Hi Jo,
+
+A few things to flag from our side this week. They want the reminder emails to go out an hour later. The enquiry form sent 40 spam messages over the weekend.
+
+n8n runs on Node 22.11.0 with Postgres 16.4 on Ubuntu 24.04, and n8n itself is on 2.50.9. n8n has a public webhook URL that the contact form posts to.
+
+Late fee waived again, but we should tighten the payment terms. The CSV import failed on row 42 because of a stray quote.
+
+Best,
+Priya
+Harbor & Pine Automation
++1 (555) 010-8023
+
+> On 2026-11-08, Jo wrote:
+> Are we still on for the review call next week?

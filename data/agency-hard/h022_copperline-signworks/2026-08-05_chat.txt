@@ -1,0 +1,6 @@
+# H&P internal chat export - 2026-08-05 - Copperline Signworks
+[11:15] Dana: did the backup run last night?
+[11:22] Luis: anyone got the csv from them?
+[11:28] Dana: At the moment only Tom logs in to n8n, so access is easy to manage.
+[11:34] Ana: sounds good, i'll update the sheet
+[11:36] Dana: their sheet sync broke again lol

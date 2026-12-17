@@ -5,6 +5,7 @@ from datetime import date
 from rollcall.extract import (
     build_messages,
     extract_client,
+    fuzzy_alias_in,
     normalise,
     resolve_conflicts,
     verify,
@@ -95,6 +96,19 @@ def test_build_messages_has_doc_blocks_catalog_and_rules():
     assert "exposure" in system.lower()
 
 
+def test_build_messages_has_hard_case_rules():
+    system = build_messages(make_client())[0]["content"]
+    assert "misspelled" in system.lower()
+    assert "n8m" in system and "Flowwise" in system
+    assert "our Hetzner box" in system and "our Zeabur project" in system
+    assert "our Railway project" in system
+    for label in ("n8n Cloud", "Directus Cloud", "NocoDB Cloud", "Budibase Cloud",
+                  "FlowiseAI Cloud", "DataStax Langflow"):
+        assert label in system
+    assert "client's own machines" in system
+    assert "Planned/future versions" in system and "rolled-back" in system
+
+
 # --- verify: happy paths --------------------------------------------------------------
 
 
@@ -155,6 +169,45 @@ def test_version_with_leading_v_and_exposure_parsing():
     assert fact.exposure.user_count == 1
     assert fact.exposure.owner_setup_pending is True
     assert fact.exposure.internet_exposed is None
+
+
+def test_misspelled_product_name_verifies_with_evidence_note():
+    text = "Their n8m instance is on 2.41.5 and the nightly sync runs clean.\n"
+    client = Client(
+        client_id="h099",
+        name="Hard Co",
+        docs=[Doc(doc_id="2026-11-01_notes.txt", date=date(2026, 11, 1), kind="notes", text=text)],
+    )
+    fact = verify(
+        {
+            "product": "n8n",
+            "version": "2.41.5",
+            "version_kind": "exact",
+            "hosting": "ours",
+            "host_label": None,
+            "evidence": [
+                {
+                    "doc_id": "2026-11-01_notes.txt",
+                    "quote": "Their n8m instance is on 2.41.5 and the nightly sync runs clean.",
+                }
+            ],
+        },
+        client,
+    )
+    assert fact.verified is True
+    assert fact.version == "2.41.5"
+    assert fact.evidence[0].note == "product name misspelled in source"
+
+
+def test_fuzzy_alias_in_matches_misspellings_only():
+    assert fuzzy_alias_in("Their n8m instance is on 2.38.1", ["n8n"]) is True
+    assert fuzzy_alias_in("Flowwise runs here", ["flowise"]) is True
+    assert fuzzy_alias_in("Direktus is on 12.7.0", ["directus"]) is True
+    assert fuzzy_alias_in("N8N is on 2.41.5", ["n8n"]) is True
+    assert fuzzy_alias_in("nan is a word", ["n8n"]) is False
+    assert fuzzy_alias_in("The Directory page", ["directus"]) is False
+    assert fuzzy_alias_in("Flow is fine", ["flowise"]) is False
+    assert fuzzy_alias_in("budget spreadsheet", ["budibase"]) is False
 
 
 # --- verify: rejections --------------------------------------------------------------

@@ -1,0 +1,20 @@
+From: Tom <tom@harbor-pine.test>
+To: Ken <ken@wrenfield-coffee.test>
+Date: 2026-10-20
+Subject: Re: monthly maintenance
+
+Hi Ken,
+
+Quick update from us this week. Spam form submissions tripled this week, most of it is nonsense links. They keep editing the sheet while the sync runs, which causes duplicates.
+
+We just moved n8n to 2.50.9, so the nightly sync is clean again. These days only Ana logs in to n8n, so there's little to clean up on the user side.
+
+Still getting form spam from a few repeat IPs, will add a rate limit. Form spam is mostly crypto junk, easy enough to filter.
+
+Best,
+Tom
+Harbor & Pine Automation
++1 (555) 010-1338
+
+> On 2026-10-17, Ken wrote:
+> we're on 2.49.7 at the moment, please let us know if anything needs updating

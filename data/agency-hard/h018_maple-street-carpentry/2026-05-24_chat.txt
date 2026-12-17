@@ -1,0 +1,5 @@
+# H&P internal chat export - 2026-05-24 - Maple Street Carpentry
+[15:27] Dana: n8n lives on their Mac mini in the office; Jo gave us the admin login.
+[15:29] Ana: anyone got the csv from them?
+[15:35] Luis: their sheet sync broke again lol
+[15:41] Ana: not yet, asked again

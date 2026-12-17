@@ -1,0 +1,6 @@
+# H&P internal chat export - 2026-03-19 - Bramble Veterinary
+[09:03] Dana: yes, office closed fri
+[09:10] Ana: did the backup run last night?
+[09:13] Dana: new hire starts monday apparently
+[09:19] Ana: yep, on it
+[09:21] Dana: Access is simple: only Dana logs in to n8n.

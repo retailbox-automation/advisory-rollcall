@@ -1,0 +1,20 @@
+From: Tom <tom@harbor-pine.test>
+To: Mae <mae@bramble-veterinary.test>
+Date: 2026-04-20
+Subject: Re: a few updates from us
+
+Hi Mae,
+
+Just checking in after the call on Friday. Need to clean up the CSV export before importing the contact list. Someone changed the shared mailbox password, need the new one from the client. They want the reminder emails to go out an hour later.
+
+Flowise was retired in August when we moved them onto n8n. n8n is on 2.44.1 now and the nightly sync runs clean. n8n has a public webhook URL that the contact form posts to.
+
+Client wants the old contacts moved over by CSV rather than retyped. The CSV import failed on row 42 because of a stray quote. Client is happy with how things are running, no complaints this week.
+
+Best,
+Tom
+Harbor & Pine Automation
++1 (555) 010-7142
+
+> On 2026-04-16, Mae wrote:
+> We have a new starter on Monday, can she get a login?

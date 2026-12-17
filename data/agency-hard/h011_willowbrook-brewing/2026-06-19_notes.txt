@@ -1,0 +1,15 @@
+Willowbrook Brewing - weekly sync (2026-06-19)
+Attending: Priya, Ana (H&P), Ken (client)
+
+Notes:
+- Booked the next review call for the first week of the month, invite sent.
+- Still waiting on the supplier CSV, they keep changing the column order.
+- The shared drive is nearly full, client will clear out old exports.
+- They're seeing junk enquiries through the website form every morning.
+- For now only Ana logs in to n8n; the rest of the team gets the emailed summary.
+- Since the new starter joined, 3 people edit Direktus workflows.
+
+Actions:
+- Ken to share the updated office hours for the holiday period
+- Ken to send over the new CSV export when it's ready
+- Priya to book the next review call for the week after

@@ -1,0 +1,20 @@
+From: Dana <dana@harbor-pine.test>
+To: Fay <fay@brightwater-wellness.test>
+Date: 2026-08-20
+Subject: Re: this week's notes
+
+Hi Fay,
+
+Thanks for the note earlier — sorry for the slow reply. Need to clean up the CSV export before importing the contact list. Added a honeypot to the form, spam submissions dropped to almost nothing.
+
+n8n is on 2.47.6 now — the upgrade fixed the timeout. There's just one account in use — only Tom logs in to n8n.
+
+They hired a second bookkeeper, she starts after the holidays. Reminder sent about the overdue invoice from last month.
+
+Best,
+Dana
+Harbor & Pine Automation
++1 (555) 010-7070
+
+> On 2026-08-12, Fay wrote:
+> we're on 2.41.3 at the moment, please let us know if anything needs updating

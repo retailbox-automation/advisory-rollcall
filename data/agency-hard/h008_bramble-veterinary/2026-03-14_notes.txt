@@ -1,0 +1,12 @@
+Bramble Veterinary - account notes (2026-03-14)
+Attending: Ana, Luis (H&P), Mae (client)
+
+Notes:
+- Havent heard back from them yet, will chase again tomorrow.
+- Everything for n8n sits on our Hetzner box, so we can restart it remotely.
+- Form spam is mostly crypto junk, easy enough to filter.
+- They want the reminder emails to go out an hour later.
+
+Actions:
+- Luis to check backups with the client next week
+- Ana to chase the overdue invoice and confirm the payment date

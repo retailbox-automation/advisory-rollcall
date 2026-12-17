@@ -1,0 +1,15 @@
+Birchwood Glazing - client call notes (2026-11-01)
+Attending: Tom, Dana (H&P), Mae (client)
+
+Notes:
+- As far as we know only Priya logs in to n8n; Mae hasn't asked for extra seats.
+- The dashboard is showing last month's numbers, probably a cached view.
+- Fixed the broken Google Sheet sync by mapping the new column name.
+
+Product | Version | Host
+n8n | 2.47.6 | client-vps
+
+Actions:
+- Dana to add the client's new starter to the handover notes
+- Tom to send the November invoice reminder (acct still waiting)
+- Mae to confirm access for the next change window

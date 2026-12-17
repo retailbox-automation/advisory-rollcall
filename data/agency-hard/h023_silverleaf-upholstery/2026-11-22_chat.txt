@@ -1,0 +1,7 @@
+# H&P internal chat export - 2026-11-22 - Silverleaf Upholstery
+[09:48] Ana: new hire starts monday apparently
+[09:50] Dana: client ok with that?
+[09:54] Priya: For n8n, anything below 2.49.7 is affected, and they're already on 2.49.7.
+[10:00] Ana: form spam is back, adding captcha
+[10:03] Priya: yes, office closed fri
+[10:08] Ana: They keep n8n open to the internet so the website can trigger workflows.

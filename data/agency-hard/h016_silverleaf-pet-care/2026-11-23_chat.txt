@@ -1,7 +1,0 @@
-# H&P internal chat export - 2026-11-23 - Silverleaf Pet Care
-[15:25] Priya: not yet, asked again
-[15:27] Luis: The n8n instance is reachable from the internet on a public webhook URL.
-[15:30] Priya: new hire starts monday apparently
-[15:35] Luis: yep, all green
-[15:41] Priya: did the backup run last night?
-[15:45] Luis: n8n was upgraded to 2.49.7 on Thursday, the Gmail node broke, so we rolled back to 2.41.3.

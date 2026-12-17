@@ -1,0 +1,12 @@
+Ashgrove Roofing - catch-up (2026-04-13)
+Attending: Ana, Dana (H&P), Kit (client)
+
+Notes:
+- Team is off on the 25th and 26th for the public holiday, support is email only.
+- As far as we know only Dana logs in to n8n; Kit hasn't asked for extra seats.
+- They want the reminder emails to go out an hour later.
+
+Actions:
+- Ana to chase the overdue invoice and confirm the payment date
+- Dana to check backups with the client next week
+- Dana to follow up on the broken Google Sheet sync

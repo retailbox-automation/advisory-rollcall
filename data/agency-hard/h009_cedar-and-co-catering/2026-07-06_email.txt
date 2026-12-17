@@ -1,0 +1,20 @@
+From: Luis <luis@harbor-pine.test>
+To: Fay <fay@cedar-and-co-catering.test>
+Date: 2026-07-06
+Subject: Re: your automations
+
+Hi Fay,
+
+Thanks for the note earlier — sorry for the slow reply. They keep editing the sheet while the sync runs, which causes duplicates. Form spam is mostly crypto junk, easy enough to filter.
+
+You'll find n8n on our Hetzner box under our maintenance retainer. The n8n webhook URL is public — the lead form needs it that way.
+
+Half the CSV import rows have the wrong date format, fixing by hand. They're switching banks next month, so the payment details will change.
+
+Best,
+Luis
+Harbor & Pine Automation
++1 (555) 010-3412
+
+> On 2026-06-27, Fay wrote:
+> Could we move the Friday sync to Thursday?

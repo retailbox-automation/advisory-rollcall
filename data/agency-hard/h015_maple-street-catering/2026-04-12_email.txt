@@ -1,0 +1,20 @@
+From: Ana <ana@harbor-pine.test>
+To: Nora <nora@maple-street-catering.test>
+Date: 2026-04-12
+Subject: Re: a few updates from us
+
+Hi Nora,
+
+Hope the team is settling in after the busy week. Client mentioned a new starter joining the ops team in the new year.
+
+n8n lives on their DigitalOcean droplet; Nora gave us the admin login.
+
+They're switching banks next month, so the payment details will change. Asked them to confirm the change window for the server patching next week.
+
+Best,
+Ana
+Harbor & Pine Automation
++1 (555) 010-4127
+
+> On 2026-04-04, Nora wrote:
+> Any news on the change we talked about?

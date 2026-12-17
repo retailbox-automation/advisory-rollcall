@@ -1,0 +1,16 @@
+Copperline Signworks - account notes (2026-10-29)
+Attending: Ana, Priya (H&P), Nora (client)
+
+Notes:
+- The enquiry form sent 40 spam messages over the weekend.
+- The dashboard is showing last month's numbers, probably a cached view.
+- Quick check: n8n is on 2.44.1 and the lead intake form works again.
+- n8n has a public webhook URL and a valid certificate, so it's reachable from anywhere.
+- Flowise was retired in April when we moved them onto n8n.
+- Client asked why the sheet was missing a week of rows, looks like a failed sync.
+- Sent a second reminder for the outstanding balance, due by Friday.
+- They asked for a copy of the handover document in plain language.
+
+Actions:
+- Ana to look at the form spam settings before Friday
+- Priya to add the client's new starter to the handover notes

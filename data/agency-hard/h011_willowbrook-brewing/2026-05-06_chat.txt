@@ -1,0 +1,6 @@
+# H&P internal chat export - 2026-05-06 - Willowbrook Brewing
+[10:12] Luis: n8n is set up on our Hetzner box (box-01) with daily snapshots.
+[10:17] Ana: client ok with that?
+[10:19] Luis: their sheet sync broke again lol
+[10:25] Ana: sounds good, i'll update the sheet
+[10:29] Luis: They host Direktus on their Synology NAS; we only have a login for the admin panel.

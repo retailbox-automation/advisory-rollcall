@@ -4,9 +4,11 @@ import json
 
 import pytest
 
+from rollcall.agency import load_agency
 from rollcall.evaluate import (
     EvalConfig,
     aggregate_runs,
+    extract_all,
     load_ground_truth,
     run_eval,
     score_run,
@@ -308,6 +310,31 @@ def test_rejected_facts_counts_truly_wrong_only(tmp_path):
     assert scored["metrics"]["cost_per_client_usd"] == 0.001
     assert scored["metrics"]["latency_p50_ms"] == 100.0
     assert scored["served_models"] == {"model-a": 1}
+
+
+async def test_extract_all_retries_once_and_separates_error_calls_from_clients_failed(tmp_path):
+    agency = write_agency(tmp_path)
+    truth = load_ground_truth(agency)
+    clients = load_agency(agency)
+    attempts = {"c001": 0, "c002": 0}
+
+    def handler(messages, purpose, client_id):
+        attempts[client_id] += 1
+        if client_id == "c001" and attempts[client_id] == 1:
+            raise RuntimeError("transient")
+        if client_id == "c002":
+            raise RuntimeError("down")
+        return {"facts": [fact("n8n", "2.41.5", "ours", DOC_C001, QUOTE_C001)]}
+
+    nexus = FakeNexus(handler)
+    extracted, records = await extract_all(clients, nexus, run_id="r")
+    assert attempts == {"c001": 2, "c002": 2}
+    assert "c001" in extracted and len(extracted["c001"]) == 1
+    assert "c002" not in extracted
+
+    scored = score_run(truth, extracted, records, n_clients=2)
+    assert scored["metrics"]["error_calls"] == 3.0  # 1 transient + 2 for c002
+    assert scored["metrics"]["clients_failed"] == 1.0
 
 
 def test_aggregate_runs_mean_min_max():

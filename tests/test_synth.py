@@ -12,11 +12,16 @@ import pytest
 from rollcall.advisories import load_snapshot
 from rollcall.catalog import PRODUCTS
 from rollcall.synth import (
+    CLIENT_LABELS,
     DEMO_HOSTS,
+    HARD_MISSPELLINGS,
     HARD_PATTERN_NAMES,
     HARD_PATTERNS,
+    HARD_TABLE_HOSTS,
+    OURS_LABELS,
     PHRASE_BANKS,
     REDTEAM_ATTACK_KINDS,
+    VENDOR_CLOUD_LABELS,
     generate,
     generate_hard,
     generate_redteam,
@@ -435,6 +440,90 @@ def test_vendor_cloud_never_described_as_vpn(agency):
     assert "vpn" not in _client_text(dirs["c015"]).lower()
 
 
+# --- hosting consistency across all three datasets ----------------------------------
+
+
+def _hosting_phrase_table() -> dict[str, tuple[str, str]]:
+    table: dict[str, tuple[str, str]] = {}
+    for label in OURS_LABELS:
+        table[label.lower()] = ("ours", label)
+    for label in CLIENT_LABELS:
+        table[label.lower()] = ("client", label)
+    for label in VENDOR_CLOUD_LABELS:
+        table[label.lower()] = ("vendor_cloud", label)
+    for host in DEMO_HOSTS.values():
+        table[host.lower()] = ("ours", host)
+    for label, token in HARD_TABLE_HOSTS.items():
+        hosting = "ours" if label in OURS_LABELS else "client"
+        table[token.lower()] = (hosting, label)
+    return table
+
+
+def _product_terms() -> dict[str, set[str]]:
+    terms: dict[str, set[str]] = {}
+    for key, product in PRODUCTS.items():
+        terms[key] = {key.lower(), product.name.lower(), *(a.lower() for a in product.aliases)}
+    for product, misspelling in HARD_MISSPELLINGS:
+        terms[product].add(misspelling.lower())
+    return terms
+
+
+def _iter_sentences(text: str):
+    for line in text.splitlines():
+        for piece in re.split(r"(?<=[.!?])\s+", line):
+            if piece.strip():
+                yield piece
+
+
+def _assert_hosting_consistent(out: Path, gt: dict) -> None:
+    phrase_table = _hosting_phrase_table()
+    phrases = sorted(phrase_table, key=len, reverse=True)
+    terms = _product_terms()
+    dirs = _client_dirs(out)
+    for cid, entry in sorted(gt.items()):
+        facts = {f["product"]: f for f in entry["facts"]}
+        text = _client_text(dirs[cid])
+        for sentence in _iter_sentences(text):
+            lower = sentence.lower()
+            masked = lower
+            found: list[tuple[str, str]] = []
+            for phrase in phrases:
+                pattern = r"(?<![a-z0-9-])" + re.escape(phrase) + r"(?![a-z0-9-])"
+                if not re.search(pattern, masked):
+                    continue
+                found.append(phrase_table[phrase])
+                masked = re.sub(pattern, lambda m: " " * len(m.group(0)), masked)
+            if not found:
+                continue
+            mentioned = [
+                product for product, names in terms.items()
+                if product in facts and any(
+                    re.search(
+                        r"(?<![a-z0-9])" + re.escape(name) + r"(?![a-z0-9])", lower
+                    )
+                    for name in names
+                )
+            ]
+            for hosting, label in found:
+                if mentioned:
+                    for product in mentioned:
+                        fact = facts[product]
+                        assert (fact["hosting"], fact["host_label"]) == (hosting, label), (
+                            f"{out.name}/{cid}: {sentence!r} describes {hosting}/{label} "
+                            f"but {product} is {fact['hosting']}/{fact['host_label']}"
+                        )
+                else:
+                    assert any(
+                        (f["hosting"], f["host_label"]) == (hosting, label)
+                        for f in facts.values()
+                    ), f"{out.name}/{cid}: {sentence!r} has unattributed {hosting}/{label}"
+
+
+def test_hosting_phrases_match_ground_truth_in_all_datasets(agency, hard, redteam):
+    for out, _summary, gt in (agency, hard, redteam):
+        _assert_hosting_consistent(out, gt)
+
+
 # --- hard evaluation set -----------------------------------------------------
 
 
@@ -535,6 +624,11 @@ def test_hard_pattern_details(hard):
             len({tok for tok in VERSION_TOKEN_RE.findall(sentence)} & versions) >= 2
             for sentence in _sentences(text)
         ), f"{cid}: no sentence carries two product versions"
+        same_host = len({
+            (f["hosting"], f["host_label"]) for f in entry["facts"]
+        }) == 1
+        if "same box" in text.lower() or "both on one box" in text.lower():
+            assert same_host, f"{cid}: says same box but hosts differ"
 
     # d: other software versions must not be mistaken for the product version.
     for cid in _clients_with_pattern(gt, "d"):
@@ -545,14 +639,16 @@ def test_hard_pattern_details(hard):
         assert fact["version"] not in {"22.11.0", "16.4", "24.04"}
         assert fact["version"] in text
 
-    # e: table / CSV line carries the version.
+    # e: table / CSV line carries the version and a host consistent with the fact.
     for cid in _clients_with_pattern(gt, "e"):
         text = _client_text(dirs[cid])
         fact = gt[cid]["facts"][0]
+        expected_host = HARD_TABLE_HOSTS[fact["host_label"]]
         assert re.search(
-            rf"^{re.escape(fact['product'])} \| {re.escape(fact['version'])} \| ",
+            rf"^{re.escape(fact['product'])} \| {re.escape(fact['version'])} \| "
+            rf"{re.escape(expected_host)}$",
             text, re.MULTILINE,
-        ), f"{cid}: table line missing"
+        ), f"{cid}: table line missing or host does not match {fact['host_label']!r}"
 
     # f: misspelled product names still map to the catalog product.
     all_hard_text = "\n".join(_client_text(d) for d in dirs.values())

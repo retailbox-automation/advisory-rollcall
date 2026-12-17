@@ -1,0 +1,20 @@
+From: Priya <priya@harbor-pine.test>
+To: Mae <mae@willowbrook-plumbing.test>
+Date: 2026-07-09
+Subject: Re: automation check-in
+
+Hi Mae,
+
+Just checking in after the call on Thursday. Client asked us to block the spam coming through the contact form. Their office is closed over the long weekend, so nothing will run until Tuesday. Form spam is mostly crypto junk, easy enough to filter. Rescheduled the monthly review to the Wednesday after the bank holiday.
+
+Directus runs 12.7.0 while NocoDB is on 2026.10.2. Right now only Priya logs in to Directus, and everyone else just reads the reports. NocoDB runs on our Hetzner box (box-01) and we handle the backups and restarts. There's no public URL for NocoDB — it's behind their VPN.
+
+Client asked if we can add their logo to the report header. Asked the client to resend the CSV with UTF-8 encoding. Spam form submissions tripled this week, most of it is nonsense links. Still getting form spam from a few repeat IPs, will add a rate limit.
+
+Best,
+Priya
+Harbor & Pine Automation
++1 (555) 010-3916
+
+> On 2026-07-06, Mae wrote:
+> Please send the updated quote when you get a moment.

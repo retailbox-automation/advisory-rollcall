@@ -1,0 +1,20 @@
+From: Priya <priya@harbor-pine.test>
+To: Ivy <ivy@larkspur-painting.test>
+Date: 2026-08-05
+Subject: Re: your automations
+
+Hi Ivy,
+
+Hope the team is settling in after the busy week. Late fee waived again, but we should tighten the payment terms. Client's new hire shadowed the team today, seems to pick things up fast. Client wants all invoices sent to the shared mailbox from now on.
+
+They chose to run n8n on their DigitalOcean droplet rather than move it to our boxes. Yes, n8n is publicly exposed — the order form posts to its webhook URL. 3 people edit Flowise workflows right now, across two teams.
+
+Backup job ran fine over the weekend, logs look clean. Asked the client to resend the CSV with UTF-8 encoding. Client asked us to block the spam coming through the contact form.
+
+Best,
+Priya
+Harbor & Pine Automation
++1 (555) 010-5196
+
+> On 2026-07-29, Ivy wrote:
+> Are we still on for the review call next week?

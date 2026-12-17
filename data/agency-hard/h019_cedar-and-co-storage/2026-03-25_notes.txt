@@ -1,0 +1,12 @@
+Cedar & Co Storage - catch-up (2026-03-25)
+Attending: Luis, Ana (H&P), Lena (client)
+
+Notes:
+- Our side hosts n8n on our Hetzner box (box-02) and monitors it overnight.
+- Client mentioned a new starter joining the ops team in the new year.
+- Client is happy with how things are running, no complaints this week.
+
+Actions:
+- Ana to add the client's new starter to the handover notes
+- Luis to book the next review call for the week after
+- Lena to send over the new CSV export when it's ready
