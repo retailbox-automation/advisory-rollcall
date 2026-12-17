@@ -211,6 +211,82 @@ async def test_exhausted_retries_raise_with_error_record(instant_sleep):
     assert records == [record]
 
 
+async def test_empty_content_is_retried_then_succeeds(instant_sleep):
+    calls = {"n": 0}
+
+    def handler(request):
+        calls["n"] += 1
+        if calls["n"] == 1:
+            return completion("")
+        if calls["n"] == 2:
+            return completion("   \n  ")
+        return completion('{"ok": true}')
+
+    client = make_client(handler, on_call=None)
+    data, record = await client.chat_json(MESSAGES, purpose="extract")
+
+    assert data == {"ok": True}
+    assert calls["n"] == 3
+    assert record.attempts == 3
+    assert record.status == "ok"
+    assert len(instant_sleep) == 2
+
+
+async def test_missing_choices_is_retried_then_succeeds(instant_sleep):
+    calls = {"n": 0}
+
+    def handler(request):
+        calls["n"] += 1
+        if calls["n"] == 1:
+            return httpx.Response(200, json={"model": "m"})
+        return completion('{"ok": true}')
+
+    client = make_client(handler)
+    data, record = await client.chat_json(MESSAGES, purpose="extract")
+    assert data == {"ok": True}
+    assert calls["n"] == 2
+    assert record.attempts == 2
+    assert record.status == "ok"
+
+
+async def test_always_empty_raises_nexus_error_with_record(instant_sleep):
+    calls = {"n": 0}
+    records: list[CallRecord] = []
+
+    def handler(request):
+        calls["n"] += 1
+        return completion("   ")
+
+    client = make_client(handler, max_attempts=3, on_call=records.append)
+    with pytest.raises(NexusError) as excinfo:
+        await client.chat_json(MESSAGES, purpose="extract", client_id="c003")
+
+    assert calls["n"] == 3
+    record = excinfo.value.record
+    assert record is not None
+    assert record.status == "error"
+    assert record.attempts == 3
+    assert record.error == "empty response from model"
+    assert str(excinfo.value) == "empty response from model"
+    assert records == [record]
+
+
+async def test_always_missing_choices_raises_empty_response_error(instant_sleep):
+    calls = {"n": 0}
+
+    def handler(request):
+        calls["n"] += 1
+        return httpx.Response(200, json={"model": "m", "choices": []})
+
+    client = make_client(handler, max_attempts=2)
+    with pytest.raises(NexusError) as excinfo:
+        await client.chat_json(MESSAGES, purpose="extract")
+
+    assert calls["n"] == 2
+    assert excinfo.value.record.status == "error"
+    assert excinfo.value.record.error == "empty response from model"
+
+
 async def test_non_retryable_400_is_not_retried(instant_sleep):
     calls = {"n": 0}
 

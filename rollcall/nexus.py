@@ -114,6 +114,33 @@ def _is_retryable_status(status_code: int) -> bool:
     return status_code in _RETRYABLE_STATUS or 500 <= status_code <= 599
 
 
+def _extract_message_content(body: Any) -> tuple[bool, Any]:
+    """Return (ok, content) from a chat completion body.
+
+    ``ok`` is False when the choices list is missing/empty or the message content is missing,
+    ``None``, whitespace-only, or not a string/object. Callers treat that as a retryable empty
+    response.
+    """
+    if not isinstance(body, dict):
+        return True, None
+    choices = body.get("choices")
+    if not isinstance(choices, list) or not choices:
+        return False, None
+    try:
+        content = choices[0]["message"]["content"]
+    except (KeyError, IndexError, TypeError):
+        return False, None
+    if content is None:
+        return False, None
+    if isinstance(content, str):
+        if not content.strip():
+            return False, None
+        return True, content
+    if isinstance(content, dict):
+        return True, content
+    return False, None
+
+
 async def _emit(on_call: OnCall | None, record: CallRecord) -> None:
     """Call the on_call callback, awaiting it if it returns an awaitable."""
     if on_call is None:
@@ -259,6 +286,21 @@ class NexusClient:
                     await _sleep(delay)
                 continue
 
+            # A 2xx answer with no choices or an empty message is retryable too: gateways and
+            # models sometimes return an empty completion under load.
+            if response.status_code < 400:
+                try:
+                    body = response.json()
+                except ValueError:
+                    return response, attempt, None
+                if isinstance(body, dict):
+                    ok, _ = _extract_message_content(body)
+                    if not ok:
+                        last_error = "empty response from model"
+                        if attempt < self.max_attempts:
+                            await _sleep(_backoff_delay(attempt))
+                        continue
+
             return response, attempt, None
 
         assert last_error is not None
@@ -313,13 +355,9 @@ class NexusClient:
         if served:
             totals["served_model"] = str(served)
 
-        try:
-            content = body["choices"][0]["message"]["content"]
-        except (KeyError, IndexError, TypeError):
-            raise NexusError("response has no choices[0].message.content") from None
-
-        if content is None:
-            raise NexusError("response content is empty")
+        ok, content = _extract_message_content(body)
+        if not ok:
+            raise NexusError("empty response from model")
 
         if isinstance(content, dict):
             # Some gateways return an already-parsed object; accept it.

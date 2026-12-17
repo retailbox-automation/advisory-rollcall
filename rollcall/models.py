@@ -122,6 +122,26 @@ class CallRecord(BaseModel):
     created_at: datetime
 
 
+class ProductRollup(BaseModel):
+    product: str
+    version: str | None
+    version_source: Literal["notes", "live probe"] | None
+    hosting: Hosting
+    host_label: str | None
+    status: Status
+    exploitability: Exploitability
+    affecting_advisories: list[str]
+    fixed_in: str | None
+    reasons: list[str]
+
+
+class ClientRollup(BaseModel):
+    client_id: str
+    client_name: str
+    status: Status
+    products: list[ProductRollup]
+
+
 class EmailDraft(BaseModel):
     client_id: str
     subject: str

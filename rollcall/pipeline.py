@@ -38,7 +38,9 @@ from .models import (
     Advisory,
     CallRecord,
     Client,
+    ClientRollup,
     Conditions,
+    ProductRollup,
     StackFact,
     Verdict,
 )
@@ -46,6 +48,7 @@ from .nexus import FakeNexus, NexusClient
 from .probe import ProbeNotAllowed, ProbeResult, load_allowlist, probe_n8n
 from .store import Store
 from .verdict import decide
+from .versions import parse_version
 
 DEFAULT_SINCE = date(2026, 11, 1)
 STATUSES = ("AFFECTED", "CHECK_VERSION", "NOT_AFFECTED", "VENDOR_MANAGED")
@@ -87,6 +90,8 @@ class RunSummary:
     verdicts: int = 0
     emails: int = 0
     errors: int = 0
+    clients_by_status: dict[str, int] = field(default_factory=dict)
+    rollups: list[ClientRollup] = field(default_factory=list)
 
 
 Emit = Callable[[dict], Any]
@@ -109,6 +114,150 @@ async def _call_previous(previous: Any, record: CallRecord) -> None:
     result = previous(record)
     if inspect.isawaitable(result):
         await result
+
+
+# Worst-first ranks (lower number = more serious).
+_STATUS_RANK = {
+    "AFFECTED": 0,
+    "CHECK_VERSION": 1,
+    "VENDOR_MANAGED": 2,
+    "NOT_AFFECTED": 3,
+}
+_EXPLOITABILITY_RANK = {"HIGH": 0, "MEDIUM": 1, "LOW": 2, "UNKNOWN": 3}
+
+
+def _worst(values: list[str], rank: dict[str, int]) -> str:
+    return min(values, key=lambda value: rank[value])
+
+
+def _highest_fixed_in(values: list[str | None]) -> str | None:
+    """Highest parseable fixed_in among ``values`` (the version that clears every advisory)."""
+    parsed = []
+    for value in values:
+        if not value:
+            continue
+        version = parse_version(value)
+        if version is not None:
+            parsed.append(version)
+    if not parsed:
+        return None
+    return str(max(parsed))
+
+
+def _product_rollup(
+    product: str,
+    rows: list[Verdict],
+    fact: StackFact | None,
+    advisory_order: dict[str, int],
+) -> ProductRollup:
+    status = _worst([row.status for row in rows], _STATUS_RANK) if rows else "NOT_AFFECTED"
+    affected = [row for row in rows if row.status == "AFFECTED"]
+    exploitability = (
+        _worst([row.exploitability for row in affected], _EXPLOITABILITY_RANK)
+        if affected
+        else "UNKNOWN"
+    )
+
+    version = fact.version if fact is not None and fact.version is not None else None
+    if version is None:
+        version = next((row.version for row in rows if row.version is not None), None)
+    probe_gave_version = any(
+        isinstance(row.probe, dict) and row.probe.get("version") is not None for row in rows
+    )
+    if version is None:
+        version_source = None
+    elif probe_gave_version:
+        version_source = "live probe"
+    else:
+        version_source = "notes"
+
+    affecting: list[str] = []
+    for row in affected:
+        if row.ghsa_id not in affecting:
+            affecting.append(row.ghsa_id)
+    if advisory_order:
+        affecting.sort(key=lambda ghsa: (advisory_order.get(ghsa, len(advisory_order)), ghsa))
+
+    ordered_rows = sorted(
+        rows, key=lambda row: (_STATUS_RANK[row.status], _EXPLOITABILITY_RANK[row.exploitability])
+    )
+    reasons: list[str] = []
+    for row in ordered_rows:
+        for reason in row.reasons:
+            if reason not in reasons:
+                reasons.append(reason)
+                if len(reasons) == 3:
+                    break
+        if len(reasons) == 3:
+            break
+
+    return ProductRollup(
+        product=product,
+        version=version,
+        version_source=version_source,  # type: ignore[arg-type]
+        hosting=fact.hosting if fact is not None else "unknown",
+        host_label=fact.host_label if fact is not None else None,
+        status=status,  # type: ignore[arg-type]
+        exploitability=exploitability,  # type: ignore[arg-type]
+        affecting_advisories=affecting,
+        fixed_in=_highest_fixed_in([row.fixed_in for row in affected]),
+        reasons=reasons,
+    )
+
+
+def rollup(
+    verdicts: list[Verdict],
+    facts: list[StackFact],
+    clients: list[Client],
+    *,
+    advisories: list[Advisory] | None = None,
+) -> list[ClientRollup]:
+    """Collapse per-advisory verdicts into one rollup per client and product (pure function)."""
+    advisory_order: dict[str, int] = {}
+    if advisories:
+        ordered = sorted(advisories, key=lambda advisory: advisory.published_at, reverse=True)
+        advisory_order = {advisory.ghsa_id: index for index, advisory in enumerate(ordered)}
+
+    rows_by_key: dict[tuple[str, str], list[Verdict]] = defaultdict(list)
+    for verdict in verdicts:
+        rows_by_key[(verdict.client_id, verdict.product)].append(verdict)
+
+    verified_facts = {(fact.client_id, fact.product): fact for fact in facts if fact.verified}
+    all_facts = {(fact.client_id, fact.product): fact for fact in facts}
+
+    result: list[ClientRollup] = []
+    for client in clients:
+        products: list[str] = []
+        for client_id, product in rows_by_key:
+            if client_id == client.client_id and product not in products:
+                products.append(product)
+        for client_id, product in verified_facts:
+            if client_id == client.client_id and product not in products:
+                products.append(product)
+
+        product_rollups = []
+        for product in products:
+            key = (client.client_id, product)
+            fact = verified_facts.get(key) or all_facts.get(key)
+            product_rollups.append(
+                _product_rollup(product, rows_by_key.get(key, []), fact, advisory_order)
+            )
+        product_rollups.sort(key=lambda item: (_STATUS_RANK[item.status], item.product))
+
+        status = (
+            _worst([item.status for item in product_rollups], _STATUS_RANK)
+            if product_rollups
+            else "NOT_AFFECTED"
+        )
+        result.append(
+            ClientRollup(
+                client_id=client.client_id,
+                client_name=client.name,
+                status=status,  # type: ignore[arg-type]
+                products=product_rollups,
+            )
+        )
+    return result
 
 
 async def run(cfg: RunConfig, emit: Emit) -> RunSummary:
@@ -187,18 +336,28 @@ async def run(cfg: RunConfig, emit: Emit) -> RunSummary:
             adv_by_product[advisory.product].append(advisory)
             adv_by_id[advisory.ghsa_id] = advisory
 
-        # 3. Extract every client concurrently.
+        # 3. Extract every client concurrently. One failed extraction is retried once before
+        # the error is emitted.
         async def extract_one(client: Client) -> list[StackFact]:
             async with sem:
-                try:
-                    client_facts = await extract_client(
-                        client,
-                        nexus,
-                        run_id=run_id,
-                        end_user_id=_end_user_id(client.client_id),
+                client_facts: list[StackFact] | None = None
+                last_error: Exception | None = None
+                for _attempt in range(2):
+                    try:
+                        client_facts = await extract_client(
+                            client,
+                            nexus,
+                            run_id=run_id,
+                            end_user_id=_end_user_id(client.client_id),
+                        )
+                        break
+                    except Exception as exc:
+                        last_error = exc
+                if client_facts is None:
+                    await emit_error(
+                        f"extract:{client.client_id}",
+                        str(last_error) if last_error is not None else "extraction failed",
                     )
-                except Exception as exc:
-                    await emit_error(f"extract:{client.client_id}", str(exc))
                     return []
             for fact in client_facts:
                 store.save_fact(fact)
@@ -225,12 +384,21 @@ async def run(cfg: RunConfig, emit: Emit) -> RunSummary:
 
         async def conditions_one(advisory: Advisory) -> Conditions | None:
             async with sem:
-                try:
-                    conditions = await get_conditions(
-                        advisory, nexus, store=store, run_id=run_id
+                conditions: Conditions | None = None
+                last_error: Exception | None = None
+                for _attempt in range(2):
+                    try:
+                        conditions = await get_conditions(
+                            advisory, nexus, store=store, run_id=run_id
+                        )
+                        break
+                    except Exception as exc:
+                        last_error = exc
+                if conditions is None:
+                    await emit_error(
+                        f"conditions:{advisory.ghsa_id}",
+                        str(last_error) if last_error is not None else "conditions failed",
                     )
-                except Exception as exc:
-                    await emit_error(f"conditions:{advisory.ghsa_id}", str(exc))
                     return None
             await _emit(
                 emit,
@@ -263,6 +431,13 @@ async def run(cfg: RunConfig, emit: Emit) -> RunSummary:
                 verdict = decide(fact, advisory, conditions_by_id.get(advisory.ghsa_id))
                 verdicts.append(verdict)
                 await record_verdict(verdict)
+
+        # Per-client rollups after the first verdict pass.
+        for client_rollup in rollup(verdicts, facts, clients, advisories=advisories):
+            await _emit(
+                emit,
+                {"type": "rollup", "client": client_rollup.model_dump(mode="json")},
+            )
 
         # 6. Probe CHECK_VERSION rows whose host is on the allow-list (once per host).
         try:
@@ -302,6 +477,7 @@ async def run(cfg: RunConfig, emit: Emit) -> RunSummary:
         await asyncio.gather(*(probe_one(host) for host in hosts_to_probe))
 
         saved_probe_facts: set[int] = set()
+        probed_client_ids: set[str] = set()
         for index, verdict in enumerate(verdicts):
             if verdict.status != "CHECK_VERSION":
                 continue
@@ -336,7 +512,21 @@ async def run(cfg: RunConfig, emit: Emit) -> RunSummary:
             elif result.owner_setup_pending is not None:
                 updated.probe = result.model_dump(mode="json")
             verdicts[index] = updated
+            probed_client_ids.add(verdict.client_id)
             await record_verdict(updated)
+
+        # Re-emit rollups for clients whose verdicts changed after probing.
+        if probed_client_ids:
+            probed_clients = [
+                client for client in clients if client.client_id in probed_client_ids
+            ]
+            for client_rollup in rollup(
+                verdicts, facts, probed_clients, advisories=advisories
+            ):
+                await _emit(
+                    emit,
+                    {"type": "rollup", "client": client_rollup.model_dump(mode="json")},
+                )
 
         # 7. Emails for clients with at least one AFFECTED or CHECK_VERSION verdict.
         actionable = [v for v in verdicts if v.status in ("AFFECTED", "CHECK_VERSION")]
@@ -401,6 +591,12 @@ async def run(cfg: RunConfig, emit: Emit) -> RunSummary:
     )
     total_cost = round(sum(record.cost_usd for record in call_records), 8)
     rejected_facts = sum(1 for fact in facts if not fact.verified)
+    final_rollups = rollup(verdicts, facts, clients, advisories=advisories)
+    clients_by_status = {status: 0 for status in STATUSES}
+    for client_rollup in final_rollups:
+        clients_by_status[client_rollup.status] = (
+            clients_by_status.get(client_rollup.status, 0) + 1
+        )
 
     summary = RunSummary(
         run_id=run_id,
@@ -416,7 +612,13 @@ async def run(cfg: RunConfig, emit: Emit) -> RunSummary:
         verdicts=len(verdicts),
         emails=len(email_drafts),
         errors=error_count,
+        clients_by_status=clients_by_status,
+        rollups=final_rollups,
     )
-    store.save_run(run_id, asdict(summary))
-    await _emit(emit, {"type": "done", "summary": asdict(summary)})
+    summary_dict = asdict(summary)
+    summary_dict["rollups"] = [
+        client_rollup.model_dump(mode="json") for client_rollup in final_rollups
+    ]
+    store.save_run(run_id, summary_dict)
+    await _emit(emit, {"type": "done", "summary": summary_dict})
     return summary

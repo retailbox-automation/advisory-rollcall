@@ -351,11 +351,11 @@ async def test_pipeline_end_to_end(tmp_path):
     assert sorted(e["client_id"] for e in email_events) == ["c101", "c102"]
     assert all(e["email"]["checked"] for e in email_events)
 
-    # --- calls: 3 extract (one error) + 2 conditions + 2 emails = 7 ---
+    # --- calls: 4 extract (c103 failed twice: one retry) + 2 conditions + 2 emails = 8 ---
     call_events = [e for e in events if e["type"] == "call"]
-    assert len(call_events) == 7
-    assert summary.calls == 7
-    assert summary.models_used == {"fake": 7}
+    assert len(call_events) == 8
+    assert summary.calls == 8
+    assert summary.models_used == {"fake": 8}
     assert summary.total_cost_usd == 0.0
     assert summary.stale is False
     assert summary.rejected_facts == 0
@@ -369,6 +369,32 @@ async def test_pipeline_end_to_end(tmp_path):
     assert summary.errors == 1
     assert summary.wall_seconds >= 0
     assert summary.run_id == "run-test-1"
+
+    # --- rollups: every client after verdicts, probed client again after the probe ---
+    rollup_events = [e for e in events if e["type"] == "rollup"]
+    assert len(rollup_events) == 4
+    first_rollup_index = types.index("rollup")
+    assert max(i for i, t in enumerate(types) if t == "verdict" and i < types.index("probe")) < first_rollup_index
+    assert first_rollup_index < types.index("probe")
+    assert max(i for i, t in enumerate(types) if t == "verdict") < max(
+        i for i, t in enumerate(types) if t == "rollup"
+    ) < types.index("email")
+    assert sorted(e["client"]["client_id"] for e in rollup_events[:3]) == ["c101", "c102", "c103"]
+    c102_rollup = [e["client"] for e in rollup_events if e["client"]["client_id"] == "c102"][-1]
+    assert c102_rollup["status"] == "AFFECTED"
+    product = c102_rollup["products"][0]
+    assert product["version"] == "2.41.3"
+    assert product["version_source"] == "live probe"
+    assert product["exploitability"] == "HIGH"
+    assert product["fixed_in"] == "2.49.0"
+    assert summary.clients_by_status == {
+        "AFFECTED": 2,
+        "CHECK_VERSION": 0,
+        "NOT_AFFECTED": 1,
+        "VENDOR_MANAGED": 0,
+    }
+    assert {r.client_id for r in summary.rollups} == {"c101", "c102", "c103"}
+    assert isinstance(events[-1]["summary"]["rollups"][0], dict)
 
     # --- Nexus metadata: opaque end-user id per client, session id = run id ---
     extract_requests = [r for r in nexus.requests if r["purpose"] == "extract"]
@@ -385,7 +411,7 @@ async def test_pipeline_end_to_end(tmp_path):
     assert len(store.list_facts()) == 3  # 2 initial + c102 updated after probe
     assert len(store.list_verdicts()) == 6
     assert len(store.list_emails()) == 2
-    assert len(store.list_calls()) == 7
+    assert len(store.list_calls()) == 8
     runs = store.list_runs()
     assert len(runs) == 1
     assert runs[0]["run_id"] == "run-test-1"
@@ -467,4 +493,86 @@ async def test_pipeline_counts_rejected_facts_and_skips_conditions(tmp_path):
     assert not [e for e in events if e["type"] in ("condition", "verdict", "email", "probe")]
     assert len(nexus.requests) == 1  # extract only
     assert events[-1]["type"] == "done"
+    store.close()
+
+
+async def test_pipeline_retries_extraction_and_conditions_once(tmp_path):
+    from rollcall.nexus import FakeNexus
+
+    agency = tmp_path / "agency"
+    agency.mkdir()
+    write_client(
+        agency,
+        "c301",
+        "fern_deli",
+        "Fern Deli",
+        {"2026-11-09_notes.txt": "Fern Deli runs n8n 2.41.3 on our box.\n"},
+    )
+    snapshot = tmp_path / "snapshot"
+    snapshot.mkdir()
+    (snapshot / "n8n.json").write_text(
+        json.dumps(
+            [
+                raw_advisory(
+                    GHSA_A,
+                    "Source Control pull writes files outside the folder",
+                    f"## Impact\n\n{QUOTE_A}",
+                    [("< 2.42.1", ">= 2.42.1")],
+                )
+            ]
+        ),
+        encoding="utf-8",
+    )
+
+    attempts = {"extract": 0, "conditions": 0}
+
+    def handler(messages, purpose, client_id=None, ghsa_id=None):
+        if purpose == "extract":
+            attempts["extract"] += 1
+            if attempts["extract"] == 1:
+                raise RuntimeError("transient extract failure")
+            return {
+                "facts": [
+                    {
+                        "product": "n8n",
+                        "version": "2.41.3",
+                        "version_kind": "exact",
+                        "hosting": "ours",
+                        "host_label": None,
+                        "exposure": {},
+                        "evidence": [
+                            {"doc_id": "2026-11-09_notes.txt", "quote": "Fern Deli runs n8n 2.41.3 on our box."}
+                        ],
+                    }
+                ]
+            }
+        if purpose == "conditions":
+            attempts["conditions"] += 1
+            if attempts["conditions"] == 1:
+                raise RuntimeError("transient conditions failure")
+            return CONDITIONS_BY_GHSA[GHSA_A]
+        if purpose == "email":
+            return EMAIL_DRAFT
+        raise AssertionError(purpose)
+
+    events: list[dict] = []
+    nexus = FakeNexus(handler)
+    store = Store(":memory:")
+    cfg = RunConfig(
+        agency_dir=agency,
+        products=["n8n"],
+        since=None,
+        snapshot_dir=snapshot,
+        nexus=nexus,
+        store=store,
+        run_id="run-retry",
+    )
+    summary = await run(cfg, events.append)
+
+    assert attempts == {"extract": 2, "conditions": 2}
+    assert not [e for e in events if e["type"] == "error"]
+    assert len([e for e in events if e["type"] == "fact"]) == 1
+    assert len([e for e in events if e["type"] == "condition"]) == 1
+    assert summary.errors == 0
+    assert summary.status_counts["AFFECTED"] == 1
     store.close()
