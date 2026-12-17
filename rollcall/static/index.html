@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Rollcall</title>
+  <link rel="stylesheet" href="/static/app.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <h1>Rollcall</h1>
+      <span class="sample-note">sample data — fictional agency</span>
+    </div>
+    <div class="controls">
+      <button id="run-btn" type="button">Run roll call</button>
+      <span class="stat"><span class="label">Elapsed</span> <span id="elapsed">0.0s</span></span>
+      <span class="stat"><span class="label">Calls</span> <span id="calls">0</span></span>
+      <span class="stat"><span class="label">Cost</span> <span id="cost">$0.0000</span></span>
+      <span class="stat"><span class="label">Models</span> <span id="models">—</span></span>
+      <span class="stat"><span class="label">Status</span> <span id="status">idle</span></span>
+    </div>
+  </header>
+
+  <main class="layout">
+    <section class="panel" id="facts-panel">
+      <h2>Stack registry</h2>
+      <ul id="facts" class="list"></ul>
+    </section>
+
+    <section class="panel" id="advisories-panel">
+      <h2>Advisories</h2>
+      <ul id="advisories" class="list"></ul>
+    </section>
+
+    <section class="panel wide" id="verdicts-panel">
+      <h2>Verdicts</h2>
+      <div id="verdicts" class="columns"></div>
+    </section>
+
+    <section class="panel" id="emails-panel">
+      <h2>Email drafts</h2>
+      <div id="emails" class="emails"></div>
+    </section>
+
+    <section class="panel" id="errors-panel">
+      <h2>Errors</h2>
+      <ul id="errors" class="list errors"></ul>
+    </section>
+  </main>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
