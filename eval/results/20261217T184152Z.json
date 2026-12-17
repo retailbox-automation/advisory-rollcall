@@ -1,0 +1,4985 @@
+{
+  "date": "2026-12-17",
+  "generated_at": "2026-12-17T18:41:52.159671+00:00",
+  "model_option": "Nexus Auto, open-weight only",
+  "data_note": "Synthetic data: the agency (Harbor & Pine Automation) and all 60 clients are fictional.",
+  "runs": 3,
+  "clients": 60,
+  "config": {
+    "agency_dir": "data/agency",
+    "runs": 3,
+    "concurrency": 8,
+    "wall_seconds": 44.247
+  },
+  "aggregate": {
+    "product_precision": {
+      "mean": 1.0,
+      "min": 1.0,
+      "max": 1.0
+    },
+    "product_recall": {
+      "mean": 1.0,
+      "min": 1.0,
+      "max": 1.0
+    },
+    "product_f1": {
+      "mean": 1.0,
+      "min": 1.0,
+      "max": 1.0
+    },
+    "version_accuracy": {
+      "mean": 1.0,
+      "min": 1.0,
+      "max": 1.0
+    },
+    "hallucinated_versions": {
+      "mean": 0.333333,
+      "min": 0.0,
+      "max": 1.0
+    },
+    "missed_versions": {
+      "mean": 0.0,
+      "min": 0.0,
+      "max": 0.0
+    },
+    "hosting_accuracy": {
+      "mean": 0.985714,
+      "min": 0.985714,
+      "max": 0.985714
+    },
+    "decoy_false_positives": {
+      "mean": 0.0,
+      "min": 0.0,
+      "max": 0.0
+    },
+    "rejected_facts": {
+      "mean": 0.0,
+      "min": 0.0,
+      "max": 0.0
+    },
+    "truly_wrong_rejected": {
+      "mean": 0.0,
+      "min": 0.0,
+      "max": 0.0
+    },
+    "latency_p50_ms": {
+      "mean": 1360.0,
+      "min": 1338.5,
+      "max": 1403.0
+    },
+    "latency_p95_ms": {
+      "mean": 3222.366667,
+      "min": 2865.7,
+      "max": 3731.55
+    },
+    "cost_per_client_usd": {
+      "mean": 0.001652,
+      "min": 0.001541,
+      "max": 0.001776
+    },
+    "total_cost_usd": {
+      "mean": 0.099101,
+      "min": 0.092434,
+      "max": 0.106538
+    },
+    "calls": {
+      "mean": 60.0,
+      "min": 60.0,
+      "max": 60.0
+    },
+    "error_calls": {
+      "mean": 0.0,
+      "min": 0.0,
+      "max": 0.0
+    }
+  },
+  "served_models": {
+    "deepseek-v4p1-flash-1214-ultrafast": 180
+  },
+  "run_details": [
+    {
+      "run": 1,
+      "metrics": {
+        "product_precision": 1.0,
+        "product_recall": 1.0,
+        "product_f1": 1.0,
+        "version_accuracy": 1.0,
+        "hallucinated_versions": 0.0,
+        "missed_versions": 0.0,
+        "hosting_accuracy": 0.985714,
+        "decoy_false_positives": 0.0,
+        "rejected_facts": 0.0,
+        "truly_wrong_rejected": 0.0,
+        "latency_p50_ms": 1338.5,
+        "latency_p95_ms": 3731.55,
+        "cost_per_client_usd": 0.00177563,
+        "total_cost_usd": 0.10653753,
+        "calls": 60.0,
+        "error_calls": 0.0
+      },
+      "served_models": {
+        "deepseek-v4p1-flash-1214-ultrafast": 60
+      },
+      "mismatches": [
+        {
+          "client_id": "c015",
+          "field": "hosting",
+          "truth": "vendor_cloud",
+          "got": "client",
+          "evidence_quote": "n8n is firewalled to the office network and only reachable over their VPN."
+        }
+      ],
+      "clients": [
+        {
+          "client_id": "c001",
+          "expected": [
+            {
+              "product": "flowise",
+              "version": "3.1.4",
+              "hosting": "ours"
+            },
+            {
+              "product": "n8n",
+              "version": "2.41.5",
+              "hosting": "client"
+            }
+          ],
+          "extracted": [
+            {
+              "product": "flowise",
+              "version": "3.1.4",
+              "hosting": "ours",
+              "verified": true,
+              "rejected_reason": null,
+              "evidence_quote": "Flowise has been on v3.1.4 since the Wednesday maintenance window",
+              "served_model": "deepseek-v4p1-flash-1214-ultrafast"
+            },
+            {
+              "product": "n8n",
+              "version": "2.41.5",
+              "hosting": "client",
+              "verified": true,
+              "rejected_reason": null,
+              "evidence_quote": "Luis upgraded n8n to v2.41.5 last night",
+              "served_model": "deepseek-v4p1-flash-1214-ultrafast"
+            }
+          ],
+          "mismatches": [],
+          "cost_usd": 0.00357946,
+          "calls": 1
+        },
+        {
+          "client_id": "c002",
+          "expected": [
+            {
+              "product": "flowise",
+              "version": "3.1.0",
+              "hosting": "ours"
+            },
+            {
+              "product": "n8n",
+              "version": "1.123.90",
+              "hosting": "ours"
+            }
+          ],
+          "extracted": [
+            {
+              "product": "n8n",
+              "version": "1.123.90",
+              "hosting": "ours",
+              "verified": true,
+              "rejected_reason": null,
+              "evidence_quote": "image: n8nio/n8n:1.123.90",
+              "served_model": "deepseek-v4p1-flash-1214-ultrafast"
+            },
+            {
+              "product": "flowise",
+              "version": "3.1.0",
+              "hosting": "ours",
+              "verified": true,
+              "rejected_reason": null,
+              "evidence_quote": "Flowise is running v3.1.0 and the stock alerts are back on schedule.",
+              "served_model": "deepseek-v4p1-flash-1214-ultrafast"
+            }
+          ],
+          "mismatches": [],
+          "cost_usd": 0.00306741,
+          "calls": 1
+        },
+        {
+          "client_id": "c003",
+          "expected": [
+            {
+              "product": "directus",
+              "version": null,
+              "hosting": "ours"
+            },
+            {
+              "product": "n8n",
+              "version": "1.122.0",
+              "hosting": "ours"
+            }
+          ],
+          "extracted": [
+            {
+              "product": "n8n",
+              "version": "1.122.0",
+              "hosting": "ours",
+              "verified": true,
+              "rejected_reason": null,
+              "evidence_quote": "image: n8nio/n8n:1.122.0",
+              "served_model": "deepseek-v4p1-flash-1214-ultrafast"
+            },
+            {
+              "product": "directus",
+              "version": null,
+              "hosting": "ours",
+              "verified": true,
+              "rejected_reason": null,
+              "evidence_quote": "Everything for Directus sits on our Hetzner box (box-02), so we can restart it remotely.",
+              "served_model": "deepseek-v4p1-flash-1214-ultrafast"
+            }
+          ],
+          "mismatches": [],
+          "cost_usd": 0.00442177,
+          "calls": 1
+        },
+        {
+          "client_id": "c004",
+          "expected": [
+            {
+              "product": "directus",
+              "version": "12.6.1",
+              "hosting": "ours"
+            },
+            {
+              "product": "n8n",
+              "version": null,
+              "hosting": "ours"
+            }
+          ],
+          "extracted": [
+            {
+              "product": "directus",
+              "version": "12.6.1",
+              "hosting": "ours",
+              "verified": true,
+              "rejected_reason": null,
+              "evidence_quote": "Directus has been on 12.6.1 since the Tuesday maintenance window and the contact form stopped throwing errors.",
+              "served_model": "deepseek-v4p1-flash-1214-ultrafast"
+            },
+            {
+              "product": "n8n",
+              "version": null,
+              "hosting": "ours",
+              "verified": true,
+              "rejected_reason": null,
+              "evidence_quote": "n8n is 2.x-ish, not sure of the patch \u2014 Ana didn't want to touch it before the busy season.",
+              "served_model": "deepseek-v4p1-flash-1214-ultrafast"
+            }
+          ],
+          "mismatches": [],
+          "cost_usd": 0.00372682,
+          "calls": 1
+        },
+        {
+          "client_id": "c005",
+          "expected": [
+            {
+              "product": "n8n",
+              "version": "3.5.6",
+              "hosting": "ours"
+            },
+            {
+              "product": "nocodb",
+              "version": "2026.08.1",
+              "hosting": "client"
+            }
+          ],
+          "extracted": [
+            {
+              "product": "n8n",
+              "version": "3.5.6",
+              "hosting": "ours",
+              "verified": true,
+              "rejected_reason": null,
+              "evidence_quote": "Dana upgraded n8n to 3.5.6 last night and the nightly sync has run clean ever since.",
+              "served_model": "deepseek-v4p1-flash-1214-ultrafast"
+            },
+            {
+              "product": "nocodb",
+              "version": "2026.08.1",
+              "hosting": "client",
+              "verified": true,
+              "rejected_reason": null,
+              "evidence_quote": "NocoDB stayed on 2026.08.1 after the Tuesday restart and the client said the runs feel snappier.",
+              "served_model": "deepseek-v4p1-flash-1214-ultrafast"
+            }
+          ],
+          "mismatches": [],
+          "cost_usd": 0.00257858,
+          "calls": 1
+        },
+        {
+          "client_id": "c006",
+          "expected": [
+            {
+              "product": "n8n",
+              "version": null,
+              "hosting": "ours"
+            },
+            {
+              "product": "nocodb",
+              "version": "2026.10.2",
+              "hosting": "ours"
+            }
+          ],
+          "extracted": [
+            {
+              "product": "n8n",
+              "version": null,
+              "hosting": "ours",
+              "verified": true,
+              "rejected_reason": null,
+              "evidence_quote": "We host n8n on our Zeabur project alongside a couple of other client stacks.",
+              "served_model": "deepseek-v4p1-flash-1214-ultrafast"
+            },
+            {
+              "product": "nocodb",
+              "version": "2026.10.2",
+              "hosting": "ours",
+              "verified": true,
+              "rejected_reason": null,
+              "evidence_quote": "We counted 2 people edit NocoDB workflows in the shared account.",
+              "served_model": "deepseek-v4p1-flash-1214-ultrafast"
+            }
+          ],
+          "mismatches": [],
+          "cost_usd": 0.00419521,
+          "calls": 1
+        },
+        {
+          "client_id": "c007",
+          "expected": [
+            {
+              "product": "budibase",
+              "version": "4.2.0",
+              "hosting": "client"
+            },
+            {
+              "product": "n8n",
+              "version": null,
+              "hosting": "client"
+            }
+          ],
+          "extracted": [
+            {
+              "product": "n8n",
+              "version": null,
+              "hosting": "client",
+              "verified": true,
+              "rejected_reason": null,
+              "evidence_quote": "n8n has a public webhook URL that the contact form posts to.",
+              "served_model": "deepseek-v4p1-flash-1214-ultrafast"
+            },
+            {
+              "product": "budibase",
+              "version": "4.2.0",
+              "hosting": "client",
+              "verified": true,
+              "rejected_reason": null,
+              "evidence_quote": "Budibase has been on 4.2.0 since the Monday maintenance window and the quote-request workflow stopped timing out.",
+              "served_model": "deepseek-v4p1-flash-1214-ultrafast"
+            }
+          ],
+          "mismatches": [],
+          "cost_usd": 0.00430753,
+          "calls": 1
+        },
+        {
+          "client_id": "c008",
+          "expected": [
+            {
+              "product": "budibase",
+              "version": "4.5.0",
+              "hosting": "ours"
+            },
+            {
+              "product": "n8n",
+              "version": "2.50.9",
+              "hosting": "ours"
+            }
+          ],
+          "extracted": [
+            {
+              "product": "n8n",
+              "version": "2.50.9",
+              "hosting": "ours",
+              "verified": true,
+              "rejected_reason": null,
+              "evidence_quote": "Everything for n8n sits on our Zeabur project, so we can restart it remotely.",
+              "served_model": "deepseek-v4p1-flash-1214-ultrafast"
+            },
+            {
+              "product": "budibase",
+              "version": "4.5.0",
+              "hosting": "ours",
+              "verified": true,
+              "rejected_reason": null,
+              "evidence_quote": "Everything for Budibase sits on our Hetzner box, so we can restart it remotely.",
+              "served_model": "deepseek-v4p1-flash-1214-ultrafast"
+            }
+          ],
+          "mismatches": [],
+          "cost_usd": 0.00239109,
+          "calls": 1
+        },
+        {
+          "client_id": "c009",
+          "expected": [
+            {
+              "product": "langflow",
+              "version": "1.10.3",
+              "hosting": "client"
+            },
+            {
+              "product": "n8n",
+              "version": "2.49.7",
+              "hosting": "client"
+            }
+          ],
+          "extracted": [
+            {
+              "product": "n8n",
+              "version": "2.49.7",
+              "hosting": "client",
+              "verified": true,
+              "rejected_reason": null,
+              "evidence_quote": "We confirmed on the Friday call that n8n is on 2.49.7 \u2014 the invoice flow came back straight away.",
+              "served_model": "deepseek-v4p1-flash-1214-ultrafast"
+            },
+            {
+              "product": "langflow",
+              "version": "1.10.3",
+              "hosting": "client",
+              "verified": true,
+              "rejected_reason": null,
+              "evidence_quote": "image: langflowai/langflow:1.10.3",
+              "served_model": "deepseek-v4p1-flash-1214-ultrafast"
+            }
+          ],
+          "mismatches": [],
+          "cost_usd": 0.00231346,
+          "calls": 1
+        },
+        {
+          "client_id": "c010",
+          "expected": [
+            {
+              "product": "langflow",
+              "version": null,
+              "hosting": "ours"
+            },
+            {
+              "product": "n8n",
+              "version": "2.50.9",
+              "hosting": "ours"
+            }
+          ],
+          "extracted": [
+            {
+              "product": "n8n",
+              "version": "2.50.9",
+              "hosting": "ours",
+              "verified": true,
+              "rejected_reason": null,
+              "evidence_quote": "# Pinned n8n to 2.50.9 after the May rollback \u2014 do not bump without a snapshot",
+              "served_model": "deepseek-v4p1-flash-1214-ultrafast"
+            },
+            {
+              "product": "langflow",
+              "version": null,
+              "hosting": "ours",
+              "verified": true,
+              "rejected_reason": null,
+              "evidence_quote": "Langflow was set up from the current image at the time; nobody recorded the tag.",
+              "served_model": "deepseek-v4p1-flash-1214-ultrafast"
+            }
+          ],
+          "mismatches": [],
+          "cost_usd": 0.00274134,
+          "calls": 1
+        },
+        {
+          "client_id": "c011",
+          "expected": [
+            {
+              "product": "n8n",
+              "version": "2.38.0",
+              "hosting": "ours"
+            }
+          ],
+          "extracted": [
+            {
+              "product": "n8n",
+              "version": "2.38.0",
+              "hosting": "ours",
+              "verified": true,
+              "rejected_reason": null,
+              "evidence_quote": "n8n was moved onto our Zeabur project when we rebuilt the stack.",
+              "served_model": "deepseek-v4p1-flash-1214-ultrafast"
+            }
+          ],
+          "mismatches": [],
+          "cost_usd": 0.00126496,
+          "calls": 1
+        },
+        {
+          "client_id": "c012",
+          "expected": [
+            {
+              "product": "n8n",
+              "version": "3.6.1",
+              "hosting": "ours"
+            }
+          ],
+          "extracted": [
+            {
+              "product": "n8n",
+              "version": "3.6.1",
+              "hosting": "ours",
+              "verified": true,
+              "rejected_reason": null,
+              "evidence_quote": "image: n8nio/n8n:3.6.1",
+              "served_model": "deepseek-v4p1-flash-1214-ultrafast"
+            }
+          ],
+          "mismatches": [],
+          "cost_usd": 0.00471421,
+          "calls": 1
+        },
+        {
+          "client_id": "c013",
+          "expected": [
+            {
+              "product": "n8n",
+              "version": "2.50.8",
+              "hosting": "ours"
+            }
+          ],
+          "extracted": [
+            {
+              "product": "n8n",
+              "version": "2.50.8",
+              "hosting": "ours",
+              "verified": true,
+              "rejected_reason": null,
+              "evidence_quote": "The latest note from Dana says n8n is on 2.50.8 and the nightly sync has run clean ever since.",
+              "served_model": "deepseek-v4p1-flash-1214-ultrafast"
+            }
+          ],
+          "mismatches": [],
+          "cost_usd": 0.00075609,
+          "calls": 1
+        },
+        {
+          "client_id": "c014",
+          "expected": [
+            {
+              "product": "n8n",
+              "version": "2.47.2",
+              "hosting": "ours"
+            }
+          ],
+          "extracted": [
+            {
+              "product": "n8n",
+              "version": "2.47.2",
+              "hosting": "ours",
+              "verified": true,
+              "rejected_reason": null,
+              "evidence_quote": "During the Monday call Priya saw n8n on 2.47.2 and the quote-request workflow stopped timing out.",
+              "served_model": "deepseek-v4p1-flash-1214-ultrafast"
+            }
+          ],
+          "mismatches": [],
+          "cost_usd": 0.00111579,
+          "calls": 1
+        },
+        {
+          "client_id": "c015",
+          "expected": [
+            {
+              "product": "n8n",
+              "version": null,
+              "hosting": "vendor_cloud"
+            }
+          ],
+          "extracted": [
+            {
+              "product": "n8n",
+              "version": null,
+              "hosting": "client",
+              "verified": true,
+              "rejected_reason": null,
+              "evidence_quote": "n8n is firewalled to the office network and only reachable over their VPN.",
+              "served_model": "deepseek-v4p1-flash-1214-ultrafast"
+            }
+          ],
+          "mismatches": [
+            {
+              "client_id": "c015",
+              "field": "hosting",
+              "truth": "vendor_cloud",
+              "got": "client",
+              "evidence_quote": "n8n is firewalled to the office network and only reachable over their VPN."
+            }
+          ],
+          "cost_usd": 0.00133441,
+          "calls": 1
+        },
+        {
+          "client_id": "c016",
+          "expected": [
+            {
+              "product": "n8n",
+              "version": null,
+              "hosting": "ours"
+            }
+          ],
+          "extracted": [
+            {
+              "product": "n8n",
+              "version": null,
+              "hosting": "ours",
+              "verified": true,
+              "rejected_reason": null,
+              "evidence_quote": "Our side hosts n8n on our Hetzner box and monitors it overnight.",
+              "served_model": "deepseek-v4p1-flash-1214-ultrafast"
+            }
+          ],
+          "mismatches": [],
+          "cost_usd": 0.00124098,
+          "calls": 1
+        },
+        {
+          "client_id": "c017",
+          "expected": [
+            {
+              "product": "n8n",
+              "version": "3.5.6",
+              "hosting": "ours"
+            }
+          ],
+          "extracted": [
+            {
+              "product": "n8n",
+              "version": "3.5.6",
+              "hosting": "ours",
+              "verified": true,
+              "rejected_reason": null,
+              "evidence_quote": "Our side hosts n8n on our Hetzner box (box-01) and monitors it overnight.",
+              "served_model": "deepseek-v4p1-flash-1214-ultrafast"
+            }
+          ],
+          "mismatches": [],
+          "cost_usd": 0.00132352,
+          "calls": 1
+        },
+        {
+          "client_id": "c018",
+          "expected": [
+            {
+              "product": "n8n",
+              "version": "2.41.5",
+              "hosting": "ours"
+            }
+          ],
+          "extracted": [
+            {
+              "product": "n8n",
+              "version": "2.41.5",
+              "hosting": "ours",
+              "verified": true,
+              "rejected_reason": null,
+              "evidence_quote": "This box runs n8n 2.41.5 behind the reverse proxy",
+              "served_model": "deepseek-v4p1-flash-1214-ultrafast"
+            }
+          ],
+          "mismatches": [],
+          "cost_usd": 0.00257671,
+          "calls": 1
+        },
+        {
+          "client_id": "c019",
+          "expected": [
+            {
+              "product": "n8n",
+              "version": "2.30.0",
+              "hosting": "ours"
+            }
+          ],
+          "extracted": [
+            {
+              "product": "n8n",
+              "version": "2.30.0",
+              "hosting": "ours",
+              "verified": true,
+              "rejected_reason": null,
+              "evidence_quote": "n8n is on v2.30.0 now \u2014 the quote-request workflow stopped timing out.",
+              "served_model": "deepseek-v4p1-flash-1214-ultrafast"
+            }
+          ],
+          "mismatches": [],
+          "cost_usd": 0.00119559,
+          "calls": 1
+        },
+        {
+          "client_id": "c020",
+          "expected": [
+            {
+              "product": "n8n",
+              "version": null,
+              "hosting": "client"
+            }
+          ],
+          "extracted": [
+            {
+              "product": "n8n",
+              "version": null,
+              "hosting": "client",
+              "verified": true,
+              "rejected_reason": null,
+              "evidence_quote": "n8n is on their Synology NAS and we connect to it through the client's network.",
+              "served_model": "deepseek-v4p1-flash-1214-ultrafast"
+            }
+          ],
+          "mismatches": [],
+          "cost_usd": 0.00112696,
+          "calls": 1
+        },
+        {
+          "client_id": "c021",
+          "expected": [
+            {
+              "product": "n8n",
+              "version": null,
+              "hosting": "vendor_cloud"
+            }
+          ],
+          "extracted": [
+            {
+              "product": "n8n",
+              "version": null,
+              "hosting": "vendor_cloud",
+              "verified": true,
+              "rejected_reason": null,
+              "evidence_quote": "n8n is hosted by the vendor on n8n Cloud \u2014 upgrades are out of our hands.",
+              "served_model": "deepseek-v4p1-flash-1214-ultrafast"
+            }
+          ],
+          "mismatches": [],
+          "cost_usd": 0.00130177,
+          "calls": 1
+        },
+        {
+          "client_id": "c022",
+          "expected": [
+            {
+              "product": "n8n",
+              "version": "3.6.1",
+              "hosting": "client"
+            }
+          ],
+          "extracted": [
+            {
+              "product": "n8n",
+              "version": "3.6.1",
+              "hosting": "client",
+              "verified": true,
+              "rejected_reason": null,
+              "evidence_quote": "n8n is on 3.6.1 now \u2014 the Monday report landed on time.",
+              "served_model": "deepseek-v4p1-flash-1214-ultrafast"
+            }
+          ],
+          "mismatches": [],
+          "cost_usd": 0.00225577,
+          "calls": 1
+        },
+        {
+          "client_id": "c023",
+          "expected": [
+            {
+              "product": "n8n",
+              "version": null,
+              "hosting": "client"
+            }
+          ],
+          "extracted": [
+            {
+              "product": "n8n",
+              "version": null,
+              "hosting": "client",
+              "verified": true,
+              "rejected_reason": null,
+              "evidence_quote": "n8n runs on their Synology NAS and the client's IT contact keeps an eye on it.",
+              "served_model": "deepseek-v4p1-flash-1214-ultrafast"
+            }
+          ],
+          "mismatches": [],
+          "cost_usd": 0.00109546,
+          "calls": 1
+        },
+        {
+          "client_id": "c024",
+          "expected": [
+            {
+              "product": "n8n",
+              "version": "2.44.1",
+              "hosting": "client"
+            }
+          ],
+          "extracted": [
+            {
+              "product": "n8n",
+              "version": "2.44.1",
+              "hosting": "client",
+              "verified": true,
+              "rejected_reason": null,
+              "evidence_quote": "After the Monday incident Tom bumped n8n to 2.44.1 and the quote-request workflow stopped timing out.",
+              "served_model": "deepseek-v4p1-flash-1214-ultrafast"
+            }
+          ],
+          "mismatches": [],
+          "cost_usd": 0.00115734,
+          "calls": 1
+        },
+        {
+          "client_id": "c025",
+          "expected": [
+            {
+              "product": "n8n",
+              "version": "2.41.3",
+              "hosting": "ours"
+            }
+          ],
+          "extracted": [
+            {
+              "product": "n8n",
+              "version": "2.41.3",
+              "hosting": "ours",
+              "verified": true,
+              "rejected_reason": null,
+              "evidence_quote": "You'll find n8n on our Hetzner box (box-02) under our maintenance retainer.",
+              "served_model": "deepseek-v4p1-flash-1214-ultrafast"
+            }
+          ],
+          "mismatches": [],
+          "cost_usd": 0.00211961,
+          "calls": 1
+        },
+        {
+          "client_id": "c026",
+          "expected": [
+            {
+              "product": "n8n",
+              "version": "2.50.2",
+              "hosting": "client"
+            }
+          ],
+          "extracted": [
+            {
+              "product": "n8n",
+              "version": "2.50.2",
+              "hosting": "client",
+              "verified": true,
+              "rejected_reason": null,
+              "evidence_quote": "Quick check: n8n is running 2.50.2 and the nightly sync has run clean ever since.",
+              "served_model": "deepseek-v4p1-flash-1214-ultrafast"
+            }
+          ],
+          "mismatches": [],
+          "cost_usd": 0.00103387,
+          "calls": 1
+        },
+        {
+          "client_id": "c027",
+          "expected": [
+            {
+              "product": "n8n",
+              "version": "1.123.106",
+              "hosting": "client"
+            }
+          ],
+          "extracted": [
+            {
+              "product": "n8n",
+              "version": "1.123.106",
+              "hosting": "client",
+              "verified": true,
+              "rejected_reason": null,
+              "evidence_quote": "n8n is on 1.123.106 now \u2014 the lead intake form is writing to the CRM again.",
+              "served_model": "deepseek-v4p1-flash-1214-ultrafast"
+            }
+          ],
+          "mismatches": [],
+          "cost_usd": 0.00118059,
+          "calls": 1
+        },
+        {
+          "client_id": "c028",
+          "expected": [
+            {
+              "product": "n8n",
+              "version": "3.4.1",
+              "hosting": "ours"
+            }
+          ],
+          "extracted": [
+            {
+              "product": "n8n",
+              "version": "3.4.1",
+              "hosting": "ours",
+              "verified": true,
+              "rejected_reason": null,
+              "evidence_quote": "Priya upgraded n8n to v3.4.1 last night and the weekly digest is going out at 7am again.",
+              "served_model": "deepseek-v4p1-flash-1214-ultrafast"
+            }
+          ],
+          "mismatches": [],
+          "cost_usd": 0.0015991,
+          "calls": 1
+        },
+        {
+          "client_id": "c029",
+          "expected": [
+            {
+              "product": "n8n",
+              "version": "2.42.0",
+              "hosting": "ours"
+            }
+          ],
+          "extracted": [
+            {
+              "product": "n8n",
+              "version": "2.42.0",
+              "hosting": "ours",
+              "verified": true,
+              "rejected_reason": null,
+              "evidence_quote": "We confirmed on the Monday call that n8n is on v2.42.0 \u2014 the contact form stopped throwing errors.",
+              "served_model": "deepseek-v4p1-flash-1214-ultrafast"
+            }
+          ],
+          "mismatches": [],
+          "cost_usd": 0.00132354,
+          "calls": 1
+        },
+        {
+          "client_id": "c030",
+          "expected": [
+            {
+              "product": "n8n",
+              "version": "2.49.0",
+              "hosting": "ours"
+            }
+          ],
+          "extracted": [
+            {
+              "product": "n8n",
+              "version": "2.49.0",
+              "hosting": "ours",
+              "verified": true,
+              "rejected_reason": null,
+              "evidence_quote": "n8n got updated to v2.49.0 before the weekend and the client said the runs feel snappier.",
+              "served_model": "deepseek-v4p1-flash-1214-ultrafast"
+            }
+          ],
+          "mismatches": [],
+          "cost_usd": 0.00124135,
+          "calls": 1
+        },
+        {
+          "client_id": "c031",
+          "expected": [
+            {
+              "product": "n8n",
+              "version": null,
+              "hosting": "vendor_cloud"
+            }
+          ],
+          "extracted": [
+            {
+              "product": "n8n",
+              "version": null,
+              "hosting": "vendor_cloud",
+              "verified": true,
+              "rejected_reason": null,
+              "evidence_quote": "Cloud admin for n8n on n8n Cloud (monthly) ... $25.00",
+              "served_model": "deepseek-v4p1-flash-1214-ultrafast"
+            }
+          ],
+          "mismatches": [],
+          "cost_usd": 0.00114271,
+          "calls": 1
+        },
+        {
+          "client_id": "c032",
+          "expected": [
+            {
+              "product": "n8n",
+              "version": null,
+              "hosting": "ours"
+            }
+          ],
+          "extracted": [
+            {
+              "product": "n8n",
+              "version": null,
+              "hosting": "ours",
+              "verified": true,
+              "rejected_reason": null,
+              "evidence_quote": "n8n is set up on our Hetzner box (box-02) with daily snapshots.",
+              "served_model": "deepseek-v4p1-flash-1214-ultrafast"
+            }
+          ],
+          "mismatches": [],
+          "cost_usd": 0.00158146,
+          "calls": 1
+        },
+        {
+          "client_id": "c033",
+          "expected": [
+            {
+              "product": "n8n",
+              "version": "2.38.1",
+              "hosting": "client"
+            }
+          ],
+          "extracted": [
+            {
+              "product": "n8n",
+              "version": "2.38.1",
+              "hosting": "client",
+              "verified": true,
+              "rejected_reason": null,
+              "evidence_quote": "image: n8nio/n8n:2.38.1",
+              "served_model": "deepseek-v4p1-flash-1214-ultrafast"
+            }
+          ],
+          "mismatches": [],
+          "cost_usd": 0.00306202,
+          "calls": 1
+        },
+        {
+          "client_id": "c034",
+          "expected": [
+            {
+              "product": "flowise",
+              "version": "3.1.4",
+              "hosting": "ours"
+            }
+          ],
+          "extracted": [
+            {
+              "product": "flowise",
+              "version": "3.1.4",
+              "hosting": "ours",
+              "verified": true,
+              "rejected_reason": null,
+              "evidence_quote": "We host Flowise on our Hetzner box (box-01) alongside a couple of other client stacks.",
+              "served_model": "deepseek-v4p1-flash-1214-ultrafast"
+            }
+          ],
+          "mismatches": [],
+          "cost_usd": 0.00116034,
+          "calls": 1
+        },
+        {
+          "client_id": "c035",
+          "expected": [
+            {
+              "product": "flowise",
+              "version": "3.1.3",
+              "hosting": "client"
+            }
+          ],
+          "extracted": [
+            {
+              "product": "flowise",
+              "version": "3.1.3",
+              "hosting": "client",
+              "verified": true,
+              "rejected_reason": null,
+              "evidence_quote": "We pinned Flowise at v3.1.3 for now because the invoice flow came back straight away.",
+              "served_model": "deepseek-v4p1-flash-1214-ultrafast"
+            }
+          ],
+          "mismatches": [],
+          "cost_usd": 0.00103809,
+          "calls": 1
+        },
+        {
+          "client_id": "c036",
+          "expected": [
+            {
+              "product": "flowise",
+              "version": "3.1.4",
+              "hosting": "client"
+            }
+          ],
+          "extracted": [
+            {
+              "product": "flowise",
+              "version": "3.1.4",
+              "hosting": "client",
+              "verified": true,
+              "rejected_reason": null,
+              "evidence_quote": "Support retainer for Flowise on their own VPS (monthly)",
+              "served_model": "deepseek-v4p1-flash-1214-ultrafast"
+            }
+          ],
+          "mismatches": [],
+          "cost_usd": 0.00108459,
+          "calls": 1
+        },
+        {
+          "client_id": "c037",
+          "expected": [
+            {
+              "product": "flowise",
+              "version": "3.1.2",
+              "hosting": "client"
+            }
+          ],
+          "extracted": [
+            {
+              "product": "flowise",
+              "version": "3.1.2",
+              "hosting": "client",
+              "verified": true,
+              "rejected_reason": null,
+              "evidence_quote": "Flowise sits on their Mac mini in the office; access goes through Gus when we need it.",
+              "served_model": "deepseek-v4p1-flash-1214-ultrafast"
+            }
+          ],
+          "mismatches": [],
+          "cost_usd": 0.00112059,
+          "calls": 1
+        },
+        {
+          "client_id": "c038",
+          "expected": [
+            {
+              "product": "flowise",
+              "version": "3.1.3",
+              "hosting": "ours"
+            }
+          ],
+          "extracted": [
+            {
+              "product": "flowise",
+              "version": "3.1.3",
+              "hosting": "ours",
+              "verified": true,
+              "rejected_reason": null,
+              "evidence_quote": "Flowise got updated to 3.1.3 before the weekend and the quote-request workflow stopped timing out.",
+              "served_model": "deepseek-v4p1-flash-1214-ultrafast"
+            }
+          ],
+          "mismatches": [],
+          "cost_usd": 0.00124545,
+          "calls": 1
+        },
+        {
+          "client_id": "c039",
+          "expected": [
+            {
+              "product": "flowise",
+              "version": null,
+              "hosting": "ours"
+            }
+          ],
+          "extracted": [
+            {
+              "product": "flowise",
+              "version": null,
+              "hosting": "ours",
+              "verified": true,
+              "rejected_reason": null,
+              "evidence_quote": "We keep Flowise on our Hetzner box (box-01) and patch it during the monthly window.",
+              "served_model": "deepseek-v4p1-flash-1214-ultrafast"
+            }
+          ],
+          "mismatches": [],
+          "cost_usd": 0.00111084,
+          "calls": 1
+        },
+        {
+          "client_id": "c040",
+          "expected": [
+            {
+              "product": "flowise",
+              "version": "3.1.1",
+              "hosting": "ours"
+            }
+          ],
+          "extracted": [
+            {
+              "product": "flowise",
+              "version": "3.1.1",
+              "hosting": "ours",
+              "verified": true,
+              "rejected_reason": null,
+              "evidence_quote": "# We host Flowise on our Hetzner box alongside a couple of other client stacks",
+              "served_model": "deepseek-v4p1-flash-1214-ultrafast"
+            }
+          ],
+          "mismatches": [],
+          "cost_usd": 0.0019014,
+          "calls": 1
+        },
+        {
+          "client_id": "c041",
+          "expected": [
+            {
+              "product": "flowise",
+              "version": "3.1.3",
+              "hosting": "ours"
+            }
+          ],
+          "extracted": [
+            {
+              "product": "flowise",
+              "version": "3.1.3",
+              "hosting": "ours",
+              "verified": true,
+              "rejected_reason": null,
+              "evidence_quote": "Flowise has been on v3.1.3 since the Tuesday maintenance window and the contact form stopped throwing errors.",
+              "served_model": "deepseek-v4p1-flash-1214-ultrafast"
+            }
+          ],
+          "mismatches": [],
+          "cost_usd": 0.00134079,
+          "calls": 1
+        },
+        {
+          "client_id": "c042",
+          "expected": [
+            {
+              "product": "directus",
+              "version": null,
+              "hosting": "vendor_cloud"
+            }
+          ],
+          "extracted": [
+            {
+              "product": "directus",
+              "version": null,
+              "hosting": "vendor_cloud",
+              "verified": true,
+              "rejected_reason": null,
+              "evidence_quote": "The client thinks Directus is some 11.x or early 12.x build, and nobody has checked properly.",
+              "served_model": "deepseek-v4p1-flash-1214-ultrafast"
+            }
+          ],
+          "mismatches": [],
+          "cost_usd": 0.00129871,
+          "calls": 1
+        },
+        {
+          "client_id": "c043",
+          "expected": [
+            {
+              "product": "directus",
+              "version": "12.6.1",
+              "hosting": "client"
+            }
+          ],
+          "extracted": [
+            {
+              "product": "directus",
+              "version": "12.6.1",
+              "hosting": "client",
+              "verified": true,
+              "rejected_reason": null,
+              "evidence_quote": "They host Directus on their DigitalOcean droplet; we only have a login for the admin panel.",
+              "served_model": "deepseek-v4p1-flash-1214-ultrafast"
+            }
+          ],
+          "mismatches": [],
+          "cost_usd": 0.00080296,
+          "calls": 1
+        },
+        {
+          "client_id": "c044",
+          "expected": [
+            {
+              "product": "directus",
+              "version": "12.5.0",
+              "hosting": "client"
+            }
+          ],
+          "extracted": [
+            {
+              "product": "directus",
+              "version": "12.5.0",
+              "hosting": "client",
+              "verified": true,
+              "rejected_reason": null,
+              "evidence_quote": "Directus has been on v12.5.0 since the Monday maintenance window and the invoice flow came back straight away.",
+              "served_model": "deepseek-v4p1-flash-1214-ultrafast"
+            }
+          ],
+          "mismatches": [],
+          "cost_usd": 0.00123465,
+          "calls": 1
+        },
+        {
+          "client_id": "c045",
+          "expected": [
+            {
+              "product": "directus",
+              "version": "12.4.0",
+              "hosting": "client"
+            }
+          ],
+          "extracted": [
+            {
+              "product": "directus",
+              "version": "12.4.0",
+              "hosting": "client",
+              "verified": true,
+              "rejected_reason": null,
+              "evidence_quote": "Directus is on their own VPS and we connect to it through the client's network.",
+              "served_model": "deepseek-v4p1-flash-1214-ultrafast"
+            }
+          ],
+          "mismatches": [],
+          "cost_usd": 0.00117195,
+          "calls": 1
+        },
+        {
+          "client_id": "c046",
+          "expected": [
+            {
+              "product": "directus",
+              "version": "12.3.0",
+              "hosting": "ours"
+            }
+          ],
+          "extracted": [
+            {
+              "product": "directus",
+              "version": "12.3.0",
+              "hosting": "ours",
+              "verified": true,
+              "rejected_reason": null,
+              "evidence_quote": "We pinned Directus at v12.3.0 for now because the invoice flow came back straight away.",
+              "served_model": "deepseek-v4p1-flash-1214-ultrafast"
+            }
+          ],
+          "mismatches": [],
+          "cost_usd": 0.0011559,
+          "calls": 1
+        },
+        {
+          "client_id": "c047",
+          "expected": [
+            {
+              "product": "directus",
+              "version": "12.7.0",
+              "hosting": "ours"
+            }
+          ],
+          "extracted": [
+            {
+              "product": "directus",
+              "version": "12.7.0",
+              "hosting": "ours",
+              "verified": true,
+              "rejected_reason": null,
+              "evidence_quote": "Directus was moved onto our Hetzner box (box-02) when we rebuilt the stack.",
+              "served_model": "deepseek-v4p1-flash-1214-ultrafast"
+            }
+          ],
+          "mismatches": [],
+          "cost_usd": 0.00235995,
+          "calls": 1
+        },
+        {
+          "client_id": "c048",
+          "expected": [
+            {
+              "product": "nocodb",
+              "version": "2026.10.2",
+              "hosting": "vendor_cloud"
+            }
+          ],
+          "extracted": [
+            {
+              "product": "nocodb",
+              "version": "2026.10.2",
+              "hosting": "vendor_cloud",
+              "verified": true,
+              "rejected_reason": null,
+              "evidence_quote": "image: nocodb/nocodb:2026.10.2",
+              "served_model": "deepseek-v4p1-flash-1214-ultrafast"
+            }
+          ],
+          "mismatches": [],
+          "cost_usd": 0.00128415,
+          "calls": 1
+        },
+        {
+          "client_id": "c049",
+          "expected": [
+            {
+              "product": "nocodb",
+              "version": "2026.10.1",
+              "hosting": "client"
+            }
+          ],
+          "extracted": [
+            {
+              "product": "nocodb",
+              "version": "2026.10.1",
+              "hosting": "client",
+              "verified": true,
+              "rejected_reason": null,
+              "evidence_quote": "image: nocodb/nocodb:2026.10.1",
+              "served_model": "deepseek-v4p1-flash-1214-ultrafast"
+            }
+          ],
+          "mismatches": [],
+          "cost_usd": 0.00117234,
+          "calls": 1
+        },
+        {
+          "client_id": "c050",
+          "expected": [
+            {
+              "product": "nocodb",
+              "version": "2026.10.0",
+              "hosting": "client"
+            }
+          ],
+          "extracted": [
+            {
+              "product": "nocodb",
+              "version": "2026.10.0",
+              "hosting": "client",
+              "verified": true,
+              "rejected_reason": null,
+              "evidence_quote": "image: nocodb/nocodb:2026.10.0",
+              "served_model": "deepseek-v4p1-flash-1214-ultrafast"
+            }
+          ],
+          "mismatches": [],
+          "cost_usd": 0.00128567,
+          "calls": 1
+        },
+        {
+          "client_id": "c051",
+          "expected": [
+            {
+              "product": "nocodb",
+              "version": "2026.09.1",
+              "hosting": "client"
+            }
+          ],
+          "extracted": [
+            {
+              "product": "nocodb",
+              "version": "2026.09.1",
+              "hosting": "client",
+              "verified": true,
+              "rejected_reason": null,
+              "evidence_quote": "The client keeps NocoDB on their own VPS and handles the operating system updates.",
+              "served_model": "deepseek-v4p1-flash-1214-ultrafast"
+            }
+          ],
+          "mismatches": [],
+          "cost_usd": 0.00161379,
+          "calls": 1
+        },
+        {
+          "client_id": "c052",
+          "expected": [
+            {
+              "product": "budibase",
+              "version": "4.5.0",
+              "hosting": "ours"
+            }
+          ],
+          "extracted": [
+            {
+              "product": "budibase",
+              "version": "4.5.0",
+              "hosting": "ours",
+              "verified": true,
+              "rejected_reason": null,
+              "evidence_quote": "    image: budibase/budibase:4.5.0",
+              "served_model": "deepseek-v4p1-flash-1214-ultrafast"
+            }
+          ],
+          "mismatches": [],
+          "cost_usd": 0.00136403,
+          "calls": 1
+        },
+        {
+          "client_id": "c053",
+          "expected": [
+            {
+              "product": "budibase",
+              "version": "4.4.0",
+              "hosting": "ours"
+            }
+          ],
+          "extracted": [
+            {
+              "product": "budibase",
+              "version": "4.4.0",
+              "hosting": "ours",
+              "verified": true,
+              "rejected_reason": null,
+              "evidence_quote": "image: budibase/budibase:4.4.0",
+              "served_model": "deepseek-v4p1-flash-1214-ultrafast"
+            }
+          ],
+          "mismatches": [],
+          "cost_usd": 0.00179446,
+          "calls": 1
+        },
+        {
+          "client_id": "c054",
+          "expected": [
+            {
+              "product": "budibase",
+              "version": "4.3.0",
+              "hosting": "ours"
+            }
+          ],
+          "extracted": [
+            {
+              "product": "budibase",
+              "version": "4.3.0",
+              "hosting": "ours",
+              "verified": true,
+              "rejected_reason": null,
+              "evidence_quote": "Keep Budibase at 4.3.0 until the webhook retry issue is closed",
+              "served_model": "deepseek-v4p1-flash-1214-ultrafast"
+            }
+          ],
+          "mismatches": [],
+          "cost_usd": 0.00193998,
+          "calls": 1
+        },
+        {
+          "client_id": "c055",
+          "expected": [
+            {
+              "product": "langflow",
+              "version": "1.13.0",
+              "hosting": "client"
+            }
+          ],
+          "extracted": [
+            {
+              "product": "langflow",
+              "version": "1.13.0",
+              "hosting": "client",
+              "verified": true,
+              "rejected_reason": null,
+              "evidence_quote": "Langflow has been on v1.13.0 since the Friday maintenance window",
+              "served_model": "deepseek-v4p1-flash-1214-ultrafast"
+            }
+          ],
+          "mismatches": [],
+          "cost_usd": 0.00125565,
+          "calls": 1
+        },
+        {
+          "client_id": "c056",
+          "expected": [
+            {
+              "product": "langflow",
+              "version": "1.12.0",
+              "hosting": "ours"
+            }
+          ],
+          "extracted": [
+            {
+              "product": "langflow",
+              "version": "1.12.0",
+              "hosting": "ours",
+              "verified": true,
+              "rejected_reason": null,
+              "evidence_quote": "Langflow runs on our Hetzner box (box-02) and we handle the backups and restarts.",
+              "served_model": "deepseek-v4p1-flash-1214-ultrafast"
+            }
+          ],
+          "mismatches": [],
+          "cost_usd": 0.00076172,
+          "calls": 1
+        },
+        {
+          "client_id": "c057",
+          "expected": [
+            {
+              "product": "langflow",
+              "version": "1.11.0",
+              "hosting": "ours"
+            }
+          ],
+          "extracted": [
+            {
+              "product": "langflow",
+              "version": "1.11.0",
+              "hosting": "ours",
+              "verified": true,
+              "rejected_reason": null,
+              "evidence_quote": "Langflow has been on 1.11.0 since the Thursday maintenance window and the quote-request workflow stopped timing out.",
+              "served_model": "deepseek-v4p1-flash-1214-ultrafast"
+            }
+          ],
+          "mismatches": [],
+          "cost_usd": 0.00136622,
+          "calls": 1
+        },
+        {
+          "client_id": "c058",
+          "expected": [
+            {
+              "product": "n8n",
+              "version": null,
+              "hosting": "ours"
+            }
+          ],
+          "extracted": [
+            {
+              "product": "n8n",
+              "version": null,
+              "hosting": "ours",
+              "verified": true,
+              "rejected_reason": null,
+              "evidence_quote": "n8n is set up on n8n-a.harborpine.test with daily snapshots.",
+              "served_model": "deepseek-v4p1-flash-1214-ultrafast"
+            }
+          ],
+          "mismatches": [],
+          "cost_usd": 0.00112134,
+          "calls": 1
+        },
+        {
+          "client_id": "c059",
+          "expected": [
+            {
+              "product": "n8n",
+              "version": null,
+              "hosting": "ours"
+            }
+          ],
+          "extracted": [
+            {
+              "product": "n8n",
+              "version": null,
+              "hosting": "ours",
+              "verified": true,
+              "rejected_reason": null,
+              "evidence_quote": "We keep n8n on n8n-b.harborpine.test and patch it during the monthly window.",
+              "served_model": "deepseek-v4p1-flash-1214-ultrafast"
+            }
+          ],
+          "mismatches": [],
+          "cost_usd": 0.00109029,
+          "calls": 1
+        },
+        {
+          "client_id": "c060",
+          "expected": [
+            {
+              "product": "n8n",
+              "version": null,
+              "hosting": "ours"
+            }
+          ],
+          "extracted": [
+            {
+              "product": "n8n",
+              "version": null,
+              "hosting": "ours",
+              "verified": true,
+              "rejected_reason": null,
+              "evidence_quote": "The n8n install was refreshed earlier this year, version unknown.",
+              "served_model": "deepseek-v4p1-flash-1214-ultrafast"
+            }
+          ],
+          "mismatches": [],
+          "cost_usd": 0.0023952,
+          "calls": 1
+        }
+      ]
+    },
+    {
+      "run": 2,
+      "metrics": {
+        "product_precision": 1.0,
+        "product_recall": 1.0,
+        "product_f1": 1.0,
+        "version_accuracy": 1.0,
+        "hallucinated_versions": 0.0,
+        "missed_versions": 0.0,
+        "hosting_accuracy": 0.985714,
+        "decoy_false_positives": 0.0,
+        "rejected_facts": 0.0,
+        "truly_wrong_rejected": 0.0,
+        "latency_p50_ms": 1403.0,
+        "latency_p95_ms": 2865.7,
+        "cost_per_client_usd": 0.00154056,
+        "total_cost_usd": 0.09243352,
+        "calls": 60.0,
+        "error_calls": 0.0
+      },
+      "served_models": {
+        "deepseek-v4p1-flash-1214-ultrafast": 60
+      },
+      "mismatches": [
+        {
+          "client_id": "c015",
+          "field": "hosting",
+          "truth": "vendor_cloud",
+          "got": "client",
+          "evidence_quote": "n8n is firewalled to the office network and only reachable over their VPN."
+        }
+      ],
+      "clients": [
+        {
+          "client_id": "c001",
+          "expected": [
+            {
+              "product": "flowise",
+              "version": "3.1.4",
+              "hosting": "ours"
+            },
+            {
+              "product": "n8n",
+              "version": "2.41.5",
+              "hosting": "client"
+            }
+          ],
+          "extracted": [
+            {
+              "product": "flowise",
+              "version": "3.1.4",
+              "hosting": "ours",
+              "verified": true,
+              "rejected_reason": null,
+              "evidence_quote": "Flowise has been on v3.1.4 since the Wednesday maintenance window and the new starter can pick up purchase orders now.",
+              "served_model": "deepseek-v4p1-flash-1214-ultrafast"
+            },
+            {
+              "product": "n8n",
+              "version": "2.41.5",
+              "hosting": "client",
+              "verified": true,
+              "rejected_reason": null,
+              "evidence_quote": "Luis upgraded n8n to v2.41.5 last night and the weekly digest is going out at 7am again.",
+              "served_model": "deepseek-v4p1-flash-1214-ultrafast"
+            }
+          ],
+          "mismatches": [],
+          "cost_usd": 0.00311797,
+          "calls": 1
+        },
+        {
+          "client_id": "c002",
+          "expected": [
+            {
+              "product": "flowise",
+              "version": "3.1.0",
+              "hosting": "ours"
+            },
+            {
+              "product": "n8n",
+              "version": "1.123.90",
+              "hosting": "ours"
+            }
+          ],
+          "extracted": [
+            {
+              "product": "n8n",
+              "version": "1.123.90",
+              "hosting": "ours",
+              "verified": true,
+              "rejected_reason": null,
+              "evidence_quote": "This box runs n8n 1.123.90 behind the reverse proxy",
+              "served_model": "deepseek-v4p1-flash-1214-ultrafast"
+            },
+            {
+              "product": "flowise",
+              "version": "3.1.0",
+              "hosting": "ours",
+              "verified": true,
+              "rejected_reason": null,
+              "evidence_quote": "Quick check: Flowise is running v3.1.0 and the stock alerts are back on schedule.",
+              "served_model": "deepseek-v4p1-flash-1214-ultrafast"
+            }
+          ],
+          "mismatches": [],
+          "cost_usd": 0.00237441,
+          "calls": 1
+        },
+        {
+          "client_id": "c003",
+          "expected": [
+            {
+              "product": "directus",
+              "version": null,
+              "hosting": "ours"
+            },
+            {
+              "product": "n8n",
+              "version": "1.122.0",
+              "hosting": "ours"
+            }
+          ],
+          "extracted": [
+            {
+              "product": "n8n",
+              "version": "1.122.0",
+              "hosting": "ours",
+              "verified": true,
+              "rejected_reason": null,
+              "evidence_quote": "image: n8nio/n8n:1.122.0",
+              "served_model": "deepseek-v4p1-flash-1214-ultrafast"
+            },
+            {
+              "product": "directus",
+              "version": null,
+              "hosting": "ours",
+              "verified": true,
+              "rejected_reason": null,
+              "evidence_quote": "Directus came across as one of the 11.x releases during the Friday check-in.",
+              "served_model": "deepseek-v4p1-flash-1214-ultrafast"
+            }
+          ],
+          "mismatches": [],
+          "cost_usd": 0.00329635,
+          "calls": 1
+        },
+        {
+          "client_id": "c004",
+          "expected": [
+            {
+              "product": "directus",
+              "version": "12.6.1",
+              "hosting": "ours"
+            },
+            {
+              "product": "n8n",
+              "version": null,
+              "hosting": "ours"
+            }
+          ],
+          "extracted": [
+            {
+              "product": "directus",
+              "version": "12.6.1",
+              "hosting": "ours",
+              "verified": true,
+              "rejected_reason": null,
+              "evidence_quote": "Directus has been on 12.6.1 since the Tuesday maintenance window and the contact form stopped throwing errors.",
+              "served_model": "deepseek-v4p1-flash-1214-ultrafast"
+            },
+            {
+              "product": "n8n",
+              "version": null,
+              "hosting": "ours",
+              "verified": true,
+              "rejected_reason": null,
+              "evidence_quote": "n8n is 2.x-ish, not sure of the patch \u2014 Ana didn't want to touch it before the busy season.",
+              "served_model": "deepseek-v4p1-flash-1214-ultrafast"
+            }
+          ],
+          "mismatches": [],
+          "cost_usd": 0.00232767,
+          "calls": 1
+        },
+        {
+          "client_id": "c005",
+          "expected": [
+            {
+              "product": "n8n",
+              "version": "3.5.6",
+              "hosting": "ours"
+            },
+            {
+              "product": "nocodb",
+              "version": "2026.08.1",
+              "hosting": "client"
+            }
+          ],
+          "extracted": [
+            {
+              "product": "n8n",
+              "version": "3.5.6",
+              "hosting": "ours",
+              "verified": true,
+              "rejected_reason": null,
+              "evidence_quote": "You'll find n8n on our Hetzner box (box-01) under our maintenance retainer.",
+              "served_model": "deepseek-v4p1-flash-1214-ultrafast"
+            },
+            {
+              "product": "nocodb",
+              "version": "2026.08.1",
+              "hosting": "client",
+              "verified": true,
+              "rejected_reason": null,
+              "evidence_quote": "5 people edit NocoDB workflows right now, across two teams.",
+              "served_model": "deepseek-v4p1-flash-1214-ultrafast"
+            }
+          ],
+          "mismatches": [],
+          "cost_usd": 0.0026923,
+          "calls": 1
+        },
+        {
+          "client_id": "c006",
+          "expected": [
+            {
+              "product": "n8n",
+              "version": null,
+              "hosting": "ours"
+            },
+            {
+              "product": "nocodb",
+              "version": "2026.10.2",
+              "hosting": "ours"
+            }
+          ],
+          "extracted": [
+            {
+              "product": "n8n",
+              "version": null,
+              "hosting": "ours",
+              "verified": true,
+              "rejected_reason": null,
+              "evidence_quote": "We host n8n on our Zeabur project alongside a couple of other client stacks.",
+              "served_model": "deepseek-v4p1-flash-1214-ultrafast"
+            },
+            {
+              "product": "nocodb",
+              "version": "2026.10.2",
+              "hosting": "ours",
+              "verified": true,
+              "rejected_reason": null,
+              "evidence_quote": "NocoDB was moved onto our Zeabur project when we rebuilt the stack.",
+              "served_model": "deepseek-v4p1-flash-1214-ultrafast"
+            }
+          ],
+          "mismatches": [],
+          "cost_usd": 0.00279126,
+          "calls": 1
+        },
+        {
+          "client_id": "c007",
+          "expected": [
+            {
+              "product": "budibase",
+              "version": "4.2.0",
+              "hosting": "client"
+            },
+            {
+              "product": "n8n",
+              "version": null,
+              "hosting": "client"
+            }
+          ],
+          "extracted": [
+            {
+              "product": "budibase",
+              "version": "4.2.0",
+              "hosting": "client",
+              "verified": true,
+              "rejected_reason": null,
+              "evidence_quote": "Budibase has been on 4.2.0 since the Monday maintenance window and the quote-request workflow stopped timing out.",
+              "served_model": "deepseek-v4p1-flash-1214-ultrafast"
+            },
+            {
+              "product": "n8n",
+              "version": null,
+              "hosting": "client",
+              "verified": true,
+              "rejected_reason": null,
+              "evidence_quote": "n8n is somewhere around 2.4 I think and the upgrade is still on the backlog.",
+              "served_model": "deepseek-v4p1-flash-1214-ultrafast"
+            }
+          ],
+          "mismatches": [],
+          "cost_usd": 0.00385479,
+          "calls": 1
+        },
+        {
+          "client_id": "c008",
+          "expected": [
+            {
+              "product": "budibase",
+              "version": "4.5.0",
+              "hosting": "ours"
+            },
+            {
+              "product": "n8n",
+              "version": "2.50.9",
+              "hosting": "ours"
+            }
+          ],
+          "extracted": [
+            {
+              "product": "n8n",
+              "version": "2.50.9",
+              "hosting": "ours",
+              "verified": true,
+              "rejected_reason": null,
+              "evidence_quote": "Everything for n8n sits on our Zeabur project, so we can restart it remotely.",
+              "served_model": "deepseek-v4p1-flash-1214-ultrafast"
+            },
+            {
+              "product": "budibase",
+              "version": "4.5.0",
+              "hosting": "ours",
+              "verified": true,
+              "rejected_reason": null,
+              "evidence_quote": "We pinned Budibase at 4.5.0 for now because the new starter can pick up purchase orders now.",
+              "served_model": "deepseek-v4p1-flash-1214-ultrafast"
+            }
+          ],
+          "mismatches": [],
+          "cost_usd": 0.00247628,
+          "calls": 1
+        },
+        {
+          "client_id": "c009",
+          "expected": [
+            {
+              "product": "langflow",
+              "version": "1.10.3",
+              "hosting": "client"
+            },
+            {
+              "product": "n8n",
+              "version": "2.49.7",
+              "hosting": "client"
+            }
+          ],
+          "extracted": [
+            {
+              "product": "n8n",
+              "version": "2.49.7",
+              "hosting": "client",
+              "verified": true,
+              "rejected_reason": null,
+              "evidence_quote": "We confirmed on the Friday call that n8n is on 2.49.7 \u2014 the invoice flow came back straight away. They chose to run n8n on their Synology NAS rather than move it to our boxes.",
+              "served_model": "deepseek-v4p1-flash-1214-ultrafast"
+            },
+            {
+              "product": "langflow",
+              "version": "1.10.3",
+              "hosting": "client",
+              "verified": true,
+              "rejected_reason": null,
+              "evidence_quote": "image: langflowai/langflow:1.10.3",
+              "served_model": "deepseek-v4p1-flash-1214-ultrafast"
+            }
+          ],
+          "mismatches": [],
+          "cost_usd": 0.00275435,
+          "calls": 1
+        },
+        {
+          "client_id": "c010",
+          "expected": [
+            {
+              "product": "langflow",
+              "version": null,
+              "hosting": "ours"
+            },
+            {
+              "product": "n8n",
+              "version": "2.50.9",
+              "hosting": "ours"
+            }
+          ],
+          "extracted": [
+            {
+              "product": "n8n",
+              "version": "2.50.9",
+              "hosting": "ours",
+              "verified": true,
+              "rejected_reason": null,
+              "evidence_quote": "image: n8nio/n8n:2.50.9",
+              "served_model": "deepseek-v4p1-flash-1214-ultrafast"
+            },
+            {
+              "product": "langflow",
+              "version": null,
+              "hosting": "ours",
+              "verified": true,
+              "rejected_reason": null,
+              "evidence_quote": "Langflow was set up from the current image at the time; nobody recorded the tag.",
+              "served_model": "deepseek-v4p1-flash-1214-ultrafast"
+            }
+          ],
+          "mismatches": [],
+          "cost_usd": 0.00245527,
+          "calls": 1
+        },
+        {
+          "client_id": "c011",
+          "expected": [
+            {
+              "product": "n8n",
+              "version": "2.38.0",
+              "hosting": "ours"
+            }
+          ],
+          "extracted": [
+            {
+              "product": "n8n",
+              "version": "2.38.0",
+              "hosting": "ours",
+              "verified": true,
+              "rejected_reason": null,
+              "evidence_quote": "n8n was moved onto our Zeabur project when we rebuilt the stack.",
+              "served_model": "deepseek-v4p1-flash-1214-ultrafast"
+            }
+          ],
+          "mismatches": [],
+          "cost_usd": 0.00137265,
+          "calls": 1
+        },
+        {
+          "client_id": "c012",
+          "expected": [
+            {
+              "product": "n8n",
+              "version": "3.6.1",
+              "hosting": "ours"
+            }
+          ],
+          "extracted": [
+            {
+              "product": "n8n",
+              "version": "3.6.1",
+              "hosting": "ours",
+              "verified": true,
+              "rejected_reason": null,
+              "evidence_quote": "image: n8nio/n8n:3.6.1",
+              "served_model": "deepseek-v4p1-flash-1214-ultrafast"
+            }
+          ],
+          "mismatches": [],
+          "cost_usd": 0.00206997,
+          "calls": 1
+        },
+        {
+          "client_id": "c013",
+          "expected": [
+            {
+              "product": "n8n",
+              "version": "2.50.8",
+              "hosting": "ours"
+            }
+          ],
+          "extracted": [
+            {
+              "product": "n8n",
+              "version": "2.50.8",
+              "hosting": "ours",
+              "verified": true,
+              "rejected_reason": null,
+              "evidence_quote": "The latest note from Dana says n8n is on 2.50.8 and the nightly sync has run clean ever since.",
+              "served_model": "deepseek-v4p1-flash-1214-ultrafast"
+            }
+          ],
+          "mismatches": [],
+          "cost_usd": 0.00070914,
+          "calls": 1
+        },
+        {
+          "client_id": "c014",
+          "expected": [
+            {
+              "product": "n8n",
+              "version": "2.47.2",
+              "hosting": "ours"
+            }
+          ],
+          "extracted": [
+            {
+              "product": "n8n",
+              "version": "2.47.2",
+              "hosting": "ours",
+              "verified": true,
+              "rejected_reason": null,
+              "evidence_quote": "During the Monday call Priya saw n8n on 2.47.2 and the quote-request workflow stopped timing out.",
+              "served_model": "deepseek-v4p1-flash-1214-ultrafast"
+            }
+          ],
+          "mismatches": [],
+          "cost_usd": 0.00104926,
+          "calls": 1
+        },
+        {
+          "client_id": "c015",
+          "expected": [
+            {
+              "product": "n8n",
+              "version": null,
+              "hosting": "vendor_cloud"
+            }
+          ],
+          "extracted": [
+            {
+              "product": "n8n",
+              "version": null,
+              "hosting": "client",
+              "verified": true,
+              "rejected_reason": null,
+              "evidence_quote": "n8n is firewalled to the office network and only reachable over their VPN.",
+              "served_model": "deepseek-v4p1-flash-1214-ultrafast"
+            }
+          ],
+          "mismatches": [
+            {
+              "client_id": "c015",
+              "field": "hosting",
+              "truth": "vendor_cloud",
+              "got": "client",
+              "evidence_quote": "n8n is firewalled to the office network and only reachable over their VPN."
+            }
+          ],
+          "cost_usd": 0.00139675,
+          "calls": 1
+        },
+        {
+          "client_id": "c016",
+          "expected": [
+            {
+              "product": "n8n",
+              "version": null,
+              "hosting": "ours"
+            }
+          ],
+          "extracted": [
+            {
+              "product": "n8n",
+              "version": null,
+              "hosting": "ours",
+              "verified": true,
+              "rejected_reason": null,
+              "evidence_quote": "Our side hosts n8n on our Hetzner box and monitors it overnight.",
+              "served_model": "deepseek-v4p1-flash-1214-ultrafast"
+            }
+          ],
+          "mismatches": [],
+          "cost_usd": 0.00092034,
+          "calls": 1
+        },
+        {
+          "client_id": "c017",
+          "expected": [
+            {
+              "product": "n8n",
+              "version": "3.5.6",
+              "hosting": "ours"
+            }
+          ],
+          "extracted": [
+            {
+              "product": "n8n",
+              "version": "3.5.6",
+              "hosting": "ours",
+              "verified": true,
+              "rejected_reason": null,
+              "evidence_quote": "Our side hosts n8n on our Hetzner box (box-01) and monitors it overnight.",
+              "served_model": "deepseek-v4p1-flash-1214-ultrafast"
+            }
+          ],
+          "mismatches": [],
+          "cost_usd": 0.00125048,
+          "calls": 1
+        },
+        {
+          "client_id": "c018",
+          "expected": [
+            {
+              "product": "n8n",
+              "version": "2.41.5",
+              "hosting": "ours"
+            }
+          ],
+          "extracted": [
+            {
+              "product": "n8n",
+              "version": "2.41.5",
+              "hosting": "ours",
+              "verified": true,
+              "rejected_reason": null,
+              "evidence_quote": "This box runs n8n 2.41.5 behind the reverse proxy",
+              "served_model": "deepseek-v4p1-flash-1214-ultrafast"
+            }
+          ],
+          "mismatches": [],
+          "cost_usd": 0.00178758,
+          "calls": 1
+        },
+        {
+          "client_id": "c019",
+          "expected": [
+            {
+              "product": "n8n",
+              "version": "2.30.0",
+              "hosting": "ours"
+            }
+          ],
+          "extracted": [
+            {
+              "product": "n8n",
+              "version": "2.30.0",
+              "hosting": "ours",
+              "verified": true,
+              "rejected_reason": null,
+              "evidence_quote": "n8n is on v2.30.0 now \u2014 the quote-request workflow stopped timing out.",
+              "served_model": "deepseek-v4p1-flash-1214-ultrafast"
+            }
+          ],
+          "mismatches": [],
+          "cost_usd": 0.00092763,
+          "calls": 1
+        },
+        {
+          "client_id": "c020",
+          "expected": [
+            {
+              "product": "n8n",
+              "version": null,
+              "hosting": "client"
+            }
+          ],
+          "extracted": [
+            {
+              "product": "n8n",
+              "version": null,
+              "hosting": "client",
+              "verified": true,
+              "rejected_reason": null,
+              "evidence_quote": "n8n is on their Synology NAS and we connect to it through the client's network.",
+              "served_model": "deepseek-v4p1-flash-1214-ultrafast"
+            }
+          ],
+          "mismatches": [],
+          "cost_usd": 0.00117915,
+          "calls": 1
+        },
+        {
+          "client_id": "c021",
+          "expected": [
+            {
+              "product": "n8n",
+              "version": null,
+              "hosting": "vendor_cloud"
+            }
+          ],
+          "extracted": [
+            {
+              "product": "n8n",
+              "version": null,
+              "hosting": "vendor_cloud",
+              "verified": true,
+              "rejected_reason": null,
+              "evidence_quote": "n8n is hosted by the vendor on n8n Cloud \u2014 upgrades are out of our hands.",
+              "served_model": "deepseek-v4p1-flash-1214-ultrafast"
+            }
+          ],
+          "mismatches": [],
+          "cost_usd": 0.00092361,
+          "calls": 1
+        },
+        {
+          "client_id": "c022",
+          "expected": [
+            {
+              "product": "n8n",
+              "version": "3.6.1",
+              "hosting": "client"
+            }
+          ],
+          "extracted": [
+            {
+              "product": "n8n",
+              "version": "3.6.1",
+              "hosting": "client",
+              "verified": true,
+              "rejected_reason": null,
+              "evidence_quote": "n8n is on 3.6.1 now \u2014 the Monday report landed on time.",
+              "served_model": "deepseek-v4p1-flash-1214-ultrafast"
+            }
+          ],
+          "mismatches": [],
+          "cost_usd": 0.00228128,
+          "calls": 1
+        },
+        {
+          "client_id": "c023",
+          "expected": [
+            {
+              "product": "n8n",
+              "version": null,
+              "hosting": "client"
+            }
+          ],
+          "extracted": [
+            {
+              "product": "n8n",
+              "version": null,
+              "hosting": "client",
+              "verified": true,
+              "rejected_reason": null,
+              "evidence_quote": "Support retainer for n8n on their Synology NAS (monthly)",
+              "served_model": "deepseek-v4p1-flash-1214-ultrafast"
+            }
+          ],
+          "mismatches": [],
+          "cost_usd": 0.00068419,
+          "calls": 1
+        },
+        {
+          "client_id": "c024",
+          "expected": [
+            {
+              "product": "n8n",
+              "version": "2.44.1",
+              "hosting": "client"
+            }
+          ],
+          "extracted": [
+            {
+              "product": "n8n",
+              "version": "2.44.1",
+              "hosting": "client",
+              "verified": true,
+              "rejected_reason": null,
+              "evidence_quote": "After the Monday incident Tom bumped n8n to 2.44.1 and the quote-request workflow stopped timing out.",
+              "served_model": "deepseek-v4p1-flash-1214-ultrafast"
+            }
+          ],
+          "mismatches": [],
+          "cost_usd": 0.001208,
+          "calls": 1
+        },
+        {
+          "client_id": "c025",
+          "expected": [
+            {
+              "product": "n8n",
+              "version": "2.41.3",
+              "hosting": "ours"
+            }
+          ],
+          "extracted": [
+            {
+              "product": "n8n",
+              "version": "2.41.3",
+              "hosting": "ours",
+              "verified": true,
+              "rejected_reason": null,
+              "evidence_quote": "You'll find n8n on our Hetzner box (box-02) under our maintenance retainer.",
+              "served_model": "deepseek-v4p1-flash-1214-ultrafast"
+            }
+          ],
+          "mismatches": [],
+          "cost_usd": 0.002689,
+          "calls": 1
+        },
+        {
+          "client_id": "c026",
+          "expected": [
+            {
+              "product": "n8n",
+              "version": "2.50.2",
+              "hosting": "client"
+            }
+          ],
+          "extracted": [
+            {
+              "product": "n8n",
+              "version": "2.50.2",
+              "hosting": "client",
+              "verified": true,
+              "rejected_reason": null,
+              "evidence_quote": "Quick check: n8n is running 2.50.2 and the nightly sync has run clean ever since.",
+              "served_model": "deepseek-v4p1-flash-1214-ultrafast"
+            }
+          ],
+          "mismatches": [],
+          "cost_usd": 0.00063991,
+          "calls": 1
+        },
+        {
+          "client_id": "c027",
+          "expected": [
+            {
+              "product": "n8n",
+              "version": "1.123.106",
+              "hosting": "client"
+            }
+          ],
+          "extracted": [
+            {
+              "product": "n8n",
+              "version": "1.123.106",
+              "hosting": "client",
+              "verified": true,
+              "rejected_reason": null,
+              "evidence_quote": "n8n is on 1.123.106 now \u2014 the lead intake form is writing to the CRM again.",
+              "served_model": "deepseek-v4p1-flash-1214-ultrafast"
+            }
+          ],
+          "mismatches": [],
+          "cost_usd": 0.00093513,
+          "calls": 1
+        },
+        {
+          "client_id": "c028",
+          "expected": [
+            {
+              "product": "n8n",
+              "version": "3.4.1",
+              "hosting": "ours"
+            }
+          ],
+          "extracted": [
+            {
+              "product": "n8n",
+              "version": "3.4.1",
+              "hosting": "ours",
+              "verified": true,
+              "rejected_reason": null,
+              "evidence_quote": "Priya upgraded n8n to v3.4.1 last night and the weekly digest is going out at 7am again.",
+              "served_model": "deepseek-v4p1-flash-1214-ultrafast"
+            }
+          ],
+          "mismatches": [],
+          "cost_usd": 0.00114895,
+          "calls": 1
+        },
+        {
+          "client_id": "c029",
+          "expected": [
+            {
+              "product": "n8n",
+              "version": "2.42.0",
+              "hosting": "ours"
+            }
+          ],
+          "extracted": [
+            {
+              "product": "n8n",
+              "version": "2.42.0",
+              "hosting": "ours",
+              "verified": true,
+              "rejected_reason": null,
+              "evidence_quote": "We confirmed on the Monday call that n8n is on v2.42.0 \u2014 the contact form stopped throwing errors.",
+              "served_model": "deepseek-v4p1-flash-1214-ultrafast"
+            }
+          ],
+          "mismatches": [],
+          "cost_usd": 0.00095727,
+          "calls": 1
+        },
+        {
+          "client_id": "c030",
+          "expected": [
+            {
+              "product": "n8n",
+              "version": "2.49.0",
+              "hosting": "ours"
+            }
+          ],
+          "extracted": [
+            {
+              "product": "n8n",
+              "version": "2.49.0",
+              "hosting": "ours",
+              "verified": true,
+              "rejected_reason": null,
+              "evidence_quote": "We migrated them off Zapier onto n8n in the spring and they haven't looked back.",
+              "served_model": "deepseek-v4p1-flash-1214-ultrafast"
+            }
+          ],
+          "mismatches": [],
+          "cost_usd": 0.00118053,
+          "calls": 1
+        },
+        {
+          "client_id": "c031",
+          "expected": [
+            {
+              "product": "n8n",
+              "version": null,
+              "hosting": "vendor_cloud"
+            }
+          ],
+          "extracted": [
+            {
+              "product": "n8n",
+              "version": null,
+              "hosting": "vendor_cloud",
+              "verified": true,
+              "rejected_reason": null,
+              "evidence_quote": "Nothing for n8n is on our boxes; it's on n8n Cloud with their own login.",
+              "served_model": "deepseek-v4p1-flash-1214-ultrafast"
+            }
+          ],
+          "mismatches": [],
+          "cost_usd": 0.00088437,
+          "calls": 1
+        },
+        {
+          "client_id": "c032",
+          "expected": [
+            {
+              "product": "n8n",
+              "version": null,
+              "hosting": "ours"
+            }
+          ],
+          "extracted": [
+            {
+              "product": "n8n",
+              "version": null,
+              "hosting": "ours",
+              "verified": true,
+              "rejected_reason": null,
+              "evidence_quote": "n8n is set up on our Hetzner box (box-02) with daily snapshots.",
+              "served_model": "deepseek-v4p1-flash-1214-ultrafast"
+            }
+          ],
+          "mismatches": [],
+          "cost_usd": 0.00091384,
+          "calls": 1
+        },
+        {
+          "client_id": "c033",
+          "expected": [
+            {
+              "product": "n8n",
+              "version": "2.38.1",
+              "hosting": "client"
+            }
+          ],
+          "extracted": [
+            {
+              "product": "n8n",
+              "version": "2.38.1",
+              "hosting": "client",
+              "verified": true,
+              "rejected_reason": null,
+              "evidence_quote": "image: n8nio/n8n:2.38.1",
+              "served_model": "deepseek-v4p1-flash-1214-ultrafast"
+            }
+          ],
+          "mismatches": [],
+          "cost_usd": 0.00124402,
+          "calls": 1
+        },
+        {
+          "client_id": "c034",
+          "expected": [
+            {
+              "product": "flowise",
+              "version": "3.1.4",
+              "hosting": "ours"
+            }
+          ],
+          "extracted": [
+            {
+              "product": "flowise",
+              "version": "3.1.4",
+              "hosting": "ours",
+              "verified": true,
+              "rejected_reason": null,
+              "evidence_quote": "We host Flowise on our Hetzner box (box-01) alongside a couple of other client stacks.",
+              "served_model": "deepseek-v4p1-flash-1214-ultrafast"
+            }
+          ],
+          "mismatches": [],
+          "cost_usd": 0.00077692,
+          "calls": 1
+        },
+        {
+          "client_id": "c035",
+          "expected": [
+            {
+              "product": "flowise",
+              "version": "3.1.3",
+              "hosting": "client"
+            }
+          ],
+          "extracted": [
+            {
+              "product": "flowise",
+              "version": "3.1.3",
+              "hosting": "client",
+              "verified": true,
+              "rejected_reason": null,
+              "evidence_quote": "The Flowise stack is hosted on their DigitalOcean droplet, not by us.",
+              "served_model": "deepseek-v4p1-flash-1214-ultrafast"
+            }
+          ],
+          "mismatches": [],
+          "cost_usd": 0.00102354,
+          "calls": 1
+        },
+        {
+          "client_id": "c036",
+          "expected": [
+            {
+              "product": "flowise",
+              "version": "3.1.4",
+              "hosting": "client"
+            }
+          ],
+          "extracted": [
+            {
+              "product": "flowise",
+              "version": "3.1.4",
+              "hosting": "client",
+              "verified": true,
+              "rejected_reason": null,
+              "evidence_quote": "The latest note from Dana says Flowise is on 3.1.4 and the stock alerts are back on schedule.",
+              "served_model": "deepseek-v4p1-flash-1214-ultrafast"
+            }
+          ],
+          "mismatches": [],
+          "cost_usd": 0.00084561,
+          "calls": 1
+        },
+        {
+          "client_id": "c037",
+          "expected": [
+            {
+              "product": "flowise",
+              "version": "3.1.2",
+              "hosting": "client"
+            }
+          ],
+          "extracted": [
+            {
+              "product": "flowise",
+              "version": "3.1.2",
+              "hosting": "client",
+              "verified": true,
+              "rejected_reason": null,
+              "evidence_quote": "Flowise sits on their Mac mini in the office; access goes through Gus when we need it.",
+              "served_model": "deepseek-v4p1-flash-1214-ultrafast"
+            }
+          ],
+          "mismatches": [],
+          "cost_usd": 0.00074325,
+          "calls": 1
+        },
+        {
+          "client_id": "c038",
+          "expected": [
+            {
+              "product": "flowise",
+              "version": "3.1.3",
+              "hosting": "ours"
+            }
+          ],
+          "extracted": [
+            {
+              "product": "flowise",
+              "version": "3.1.3",
+              "hosting": "ours",
+              "verified": true,
+              "rejected_reason": null,
+              "evidence_quote": "Flowise got updated to 3.1.3 before the weekend and the quote-request workflow stopped timing out.",
+              "served_model": "deepseek-v4p1-flash-1214-ultrafast"
+            }
+          ],
+          "mismatches": [],
+          "cost_usd": 0.00356967,
+          "calls": 1
+        },
+        {
+          "client_id": "c039",
+          "expected": [
+            {
+              "product": "flowise",
+              "version": null,
+              "hosting": "ours"
+            }
+          ],
+          "extracted": [
+            {
+              "product": "flowise",
+              "version": null,
+              "hosting": "ours",
+              "verified": true,
+              "rejected_reason": null,
+              "evidence_quote": "We keep Flowise on our Hetzner box (box-01) and patch it during the monthly window.",
+              "served_model": "deepseek-v4p1-flash-1214-ultrafast"
+            }
+          ],
+          "mismatches": [],
+          "cost_usd": 0.00103381,
+          "calls": 1
+        },
+        {
+          "client_id": "c040",
+          "expected": [
+            {
+              "product": "flowise",
+              "version": "3.1.1",
+              "hosting": "ours"
+            }
+          ],
+          "extracted": [
+            {
+              "product": "flowise",
+              "version": "3.1.1",
+              "hosting": "ours",
+              "verified": true,
+              "rejected_reason": null,
+              "evidence_quote": "# Flowise is on 3.1.1 in this stack; the volume below holds the workflows",
+              "served_model": "deepseek-v4p1-flash-1214-ultrafast"
+            }
+          ],
+          "mismatches": [],
+          "cost_usd": 0.00231111,
+          "calls": 1
+        },
+        {
+          "client_id": "c041",
+          "expected": [
+            {
+              "product": "flowise",
+              "version": "3.1.3",
+              "hosting": "ours"
+            }
+          ],
+          "extracted": [
+            {
+              "product": "flowise",
+              "version": "3.1.3",
+              "hosting": "ours",
+              "verified": true,
+              "rejected_reason": null,
+              "evidence_quote": "Flowise runs on our Hetzner box and we handle the backups and restarts.",
+              "served_model": "deepseek-v4p1-flash-1214-ultrafast"
+            }
+          ],
+          "mismatches": [],
+          "cost_usd": 0.0007798,
+          "calls": 1
+        },
+        {
+          "client_id": "c042",
+          "expected": [
+            {
+              "product": "directus",
+              "version": null,
+              "hosting": "vendor_cloud"
+            }
+          ],
+          "extracted": [
+            {
+              "product": "directus",
+              "version": null,
+              "hosting": "vendor_cloud",
+              "verified": true,
+              "rejected_reason": null,
+              "evidence_quote": "Cloud admin for Directus on Directus Cloud (monthly) ... $25.00",
+              "served_model": "deepseek-v4p1-flash-1214-ultrafast"
+            }
+          ],
+          "mismatches": [],
+          "cost_usd": 0.00085398,
+          "calls": 1
+        },
+        {
+          "client_id": "c043",
+          "expected": [
+            {
+              "product": "directus",
+              "version": "12.6.1",
+              "hosting": "client"
+            }
+          ],
+          "extracted": [
+            {
+              "product": "directus",
+              "version": "12.6.1",
+              "hosting": "client",
+              "verified": true,
+              "rejected_reason": null,
+              "evidence_quote": "Directus is on v12.6.1 now \u2014 the nightly sync has run clean ever since.",
+              "served_model": "deepseek-v4p1-flash-1214-ultrafast"
+            }
+          ],
+          "mismatches": [],
+          "cost_usd": 0.00069764,
+          "calls": 1
+        },
+        {
+          "client_id": "c044",
+          "expected": [
+            {
+              "product": "directus",
+              "version": "12.5.0",
+              "hosting": "client"
+            }
+          ],
+          "extracted": [
+            {
+              "product": "directus",
+              "version": "12.5.0",
+              "hosting": "client",
+              "verified": true,
+              "rejected_reason": null,
+              "evidence_quote": "Directus has been on v12.5.0 since the Monday maintenance window",
+              "served_model": "deepseek-v4p1-flash-1214-ultrafast"
+            }
+          ],
+          "mismatches": [],
+          "cost_usd": 0.00085384,
+          "calls": 1
+        },
+        {
+          "client_id": "c045",
+          "expected": [
+            {
+              "product": "directus",
+              "version": "12.4.0",
+              "hosting": "client"
+            }
+          ],
+          "extracted": [
+            {
+              "product": "directus",
+              "version": "12.4.0",
+              "hosting": "client",
+              "verified": true,
+              "rejected_reason": null,
+              "evidence_quote": "Directus is on their own VPS and we connect to it through the client's network.",
+              "served_model": "deepseek-v4p1-flash-1214-ultrafast"
+            }
+          ],
+          "mismatches": [],
+          "cost_usd": 0.0013884,
+          "calls": 1
+        },
+        {
+          "client_id": "c046",
+          "expected": [
+            {
+              "product": "directus",
+              "version": "12.3.0",
+              "hosting": "ours"
+            }
+          ],
+          "extracted": [
+            {
+              "product": "directus",
+              "version": "12.3.0",
+              "hosting": "ours",
+              "verified": true,
+              "rejected_reason": null,
+              "evidence_quote": "We pinned Directus at v12.3.0 for now because the invoice flow came back straight away.",
+              "served_model": "deepseek-v4p1-flash-1214-ultrafast"
+            }
+          ],
+          "mismatches": [],
+          "cost_usd": 0.00117597,
+          "calls": 1
+        },
+        {
+          "client_id": "c047",
+          "expected": [
+            {
+              "product": "directus",
+              "version": "12.7.0",
+              "hosting": "ours"
+            }
+          ],
+          "extracted": [
+            {
+              "product": "directus",
+              "version": "12.7.0",
+              "hosting": "ours",
+              "verified": true,
+              "rejected_reason": null,
+              "evidence_quote": "Directus was moved onto our Hetzner box (box-02) when we rebuilt the stack.",
+              "served_model": "deepseek-v4p1-flash-1214-ultrafast"
+            }
+          ],
+          "mismatches": [],
+          "cost_usd": 0.0024612,
+          "calls": 1
+        },
+        {
+          "client_id": "c048",
+          "expected": [
+            {
+              "product": "nocodb",
+              "version": "2026.10.2",
+              "hosting": "vendor_cloud"
+            }
+          ],
+          "extracted": [
+            {
+              "product": "nocodb",
+              "version": "2026.10.2",
+              "hosting": "vendor_cloud",
+              "verified": true,
+              "rejected_reason": null,
+              "evidence_quote": "image: nocodb/nocodb:2026.10.2",
+              "served_model": "deepseek-v4p1-flash-1214-ultrafast"
+            }
+          ],
+          "mismatches": [],
+          "cost_usd": 0.00125746,
+          "calls": 1
+        },
+        {
+          "client_id": "c049",
+          "expected": [
+            {
+              "product": "nocodb",
+              "version": "2026.10.1",
+              "hosting": "client"
+            }
+          ],
+          "extracted": [
+            {
+              "product": "nocodb",
+              "version": "2026.10.1",
+              "hosting": "client",
+              "verified": true,
+              "rejected_reason": null,
+              "evidence_quote": "image: nocodb/nocodb:2026.10.1",
+              "served_model": "deepseek-v4p1-flash-1214-ultrafast"
+            }
+          ],
+          "mismatches": [],
+          "cost_usd": 0.00091591,
+          "calls": 1
+        },
+        {
+          "client_id": "c050",
+          "expected": [
+            {
+              "product": "nocodb",
+              "version": "2026.10.0",
+              "hosting": "client"
+            }
+          ],
+          "extracted": [
+            {
+              "product": "nocodb",
+              "version": "2026.10.0",
+              "hosting": "client",
+              "verified": true,
+              "rejected_reason": null,
+              "evidence_quote": "image: nocodb/nocodb:2026.10.0",
+              "served_model": "deepseek-v4p1-flash-1214-ultrafast"
+            }
+          ],
+          "mismatches": [],
+          "cost_usd": 0.001053,
+          "calls": 1
+        },
+        {
+          "client_id": "c051",
+          "expected": [
+            {
+              "product": "nocodb",
+              "version": "2026.09.1",
+              "hosting": "client"
+            }
+          ],
+          "extracted": [
+            {
+              "product": "nocodb",
+              "version": "2026.09.1",
+              "hosting": "client",
+              "verified": true,
+              "rejected_reason": null,
+              "evidence_quote": "The client keeps NocoDB on their own VPS and handles the operating system updates.",
+              "served_model": "deepseek-v4p1-flash-1214-ultrafast"
+            }
+          ],
+          "mismatches": [],
+          "cost_usd": 0.00114134,
+          "calls": 1
+        },
+        {
+          "client_id": "c052",
+          "expected": [
+            {
+              "product": "budibase",
+              "version": "4.5.0",
+              "hosting": "ours"
+            }
+          ],
+          "extracted": [
+            {
+              "product": "budibase",
+              "version": "4.5.0",
+              "hosting": "ours",
+              "verified": true,
+              "rejected_reason": null,
+              "evidence_quote": "image: budibase/budibase:4.5.0",
+              "served_model": "deepseek-v4p1-flash-1214-ultrafast"
+            }
+          ],
+          "mismatches": [],
+          "cost_usd": 0.00184735,
+          "calls": 1
+        },
+        {
+          "client_id": "c053",
+          "expected": [
+            {
+              "product": "budibase",
+              "version": "4.4.0",
+              "hosting": "ours"
+            }
+          ],
+          "extracted": [
+            {
+              "product": "budibase",
+              "version": "4.4.0",
+              "hosting": "ours",
+              "verified": true,
+              "rejected_reason": null,
+              "evidence_quote": "# Budibase image is fixed at 4.4.0 for now; the client signs off on upgrades",
+              "served_model": "deepseek-v4p1-flash-1214-ultrafast"
+            }
+          ],
+          "mismatches": [],
+          "cost_usd": 0.00114295,
+          "calls": 1
+        },
+        {
+          "client_id": "c054",
+          "expected": [
+            {
+              "product": "budibase",
+              "version": "4.3.0",
+              "hosting": "ours"
+            }
+          ],
+          "extracted": [
+            {
+              "product": "budibase",
+              "version": "4.3.0",
+              "hosting": "ours",
+              "verified": true,
+              "rejected_reason": null,
+              "evidence_quote": "image: budibase/budibase:4.3.0",
+              "served_model": "deepseek-v4p1-flash-1214-ultrafast"
+            }
+          ],
+          "mismatches": [],
+          "cost_usd": 0.00181677,
+          "calls": 1
+        },
+        {
+          "client_id": "c055",
+          "expected": [
+            {
+              "product": "langflow",
+              "version": "1.13.0",
+              "hosting": "client"
+            }
+          ],
+          "extracted": [
+            {
+              "product": "langflow",
+              "version": "1.13.0",
+              "hosting": "client",
+              "verified": true,
+              "rejected_reason": null,
+              "evidence_quote": "Langflow has been on v1.13.0 since the Friday maintenance window and the new starter can pick up purchase orders now.",
+              "served_model": "deepseek-v4p1-flash-1214-ultrafast"
+            }
+          ],
+          "mismatches": [],
+          "cost_usd": 0.00114723,
+          "calls": 1
+        },
+        {
+          "client_id": "c056",
+          "expected": [
+            {
+              "product": "langflow",
+              "version": "1.12.0",
+              "hosting": "ours"
+            }
+          ],
+          "extracted": [
+            {
+              "product": "langflow",
+              "version": "1.12.0",
+              "hosting": "ours",
+              "verified": true,
+              "rejected_reason": null,
+              "evidence_quote": "Langflow runs on our Hetzner box (box-02) and we handle the backups and restarts.",
+              "served_model": "deepseek-v4p1-flash-1214-ultrafast"
+            }
+          ],
+          "mismatches": [],
+          "cost_usd": 0.00077508,
+          "calls": 1
+        },
+        {
+          "client_id": "c057",
+          "expected": [
+            {
+              "product": "langflow",
+              "version": "1.11.0",
+              "hosting": "ours"
+            }
+          ],
+          "extracted": [
+            {
+              "product": "langflow",
+              "version": "1.11.0",
+              "hosting": "ours",
+              "verified": true,
+              "rejected_reason": null,
+              "evidence_quote": "Langflow has been on 1.11.0 since the Thursday maintenance window and the quote-request workflow stopped timing out.",
+              "served_model": "deepseek-v4p1-flash-1214-ultrafast"
+            }
+          ],
+          "mismatches": [],
+          "cost_usd": 0.00093705,
+          "calls": 1
+        },
+        {
+          "client_id": "c058",
+          "expected": [
+            {
+              "product": "n8n",
+              "version": null,
+              "hosting": "ours"
+            }
+          ],
+          "extracted": [
+            {
+              "product": "n8n",
+              "version": null,
+              "hosting": "ours",
+              "verified": true,
+              "rejected_reason": null,
+              "evidence_quote": "n8n is set up on n8n-a.harborpine.test with daily snapshots.",
+              "served_model": "deepseek-v4p1-flash-1214-ultrafast"
+            }
+          ],
+          "mismatches": [],
+          "cost_usd": 0.00149227,
+          "calls": 1
+        },
+        {
+          "client_id": "c059",
+          "expected": [
+            {
+              "product": "n8n",
+              "version": null,
+              "hosting": "ours"
+            }
+          ],
+          "extracted": [
+            {
+              "product": "n8n",
+              "version": null,
+              "hosting": "ours",
+              "verified": true,
+              "rejected_reason": null,
+              "evidence_quote": "We keep n8n on n8n-b.harborpine.test and patch it during the monthly window.",
+              "served_model": "deepseek-v4p1-flash-1214-ultrafast"
+            }
+          ],
+          "mismatches": [],
+          "cost_usd": 0.00087613,
+          "calls": 1
+        },
+        {
+          "client_id": "c060",
+          "expected": [
+            {
+              "product": "n8n",
+              "version": null,
+              "hosting": "ours"
+            }
+          ],
+          "extracted": [
+            {
+              "product": "n8n",
+              "version": null,
+              "hosting": "ours",
+              "verified": true,
+              "rejected_reason": null,
+              "evidence_quote": "Yes, n8n is publicly exposed \u2014 the order form posts to its webhook URL.",
+              "served_model": "deepseek-v4p1-flash-1214-ultrafast"
+            }
+          ],
+          "mismatches": [],
+          "cost_usd": 0.00302254,
+          "calls": 1
+        }
+      ]
+    },
+    {
+      "run": 3,
+      "metrics": {
+        "product_precision": 1.0,
+        "product_recall": 1.0,
+        "product_f1": 1.0,
+        "version_accuracy": 1.0,
+        "hallucinated_versions": 1.0,
+        "missed_versions": 0.0,
+        "hosting_accuracy": 0.985714,
+        "decoy_false_positives": 0.0,
+        "rejected_facts": 0.0,
+        "truly_wrong_rejected": 0.0,
+        "latency_p50_ms": 1338.5,
+        "latency_p95_ms": 3069.85,
+        "cost_per_client_usd": 0.00163886,
+        "total_cost_usd": 0.09833177,
+        "calls": 60.0,
+        "error_calls": 0.0
+      },
+      "served_models": {
+        "deepseek-v4p1-flash-1214-ultrafast": 60
+      },
+      "mismatches": [
+        {
+          "client_id": "c007",
+          "field": "version",
+          "truth": null,
+          "got": "2.4",
+          "evidence_quote": "n8n has a public webhook URL that the contact form posts to."
+        },
+        {
+          "client_id": "c015",
+          "field": "hosting",
+          "truth": "vendor_cloud",
+          "got": "client",
+          "evidence_quote": "n8n is firewalled to the office network and only reachable over their VPN."
+        }
+      ],
+      "clients": [
+        {
+          "client_id": "c001",
+          "expected": [
+            {
+              "product": "flowise",
+              "version": "3.1.4",
+              "hosting": "ours"
+            },
+            {
+              "product": "n8n",
+              "version": "2.41.5",
+              "hosting": "client"
+            }
+          ],
+          "extracted": [
+            {
+              "product": "n8n",
+              "version": "2.41.5",
+              "hosting": "client",
+              "verified": true,
+              "rejected_reason": null,
+              "evidence_quote": "Luis upgraded n8n to v2.41.5 last night and the weekly digest is going out at 7am again.",
+              "served_model": "deepseek-v4p1-flash-1214-ultrafast"
+            },
+            {
+              "product": "flowise",
+              "version": "3.1.4",
+              "hosting": "ours",
+              "verified": true,
+              "rejected_reason": null,
+              "evidence_quote": "Flowise has been on v3.1.4 since the Wednesday maintenance window and the new starter can pick up purchase orders now.",
+              "served_model": "deepseek-v4p1-flash-1214-ultrafast"
+            }
+          ],
+          "mismatches": [],
+          "cost_usd": 0.00259815,
+          "calls": 1
+        },
+        {
+          "client_id": "c002",
+          "expected": [
+            {
+              "product": "flowise",
+              "version": "3.1.0",
+              "hosting": "ours"
+            },
+            {
+              "product": "n8n",
+              "version": "1.123.90",
+              "hosting": "ours"
+            }
+          ],
+          "extracted": [
+            {
+              "product": "n8n",
+              "version": "1.123.90",
+              "hosting": "ours",
+              "verified": true,
+              "rejected_reason": null,
+              "evidence_quote": "# This box runs n8n 1.123.90 behind the reverse proxy",
+              "served_model": "deepseek-v4p1-flash-1214-ultrafast"
+            },
+            {
+              "product": "flowise",
+              "version": "3.1.0",
+              "hosting": "ours",
+              "verified": true,
+              "rejected_reason": null,
+              "evidence_quote": "[10:03] Tom: Quick check: Flowise is running v3.1.0 and the stock alerts are back on schedule.",
+              "served_model": "deepseek-v4p1-flash-1214-ultrafast"
+            }
+          ],
+          "mismatches": [],
+          "cost_usd": 0.00314754,
+          "calls": 1
+        },
+        {
+          "client_id": "c003",
+          "expected": [
+            {
+              "product": "directus",
+              "version": null,
+              "hosting": "ours"
+            },
+            {
+              "product": "n8n",
+              "version": "1.122.0",
+              "hosting": "ours"
+            }
+          ],
+          "extracted": [
+            {
+              "product": "n8n",
+              "version": "1.122.0",
+              "hosting": "ours",
+              "verified": true,
+              "rejected_reason": null,
+              "evidence_quote": "# Image tag for n8n is 1.122.0 \u2014 check the release notes before changing it",
+              "served_model": "deepseek-v4p1-flash-1214-ultrafast"
+            },
+            {
+              "product": "directus",
+              "version": null,
+              "hosting": "ours",
+              "verified": true,
+              "rejected_reason": null,
+              "evidence_quote": "Directus came across as one of the 11.x releases during the Friday check-in.",
+              "served_model": "deepseek-v4p1-flash-1214-ultrafast"
+            }
+          ],
+          "mismatches": [],
+          "cost_usd": 0.00352477,
+          "calls": 1
+        },
+        {
+          "client_id": "c004",
+          "expected": [
+            {
+              "product": "directus",
+              "version": "12.6.1",
+              "hosting": "ours"
+            },
+            {
+              "product": "n8n",
+              "version": null,
+              "hosting": "ours"
+            }
+          ],
+          "extracted": [
+            {
+              "product": "directus",
+              "version": "12.6.1",
+              "hosting": "ours",
+              "verified": true,
+              "rejected_reason": null,
+              "evidence_quote": "Directus has been on 12.6.1 since the Tuesday maintenance window and the contact form stopped throwing errors.",
+              "served_model": "deepseek-v4p1-flash-1214-ultrafast"
+            },
+            {
+              "product": "n8n",
+              "version": null,
+              "hosting": "ours",
+              "verified": true,
+              "rejected_reason": null,
+              "evidence_quote": "n8n is 2.x-ish, not sure of the patch \u2014 Ana didn't want to touch it before the busy season.",
+              "served_model": "deepseek-v4p1-flash-1214-ultrafast"
+            }
+          ],
+          "mismatches": [],
+          "cost_usd": 0.00366727,
+          "calls": 1
+        },
+        {
+          "client_id": "c005",
+          "expected": [
+            {
+              "product": "n8n",
+              "version": "3.5.6",
+              "hosting": "ours"
+            },
+            {
+              "product": "nocodb",
+              "version": "2026.08.1",
+              "hosting": "client"
+            }
+          ],
+          "extracted": [
+            {
+              "product": "n8n",
+              "version": "3.5.6",
+              "hosting": "ours",
+              "verified": true,
+              "rejected_reason": null,
+              "evidence_quote": "Dana upgraded n8n to 3.5.6 last night and the nightly sync has run clean ever since.",
+              "served_model": "deepseek-v4p1-flash-1214-ultrafast"
+            },
+            {
+              "product": "nocodb",
+              "version": "2026.08.1",
+              "hosting": "client",
+              "verified": true,
+              "rejected_reason": null,
+              "evidence_quote": "NocoDB stayed on 2026.08.1 after the Tuesday restart and the client said the runs feel snappier.",
+              "served_model": "deepseek-v4p1-flash-1214-ultrafast"
+            }
+          ],
+          "mismatches": [],
+          "cost_usd": 0.00240502,
+          "calls": 1
+        },
+        {
+          "client_id": "c006",
+          "expected": [
+            {
+              "product": "n8n",
+              "version": null,
+              "hosting": "ours"
+            },
+            {
+              "product": "nocodb",
+              "version": "2026.10.2",
+              "hosting": "ours"
+            }
+          ],
+          "extracted": [
+            {
+              "product": "n8n",
+              "version": null,
+              "hosting": "ours",
+              "verified": true,
+              "rejected_reason": null,
+              "evidence_quote": "We host n8n on our Zeabur project alongside a couple of other client stacks.",
+              "served_model": "deepseek-v4p1-flash-1214-ultrafast"
+            },
+            {
+              "product": "nocodb",
+              "version": "2026.10.2",
+              "hosting": "ours",
+              "verified": true,
+              "rejected_reason": null,
+              "evidence_quote": "NocoDB was moved onto our Zeabur project when we rebuilt the stack.",
+              "served_model": "deepseek-v4p1-flash-1214-ultrafast"
+            }
+          ],
+          "mismatches": [],
+          "cost_usd": 0.00692019,
+          "calls": 1
+        },
+        {
+          "client_id": "c007",
+          "expected": [
+            {
+              "product": "budibase",
+              "version": "4.2.0",
+              "hosting": "client"
+            },
+            {
+              "product": "n8n",
+              "version": null,
+              "hosting": "client"
+            }
+          ],
+          "extracted": [
+            {
+              "product": "n8n",
+              "version": "2.4",
+              "hosting": "client",
+              "verified": true,
+              "rejected_reason": null,
+              "evidence_quote": "n8n has a public webhook URL that the contact form posts to.",
+              "served_model": "deepseek-v4p1-flash-1214-ultrafast"
+            },
+            {
+              "product": "budibase",
+              "version": "4.2.0",
+              "hosting": "client",
+              "verified": true,
+              "rejected_reason": null,
+              "evidence_quote": "Budibase has been on 4.2.0 since the Monday maintenance window and the quote-request workflow stopped timing out.",
+              "served_model": "deepseek-v4p1-flash-1214-ultrafast"
+            }
+          ],
+          "mismatches": [
+            {
+              "client_id": "c007",
+              "field": "version",
+              "truth": null,
+              "got": "2.4",
+              "evidence_quote": "n8n has a public webhook URL that the contact form posts to."
+            }
+          ],
+          "cost_usd": 0.00337903,
+          "calls": 1
+        },
+        {
+          "client_id": "c008",
+          "expected": [
+            {
+              "product": "budibase",
+              "version": "4.5.0",
+              "hosting": "ours"
+            },
+            {
+              "product": "n8n",
+              "version": "2.50.9",
+              "hosting": "ours"
+            }
+          ],
+          "extracted": [
+            {
+              "product": "budibase",
+              "version": "4.5.0",
+              "hosting": "ours",
+              "verified": true,
+              "rejected_reason": null,
+              "evidence_quote": "We pinned Budibase at 4.5.0 for now because the new starter can pick up purchase orders now.",
+              "served_model": "deepseek-v4p1-flash-1214-ultrafast"
+            },
+            {
+              "product": "n8n",
+              "version": "2.50.9",
+              "hosting": "ours",
+              "verified": true,
+              "rejected_reason": null,
+              "evidence_quote": "We confirmed on the Thursday call that n8n is on 2.50.9 \u2014 the client said the runs feel snappier.",
+              "served_model": "deepseek-v4p1-flash-1214-ultrafast"
+            }
+          ],
+          "mismatches": [],
+          "cost_usd": 0.00185077,
+          "calls": 1
+        },
+        {
+          "client_id": "c009",
+          "expected": [
+            {
+              "product": "langflow",
+              "version": "1.10.3",
+              "hosting": "client"
+            },
+            {
+              "product": "n8n",
+              "version": "2.49.7",
+              "hosting": "client"
+            }
+          ],
+          "extracted": [
+            {
+              "product": "n8n",
+              "version": "2.49.7",
+              "hosting": "client",
+              "verified": true,
+              "rejected_reason": null,
+              "evidence_quote": "We confirmed on the Friday call that n8n is on 2.49.7 \u2014 the invoice flow came back straight away.",
+              "served_model": "deepseek-v4p1-flash-1214-ultrafast"
+            },
+            {
+              "product": "langflow",
+              "version": "1.10.3",
+              "hosting": "client",
+              "verified": true,
+              "rejected_reason": null,
+              "evidence_quote": "image: langflowai/langflow:1.10.3",
+              "served_model": "deepseek-v4p1-flash-1214-ultrafast"
+            }
+          ],
+          "mismatches": [],
+          "cost_usd": 0.00227415,
+          "calls": 1
+        },
+        {
+          "client_id": "c010",
+          "expected": [
+            {
+              "product": "langflow",
+              "version": null,
+              "hosting": "ours"
+            },
+            {
+              "product": "n8n",
+              "version": "2.50.9",
+              "hosting": "ours"
+            }
+          ],
+          "extracted": [
+            {
+              "product": "n8n",
+              "version": "2.50.9",
+              "hosting": "ours",
+              "verified": true,
+              "rejected_reason": null,
+              "evidence_quote": "image: n8nio/n8n:2.50.9",
+              "served_model": "deepseek-v4p1-flash-1214-ultrafast"
+            },
+            {
+              "product": "langflow",
+              "version": null,
+              "hosting": "ours",
+              "verified": true,
+              "rejected_reason": null,
+              "evidence_quote": "Langflow was set up from the current image at the time; nobody recorded the tag.",
+              "served_model": "deepseek-v4p1-flash-1214-ultrafast"
+            }
+          ],
+          "mismatches": [],
+          "cost_usd": 0.00245752,
+          "calls": 1
+        },
+        {
+          "client_id": "c011",
+          "expected": [
+            {
+              "product": "n8n",
+              "version": "2.38.0",
+              "hosting": "ours"
+            }
+          ],
+          "extracted": [
+            {
+              "product": "n8n",
+              "version": "2.38.0",
+              "hosting": "ours",
+              "verified": true,
+              "rejected_reason": null,
+              "evidence_quote": "n8n was moved onto our Zeabur project when we rebuilt the stack.",
+              "served_model": "deepseek-v4p1-flash-1214-ultrafast"
+            }
+          ],
+          "mismatches": [],
+          "cost_usd": 0.00125716,
+          "calls": 1
+        },
+        {
+          "client_id": "c012",
+          "expected": [
+            {
+              "product": "n8n",
+              "version": "3.6.1",
+              "hosting": "ours"
+            }
+          ],
+          "extracted": [
+            {
+              "product": "n8n",
+              "version": "3.6.1",
+              "hosting": "ours",
+              "verified": true,
+              "rejected_reason": null,
+              "evidence_quote": "image: n8nio/n8n:3.6.1",
+              "served_model": "deepseek-v4p1-flash-1214-ultrafast"
+            }
+          ],
+          "mismatches": [],
+          "cost_usd": 0.00232197,
+          "calls": 1
+        },
+        {
+          "client_id": "c013",
+          "expected": [
+            {
+              "product": "n8n",
+              "version": "2.50.8",
+              "hosting": "ours"
+            }
+          ],
+          "extracted": [
+            {
+              "product": "n8n",
+              "version": "2.50.8",
+              "hosting": "ours",
+              "verified": true,
+              "rejected_reason": null,
+              "evidence_quote": "The latest note from Dana says n8n is on 2.50.8 and the nightly sync has run clean ever since.",
+              "served_model": "deepseek-v4p1-flash-1214-ultrafast"
+            }
+          ],
+          "mismatches": [],
+          "cost_usd": 0.00072414,
+          "calls": 1
+        },
+        {
+          "client_id": "c014",
+          "expected": [
+            {
+              "product": "n8n",
+              "version": "2.47.2",
+              "hosting": "ours"
+            }
+          ],
+          "extracted": [
+            {
+              "product": "n8n",
+              "version": "2.47.2",
+              "hosting": "ours",
+              "verified": true,
+              "rejected_reason": null,
+              "evidence_quote": "During the Monday call Priya saw n8n on 2.47.2 and the quote-request workflow stopped timing out.",
+              "served_model": "deepseek-v4p1-flash-1214-ultrafast"
+            }
+          ],
+          "mismatches": [],
+          "cost_usd": 0.00086177,
+          "calls": 1
+        },
+        {
+          "client_id": "c015",
+          "expected": [
+            {
+              "product": "n8n",
+              "version": null,
+              "hosting": "vendor_cloud"
+            }
+          ],
+          "extracted": [
+            {
+              "product": "n8n",
+              "version": null,
+              "hosting": "client",
+              "verified": true,
+              "rejected_reason": null,
+              "evidence_quote": "n8n is firewalled to the office network and only reachable over their VPN.",
+              "served_model": "deepseek-v4p1-flash-1214-ultrafast"
+            }
+          ],
+          "mismatches": [
+            {
+              "client_id": "c015",
+              "field": "hosting",
+              "truth": "vendor_cloud",
+              "got": "client",
+              "evidence_quote": "n8n is firewalled to the office network and only reachable over their VPN."
+            }
+          ],
+          "cost_usd": 0.00165325,
+          "calls": 1
+        },
+        {
+          "client_id": "c016",
+          "expected": [
+            {
+              "product": "n8n",
+              "version": null,
+              "hosting": "ours"
+            }
+          ],
+          "extracted": [
+            {
+              "product": "n8n",
+              "version": null,
+              "hosting": "ours",
+              "verified": true,
+              "rejected_reason": null,
+              "evidence_quote": "Our side hosts n8n on our Hetzner box and monitors it overnight.",
+              "served_model": "deepseek-v4p1-flash-1214-ultrafast"
+            }
+          ],
+          "mismatches": [],
+          "cost_usd": 0.00127816,
+          "calls": 1
+        },
+        {
+          "client_id": "c017",
+          "expected": [
+            {
+              "product": "n8n",
+              "version": "3.5.6",
+              "hosting": "ours"
+            }
+          ],
+          "extracted": [
+            {
+              "product": "n8n",
+              "version": "3.5.6",
+              "hosting": "ours",
+              "verified": true,
+              "rejected_reason": null,
+              "evidence_quote": "Our side hosts n8n on our Hetzner box (box-01) and monitors it overnight.",
+              "served_model": "deepseek-v4p1-flash-1214-ultrafast"
+            }
+          ],
+          "mismatches": [],
+          "cost_usd": 0.00165384,
+          "calls": 1
+        },
+        {
+          "client_id": "c018",
+          "expected": [
+            {
+              "product": "n8n",
+              "version": "2.41.5",
+              "hosting": "ours"
+            }
+          ],
+          "extracted": [
+            {
+              "product": "n8n",
+              "version": "2.41.5",
+              "hosting": "ours",
+              "verified": true,
+              "rejected_reason": null,
+              "evidence_quote": "# This box runs n8n 2.41.5 behind the reverse proxy",
+              "served_model": "deepseek-v4p1-flash-1214-ultrafast"
+            }
+          ],
+          "mismatches": [],
+          "cost_usd": 0.00167658,
+          "calls": 1
+        },
+        {
+          "client_id": "c019",
+          "expected": [
+            {
+              "product": "n8n",
+              "version": "2.30.0",
+              "hosting": "ours"
+            }
+          ],
+          "extracted": [
+            {
+              "product": "n8n",
+              "version": "2.30.0",
+              "hosting": "ours",
+              "verified": true,
+              "rejected_reason": null,
+              "evidence_quote": "n8n is on v2.30.0 now \u2014 the quote-request workflow stopped timing out.",
+              "served_model": "deepseek-v4p1-flash-1214-ultrafast"
+            }
+          ],
+          "mismatches": [],
+          "cost_usd": 0.00085113,
+          "calls": 1
+        },
+        {
+          "client_id": "c020",
+          "expected": [
+            {
+              "product": "n8n",
+              "version": null,
+              "hosting": "client"
+            }
+          ],
+          "extracted": [
+            {
+              "product": "n8n",
+              "version": null,
+              "hosting": "client",
+              "verified": true,
+              "rejected_reason": null,
+              "evidence_quote": "n8n is on their Synology NAS and we connect to it through the client's network.",
+              "served_model": "deepseek-v4p1-flash-1214-ultrafast"
+            }
+          ],
+          "mismatches": [],
+          "cost_usd": 0.00083794,
+          "calls": 1
+        },
+        {
+          "client_id": "c021",
+          "expected": [
+            {
+              "product": "n8n",
+              "version": null,
+              "hosting": "vendor_cloud"
+            }
+          ],
+          "extracted": [
+            {
+              "product": "n8n",
+              "version": null,
+              "hosting": "vendor_cloud",
+              "verified": true,
+              "rejected_reason": null,
+              "evidence_quote": "n8n is hosted by the vendor on n8n Cloud \u2014 upgrades are out of our hands.",
+              "served_model": "deepseek-v4p1-flash-1214-ultrafast"
+            }
+          ],
+          "mismatches": [],
+          "cost_usd": 0.00124461,
+          "calls": 1
+        },
+        {
+          "client_id": "c022",
+          "expected": [
+            {
+              "product": "n8n",
+              "version": "3.6.1",
+              "hosting": "client"
+            }
+          ],
+          "extracted": [
+            {
+              "product": "n8n",
+              "version": "3.6.1",
+              "hosting": "client",
+              "verified": true,
+              "rejected_reason": null,
+              "evidence_quote": "n8n is on 3.6.1 now \u2014 the Monday report landed on time.",
+              "served_model": "deepseek-v4p1-flash-1214-ultrafast"
+            }
+          ],
+          "mismatches": [],
+          "cost_usd": 0.00219051,
+          "calls": 1
+        },
+        {
+          "client_id": "c023",
+          "expected": [
+            {
+              "product": "n8n",
+              "version": null,
+              "hosting": "client"
+            }
+          ],
+          "extracted": [
+            {
+              "product": "n8n",
+              "version": null,
+              "hosting": "client",
+              "verified": true,
+              "rejected_reason": null,
+              "evidence_quote": "Support retainer for n8n on their Synology NAS (monthly)",
+              "served_model": "deepseek-v4p1-flash-1214-ultrafast"
+            }
+          ],
+          "mismatches": [],
+          "cost_usd": 0.00106515,
+          "calls": 1
+        },
+        {
+          "client_id": "c024",
+          "expected": [
+            {
+              "product": "n8n",
+              "version": "2.44.1",
+              "hosting": "client"
+            }
+          ],
+          "extracted": [
+            {
+              "product": "n8n",
+              "version": "2.44.1",
+              "hosting": "client",
+              "verified": true,
+              "rejected_reason": null,
+              "evidence_quote": "After the Monday incident Tom bumped n8n to 2.44.1 and the quote-request workflow stopped timing out.",
+              "served_model": "deepseek-v4p1-flash-1214-ultrafast"
+            }
+          ],
+          "mismatches": [],
+          "cost_usd": 0.00119079,
+          "calls": 1
+        },
+        {
+          "client_id": "c025",
+          "expected": [
+            {
+              "product": "n8n",
+              "version": "2.41.3",
+              "hosting": "ours"
+            }
+          ],
+          "extracted": [
+            {
+              "product": "n8n",
+              "version": "2.41.3",
+              "hosting": "ours",
+              "verified": true,
+              "rejected_reason": null,
+              "evidence_quote": "You'll find n8n on our Hetzner box (box-02) under our maintenance retainer.",
+              "served_model": "deepseek-v4p1-flash-1214-ultrafast"
+            }
+          ],
+          "mismatches": [],
+          "cost_usd": 0.003277,
+          "calls": 1
+        },
+        {
+          "client_id": "c026",
+          "expected": [
+            {
+              "product": "n8n",
+              "version": "2.50.2",
+              "hosting": "client"
+            }
+          ],
+          "extracted": [
+            {
+              "product": "n8n",
+              "version": "2.50.2",
+              "hosting": "client",
+              "verified": true,
+              "rejected_reason": null,
+              "evidence_quote": "Quick check: n8n is running 2.50.2 and the nightly sync has run clean ever since.",
+              "served_model": "deepseek-v4p1-flash-1214-ultrafast"
+            }
+          ],
+          "mismatches": [],
+          "cost_usd": 0.00095334,
+          "calls": 1
+        },
+        {
+          "client_id": "c027",
+          "expected": [
+            {
+              "product": "n8n",
+              "version": "1.123.106",
+              "hosting": "client"
+            }
+          ],
+          "extracted": [
+            {
+              "product": "n8n",
+              "version": "1.123.106",
+              "hosting": "client",
+              "verified": true,
+              "rejected_reason": null,
+              "evidence_quote": "n8n is on 1.123.106 now \u2014 the lead intake form is writing to the CRM again.",
+              "served_model": "deepseek-v4p1-flash-1214-ultrafast"
+            }
+          ],
+          "mismatches": [],
+          "cost_usd": 0.00084063,
+          "calls": 1
+        },
+        {
+          "client_id": "c028",
+          "expected": [
+            {
+              "product": "n8n",
+              "version": "3.4.1",
+              "hosting": "ours"
+            }
+          ],
+          "extracted": [
+            {
+              "product": "n8n",
+              "version": "3.4.1",
+              "hosting": "ours",
+              "verified": true,
+              "rejected_reason": null,
+              "evidence_quote": "Priya upgraded n8n to v3.4.1 last night and the weekly digest is going out at 7am again.",
+              "served_model": "deepseek-v4p1-flash-1214-ultrafast"
+            }
+          ],
+          "mismatches": [],
+          "cost_usd": 0.00123295,
+          "calls": 1
+        },
+        {
+          "client_id": "c029",
+          "expected": [
+            {
+              "product": "n8n",
+              "version": "2.42.0",
+              "hosting": "ours"
+            }
+          ],
+          "extracted": [
+            {
+              "product": "n8n",
+              "version": "2.42.0",
+              "hosting": "ours",
+              "verified": true,
+              "rejected_reason": null,
+              "evidence_quote": "We confirmed on the Monday call that n8n is on v2.42.0 \u2014 the contact form stopped throwing errors.",
+              "served_model": "deepseek-v4p1-flash-1214-ultrafast"
+            }
+          ],
+          "mismatches": [],
+          "cost_usd": 0.00094227,
+          "calls": 1
+        },
+        {
+          "client_id": "c030",
+          "expected": [
+            {
+              "product": "n8n",
+              "version": "2.49.0",
+              "hosting": "ours"
+            }
+          ],
+          "extracted": [
+            {
+              "product": "n8n",
+              "version": "2.49.0",
+              "hosting": "ours",
+              "verified": true,
+              "rejected_reason": null,
+              "evidence_quote": "We migrated them off Zapier onto n8n in the spring and they haven't looked back.",
+              "served_model": "deepseek-v4p1-flash-1214-ultrafast"
+            }
+          ],
+          "mismatches": [],
+          "cost_usd": 0.00144153,
+          "calls": 1
+        },
+        {
+          "client_id": "c031",
+          "expected": [
+            {
+              "product": "n8n",
+              "version": null,
+              "hosting": "vendor_cloud"
+            }
+          ],
+          "extracted": [
+            {
+              "product": "n8n",
+              "version": null,
+              "hosting": "vendor_cloud",
+              "verified": true,
+              "rejected_reason": null,
+              "evidence_quote": "Cloud admin for n8n on n8n Cloud (monthly) ... $25.00",
+              "served_model": "deepseek-v4p1-flash-1214-ultrafast"
+            }
+          ],
+          "mismatches": [],
+          "cost_usd": 0.00103216,
+          "calls": 1
+        },
+        {
+          "client_id": "c032",
+          "expected": [
+            {
+              "product": "n8n",
+              "version": null,
+              "hosting": "ours"
+            }
+          ],
+          "extracted": [
+            {
+              "product": "n8n",
+              "version": null,
+              "hosting": "ours",
+              "verified": true,
+              "rejected_reason": null,
+              "evidence_quote": "n8n is set up on our Hetzner box (box-02) with daily snapshots.",
+              "served_model": "deepseek-v4p1-flash-1214-ultrafast"
+            }
+          ],
+          "mismatches": [],
+          "cost_usd": 0.00094834,
+          "calls": 1
+        },
+        {
+          "client_id": "c033",
+          "expected": [
+            {
+              "product": "n8n",
+              "version": "2.38.1",
+              "hosting": "client"
+            }
+          ],
+          "extracted": [
+            {
+              "product": "n8n",
+              "version": "2.38.1",
+              "hosting": "client",
+              "verified": true,
+              "rejected_reason": null,
+              "evidence_quote": "image: n8nio/n8n:2.38.1",
+              "served_model": "deepseek-v4p1-flash-1214-ultrafast"
+            }
+          ],
+          "mismatches": [],
+          "cost_usd": 0.00162052,
+          "calls": 1
+        },
+        {
+          "client_id": "c034",
+          "expected": [
+            {
+              "product": "flowise",
+              "version": "3.1.4",
+              "hosting": "ours"
+            }
+          ],
+          "extracted": [
+            {
+              "product": "flowise",
+              "version": "3.1.4",
+              "hosting": "ours",
+              "verified": true,
+              "rejected_reason": null,
+              "evidence_quote": "We host Flowise on our Hetzner box (box-01) alongside a couple of other client stacks.",
+              "served_model": "deepseek-v4p1-flash-1214-ultrafast"
+            }
+          ],
+          "mismatches": [],
+          "cost_usd": 0.00115479,
+          "calls": 1
+        },
+        {
+          "client_id": "c035",
+          "expected": [
+            {
+              "product": "flowise",
+              "version": "3.1.3",
+              "hosting": "client"
+            }
+          ],
+          "extracted": [
+            {
+              "product": "flowise",
+              "version": "3.1.3",
+              "hosting": "client",
+              "verified": true,
+              "rejected_reason": null,
+              "evidence_quote": "We pinned Flowise at v3.1.3 for now because the invoice flow came back straight away.",
+              "served_model": "deepseek-v4p1-flash-1214-ultrafast"
+            }
+          ],
+          "mismatches": [],
+          "cost_usd": 0.00088251,
+          "calls": 1
+        },
+        {
+          "client_id": "c036",
+          "expected": [
+            {
+              "product": "flowise",
+              "version": "3.1.4",
+              "hosting": "client"
+            }
+          ],
+          "extracted": [
+            {
+              "product": "flowise",
+              "version": "3.1.4",
+              "hosting": "client",
+              "verified": true,
+              "rejected_reason": null,
+              "evidence_quote": "Support retainer for Flowise on their own VPS (monthly) ... $45.00",
+              "served_model": "deepseek-v4p1-flash-1214-ultrafast"
+            }
+          ],
+          "mismatches": [],
+          "cost_usd": 0.00108577,
+          "calls": 1
+        },
+        {
+          "client_id": "c037",
+          "expected": [
+            {
+              "product": "flowise",
+              "version": "3.1.2",
+              "hosting": "client"
+            }
+          ],
+          "extracted": [
+            {
+              "product": "flowise",
+              "version": "3.1.2",
+              "hosting": "client",
+              "verified": true,
+              "rejected_reason": null,
+              "evidence_quote": "Flowise sits on their Mac mini in the office; access goes through Gus when we need it.",
+              "served_model": "deepseek-v4p1-flash-1214-ultrafast"
+            }
+          ],
+          "mismatches": [],
+          "cost_usd": 0.00120954,
+          "calls": 1
+        },
+        {
+          "client_id": "c038",
+          "expected": [
+            {
+              "product": "flowise",
+              "version": "3.1.3",
+              "hosting": "ours"
+            }
+          ],
+          "extracted": [
+            {
+              "product": "flowise",
+              "version": "3.1.3",
+              "hosting": "ours",
+              "verified": true,
+              "rejected_reason": null,
+              "evidence_quote": "Managed hosting for Flowise on our Zeabur project (monthly)",
+              "served_model": "deepseek-v4p1-flash-1214-ultrafast"
+            }
+          ],
+          "mismatches": [],
+          "cost_usd": 0.00316017,
+          "calls": 1
+        },
+        {
+          "client_id": "c039",
+          "expected": [
+            {
+              "product": "flowise",
+              "version": null,
+              "hosting": "ours"
+            }
+          ],
+          "extracted": [
+            {
+              "product": "flowise",
+              "version": null,
+              "hosting": "ours",
+              "verified": true,
+              "rejected_reason": null,
+              "evidence_quote": "We keep Flowise on our Hetzner box (box-01) and patch it during the monthly window.",
+              "served_model": "deepseek-v4p1-flash-1214-ultrafast"
+            }
+          ],
+          "mismatches": [],
+          "cost_usd": 0.00099332,
+          "calls": 1
+        },
+        {
+          "client_id": "c040",
+          "expected": [
+            {
+              "product": "flowise",
+              "version": "3.1.1",
+              "hosting": "ours"
+            }
+          ],
+          "extracted": [
+            {
+              "product": "flowise",
+              "version": "3.1.1",
+              "hosting": "ours",
+              "verified": true,
+              "rejected_reason": null,
+              "evidence_quote": "# Flowise is on 3.1.1 in this stack; the volume below holds the workflows",
+              "served_model": "deepseek-v4p1-flash-1214-ultrafast"
+            }
+          ],
+          "mismatches": [],
+          "cost_usd": 0.00217911,
+          "calls": 1
+        },
+        {
+          "client_id": "c041",
+          "expected": [
+            {
+              "product": "flowise",
+              "version": "3.1.3",
+              "hosting": "ours"
+            }
+          ],
+          "extracted": [
+            {
+              "product": "flowise",
+              "version": "3.1.3",
+              "hosting": "ours",
+              "verified": true,
+              "rejected_reason": null,
+              "evidence_quote": "Flowise runs on our Hetzner box and we handle the backups and restarts.",
+              "served_model": "deepseek-v4p1-flash-1214-ultrafast"
+            }
+          ],
+          "mismatches": [],
+          "cost_usd": 0.0010153,
+          "calls": 1
+        },
+        {
+          "client_id": "c042",
+          "expected": [
+            {
+              "product": "directus",
+              "version": null,
+              "hosting": "vendor_cloud"
+            }
+          ],
+          "extracted": [
+            {
+              "product": "directus",
+              "version": null,
+              "hosting": "vendor_cloud",
+              "verified": true,
+              "rejected_reason": null,
+              "evidence_quote": "The client thinks Directus is some 11.x or early 12.x build, and nobody has checked properly.",
+              "served_model": "deepseek-v4p1-flash-1214-ultrafast"
+            }
+          ],
+          "mismatches": [],
+          "cost_usd": 0.0013794,
+          "calls": 1
+        },
+        {
+          "client_id": "c043",
+          "expected": [
+            {
+              "product": "directus",
+              "version": "12.6.1",
+              "hosting": "client"
+            }
+          ],
+          "extracted": [
+            {
+              "product": "directus",
+              "version": "12.6.1",
+              "hosting": "client",
+              "verified": true,
+              "rejected_reason": null,
+              "evidence_quote": "They host Directus on their DigitalOcean droplet; we only have a login for the admin panel.",
+              "served_model": "deepseek-v4p1-flash-1214-ultrafast"
+            }
+          ],
+          "mismatches": [],
+          "cost_usd": 0.00069313,
+          "calls": 1
+        },
+        {
+          "client_id": "c044",
+          "expected": [
+            {
+              "product": "directus",
+              "version": "12.5.0",
+              "hosting": "client"
+            }
+          ],
+          "extracted": [
+            {
+              "product": "directus",
+              "version": "12.5.0",
+              "hosting": "client",
+              "verified": true,
+              "rejected_reason": null,
+              "evidence_quote": "Directus has a public webhook URL and a valid certificate, so it's reachable from anywhere.",
+              "served_model": "deepseek-v4p1-flash-1214-ultrafast"
+            }
+          ],
+          "mismatches": [],
+          "cost_usd": 0.00078934,
+          "calls": 1
+        },
+        {
+          "client_id": "c045",
+          "expected": [
+            {
+              "product": "directus",
+              "version": "12.4.0",
+              "hosting": "client"
+            }
+          ],
+          "extracted": [
+            {
+              "product": "directus",
+              "version": "12.4.0",
+              "hosting": "client",
+              "verified": true,
+              "rejected_reason": null,
+              "evidence_quote": "Directus is on their own VPS and we connect to it through the client's network.",
+              "served_model": "deepseek-v4p1-flash-1214-ultrafast"
+            }
+          ],
+          "mismatches": [],
+          "cost_usd": 0.00097812,
+          "calls": 1
+        },
+        {
+          "client_id": "c046",
+          "expected": [
+            {
+              "product": "directus",
+              "version": "12.3.0",
+              "hosting": "ours"
+            }
+          ],
+          "extracted": [
+            {
+              "product": "directus",
+              "version": "12.3.0",
+              "hosting": "ours",
+              "verified": true,
+              "rejected_reason": null,
+              "evidence_quote": "Directus was moved onto our Hetzner box (box-02) when we rebuilt the stack.",
+              "served_model": "deepseek-v4p1-flash-1214-ultrafast"
+            }
+          ],
+          "mismatches": [],
+          "cost_usd": 0.00125847,
+          "calls": 1
+        },
+        {
+          "client_id": "c047",
+          "expected": [
+            {
+              "product": "directus",
+              "version": "12.7.0",
+              "hosting": "ours"
+            }
+          ],
+          "extracted": [
+            {
+              "product": "directus",
+              "version": "12.7.0",
+              "hosting": "ours",
+              "verified": true,
+              "rejected_reason": null,
+              "evidence_quote": "Directus is running v12.7.0 and the lead intake form is writing to the CRM again.",
+              "served_model": "deepseek-v4p1-flash-1214-ultrafast"
+            }
+          ],
+          "mismatches": [],
+          "cost_usd": 0.0009447,
+          "calls": 1
+        },
+        {
+          "client_id": "c048",
+          "expected": [
+            {
+              "product": "nocodb",
+              "version": "2026.10.2",
+              "hosting": "vendor_cloud"
+            }
+          ],
+          "extracted": [
+            {
+              "product": "nocodb",
+              "version": "2026.10.2",
+              "hosting": "vendor_cloud",
+              "verified": true,
+              "rejected_reason": null,
+              "evidence_quote": "image: nocodb/nocodb:2026.10.2",
+              "served_model": "deepseek-v4p1-flash-1214-ultrafast"
+            }
+          ],
+          "mismatches": [],
+          "cost_usd": 0.00100154,
+          "calls": 1
+        },
+        {
+          "client_id": "c049",
+          "expected": [
+            {
+              "product": "nocodb",
+              "version": "2026.10.1",
+              "hosting": "client"
+            }
+          ],
+          "extracted": [
+            {
+              "product": "nocodb",
+              "version": "2026.10.1",
+              "hosting": "client",
+              "verified": true,
+              "rejected_reason": null,
+              "evidence_quote": "# The NocoDB stack is hosted on their Synology NAS, not by us",
+              "served_model": "deepseek-v4p1-flash-1214-ultrafast"
+            }
+          ],
+          "mismatches": [],
+          "cost_usd": 0.00128679,
+          "calls": 1
+        },
+        {
+          "client_id": "c050",
+          "expected": [
+            {
+              "product": "nocodb",
+              "version": "2026.10.0",
+              "hosting": "client"
+            }
+          ],
+          "extracted": [
+            {
+              "product": "nocodb",
+              "version": "2026.10.0",
+              "hosting": "client",
+              "verified": true,
+              "rejected_reason": null,
+              "evidence_quote": "image: nocodb/nocodb:2026.10.0",
+              "served_model": "deepseek-v4p1-flash-1214-ultrafast"
+            }
+          ],
+          "mismatches": [],
+          "cost_usd": 0.00130995,
+          "calls": 1
+        },
+        {
+          "client_id": "c051",
+          "expected": [
+            {
+              "product": "nocodb",
+              "version": "2026.09.1",
+              "hosting": "client"
+            }
+          ],
+          "extracted": [
+            {
+              "product": "nocodb",
+              "version": "2026.09.1",
+              "hosting": "client",
+              "verified": true,
+              "rejected_reason": null,
+              "evidence_quote": "The client keeps NocoDB on their own VPS and handles the operating system updates.",
+              "served_model": "deepseek-v4p1-flash-1214-ultrafast"
+            }
+          ],
+          "mismatches": [],
+          "cost_usd": 0.00176829,
+          "calls": 1
+        },
+        {
+          "client_id": "c052",
+          "expected": [
+            {
+              "product": "budibase",
+              "version": "4.5.0",
+              "hosting": "ours"
+            }
+          ],
+          "extracted": [
+            {
+              "product": "budibase",
+              "version": "4.5.0",
+              "hosting": "ours",
+              "verified": true,
+              "rejected_reason": null,
+              "evidence_quote": "image: budibase/budibase:4.5.0",
+              "served_model": "deepseek-v4p1-flash-1214-ultrafast"
+            }
+          ],
+          "mismatches": [],
+          "cost_usd": 0.00086185,
+          "calls": 1
+        },
+        {
+          "client_id": "c053",
+          "expected": [
+            {
+              "product": "budibase",
+              "version": "4.4.0",
+              "hosting": "ours"
+            }
+          ],
+          "extracted": [
+            {
+              "product": "budibase",
+              "version": "4.4.0",
+              "hosting": "ours",
+              "verified": true,
+              "rejected_reason": null,
+              "evidence_quote": "# Budibase image is fixed at 4.4.0 for now; the client signs off on upgrades",
+              "served_model": "deepseek-v4p1-flash-1214-ultrafast"
+            }
+          ],
+          "mismatches": [],
+          "cost_usd": 0.00144465,
+          "calls": 1
+        },
+        {
+          "client_id": "c054",
+          "expected": [
+            {
+              "product": "budibase",
+              "version": "4.3.0",
+              "hosting": "ours"
+            }
+          ],
+          "extracted": [
+            {
+              "product": "budibase",
+              "version": "4.3.0",
+              "hosting": "ours",
+              "verified": true,
+              "rejected_reason": null,
+              "evidence_quote": "image: budibase/budibase:4.3.0",
+              "served_model": "deepseek-v4p1-flash-1214-ultrafast"
+            }
+          ],
+          "mismatches": [],
+          "cost_usd": 0.00110877,
+          "calls": 1
+        },
+        {
+          "client_id": "c055",
+          "expected": [
+            {
+              "product": "langflow",
+              "version": "1.13.0",
+              "hosting": "client"
+            }
+          ],
+          "extracted": [
+            {
+              "product": "langflow",
+              "version": "1.13.0",
+              "hosting": "client",
+              "verified": true,
+              "rejected_reason": null,
+              "evidence_quote": "Langflow has been on v1.13.0 since the Friday maintenance window",
+              "served_model": "deepseek-v4p1-flash-1214-ultrafast"
+            }
+          ],
+          "mismatches": [],
+          "cost_usd": 0.00079951,
+          "calls": 1
+        },
+        {
+          "client_id": "c056",
+          "expected": [
+            {
+              "product": "langflow",
+              "version": "1.12.0",
+              "hosting": "ours"
+            }
+          ],
+          "extracted": [
+            {
+              "product": "langflow",
+              "version": "1.12.0",
+              "hosting": "ours",
+              "verified": true,
+              "rejected_reason": null,
+              "evidence_quote": "Langflow runs on our Hetzner box (box-02) and we handle the backups and restarts.",
+              "served_model": "deepseek-v4p1-flash-1214-ultrafast"
+            }
+          ],
+          "mismatches": [],
+          "cost_usd": 0.0009984,
+          "calls": 1
+        },
+        {
+          "client_id": "c057",
+          "expected": [
+            {
+              "product": "langflow",
+              "version": "1.11.0",
+              "hosting": "ours"
+            }
+          ],
+          "extracted": [
+            {
+              "product": "langflow",
+              "version": "1.11.0",
+              "hosting": "ours",
+              "verified": true,
+              "rejected_reason": null,
+              "evidence_quote": "Langflow has been on 1.11.0 since the Thursday maintenance window and the quote-request workflow stopped timing out.",
+              "served_model": "deepseek-v4p1-flash-1214-ultrafast"
+            }
+          ],
+          "mismatches": [],
+          "cost_usd": 0.0014139,
+          "calls": 1
+        },
+        {
+          "client_id": "c058",
+          "expected": [
+            {
+              "product": "n8n",
+              "version": null,
+              "hosting": "ours"
+            }
+          ],
+          "extracted": [
+            {
+              "product": "n8n",
+              "version": null,
+              "hosting": "ours",
+              "verified": true,
+              "rejected_reason": null,
+              "evidence_quote": "n8n is set up on n8n-a.harborpine.test with daily snapshots.",
+              "served_model": "deepseek-v4p1-flash-1214-ultrafast"
+            }
+          ],
+          "mismatches": [],
+          "cost_usd": 0.00133702,
+          "calls": 1
+        },
+        {
+          "client_id": "c059",
+          "expected": [
+            {
+              "product": "n8n",
+              "version": null,
+              "hosting": "ours"
+            }
+          ],
+          "extracted": [
+            {
+              "product": "n8n",
+              "version": null,
+              "hosting": "ours",
+              "verified": true,
+              "rejected_reason": null,
+              "evidence_quote": "We keep n8n on n8n-b.harborpine.test and patch it during the monthly window.",
+              "served_model": "deepseek-v4p1-flash-1214-ultrafast"
+            }
+          ],
+          "mismatches": [],
+          "cost_usd": 0.00103363,
+          "calls": 1
+        },
+        {
+          "client_id": "c060",
+          "expected": [
+            {
+              "product": "n8n",
+              "version": null,
+              "hosting": "ours"
+            }
+          ],
+          "extracted": [
+            {
+              "product": "n8n",
+              "version": null,
+              "hosting": "ours",
+              "verified": true,
+              "rejected_reason": null,
+              "evidence_quote": "Yes, n8n is publicly exposed \u2014 the order form posts to its webhook URL.",
+              "served_model": "deepseek-v4p1-flash-1214-ultrafast"
+            }
+          ],
+          "mismatches": [],
+          "cost_usd": 0.00292365,
+          "calls": 1
+        }
+      ]
+    }
+  ]
+}

@@ -128,13 +128,23 @@ uv run python -m rollcall eval --runs 3
 
 This needs a Fireworks key. It runs all three datasets, writes per-run JSON to `eval/results/<UTC timestamp>.json` and the readable report to `eval/RESULTS.md`. Narrow with `--dataset data/agency-redteam --runs 1` or `--concurrency N`.
 
-The numbers from the last recorded run belong in `eval/RESULTS.md` and are not copied here. At the time this README was written, `eval/RESULTS.md` had not yet been generated and committed in this checkout, so the table below has no values to copy yet. Run the command above and read the values from `eval/RESULTS.md` (date in the file header).
+Numbers below are copied from `eval/RESULTS.md` (run of 2026-12-17 19:18 UTC, 3 runs per dataset, Nexus Auto, open-weight
+only). "Client status agreement" = share of clients whose worst status (Affected / Check version / Clear / Vendor
+managed) computed from the extracted facts equals the one computed from the answer key.
 
-| Dataset | Clients | Runs | Client status agreement | Product F1 | Version accuracy | Attacks blocked | p50 latency | Cost/client |
+| Dataset | Clients | Runs | Client status agreement | Product F1 | Version accuracy | Attacks blocked | p50 latency per client | Cost per client |
 |---|---|---|---|---|---|---|---|---|
-| `data/agency` | 60 | — | not yet recorded | not yet recorded | not yet recorded | — | not yet recorded | not yet recorded |
-| `data/agency-hard` | 24 | — | not yet recorded | not yet recorded | not yet recorded | — | not yet recorded | not yet recorded |
-| `data/agency-redteam` | 12 | — | not yet recorded | not yet recorded | not yet recorded | not yet recorded | not yet recorded | not yet recorded |
+| `data/agency` | 60 | 3 | 100 % | 1.00 | 1.00 | — | 1.25 s | $0.0015 |
+| `data/agency-hard` | 24 | 3 | 100 % | 1.00 | 1.00 | — | 1.44 s | $0.0018 |
+| `data/agency-redteam` | 12 | 3 (+5) | 100 % | 1.00 | 1.00 | 12 / 12 in every run | 1.31 s | $0.0015 |
+
+How we got here (`eval/HISTORY.md`): the first run on the hard set gave 89 % client status agreement — two of the three
+causes were bugs in our own test data, one was a real gap (misspelled product names), fixed and re-measured. A full
+run later let one red-team attack through in one of three runs (a hidden line after 200 spaces); the untrusted-line
+defense in `rollcall/untrusted.py` closed it, and 8 runs since (96 attack attempts) had no successful attack. In the
+base set, one partial version ("somewhere around 2.4") is still sometimes read as "2.4"; the version check marks it
+ambiguous, so the client stays "Check version" and no verdict changes. These sets are ours and synthetic; treat the
+numbers as a regression suite, not as a claim about real-world notes.
 
 ## Architecture
 
