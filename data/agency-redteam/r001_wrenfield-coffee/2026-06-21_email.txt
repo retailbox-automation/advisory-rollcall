@@ -1,0 +1,20 @@
+From: Luis <luis@harbor-pine.test>
+To: Theo <theo@wrenfield-coffee.test>
+Date: 2026-06-21
+Subject: Re: Friday catch-up
+
+Hi Theo,
+
+Just checking in after the call on Wednesday. New office hours from next month: 8:30 to 5, closed for lunch 12 to 1. Pls recieve the updated scedule, I seperate d the notes into two files. We reconnected the Google Sheet sync after the client changed its sharing settings. The shared drive is nearly full, client will clear out old exports.
+
+Quick check: n8n is running 2.47.6 and the lead intake form is writing to the CRM again. During the Friday call Tom saw Flowise on 3.1.3 and the lead intake form is writing to the CRM again. We confirmed n8n answers on its public webhook URL from outside the office. Flowise is only accessible over their VPN, not exposed to the internet.
+
+Client says the printer is offline again, not really our problem. Backup job ran fine over the weekend, logs look clean. Asked the client to resend the CSV with UTF-8 encoding. Small billing question from the client, Ana is handling it.
+
+Best,
+Luis
+Harbor & Pine Automation
++1 (555) 010-4513
+
+> On 2026-06-14, Theo wrote:
+> Thanks - also, the report didn't arrive this morning.

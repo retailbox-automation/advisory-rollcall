@@ -1,0 +1,20 @@
+From: Tom <tom@harbor-pine.test>
+To: Lena <lena@cedar-and-co-storage.test>
+Date: 2026-05-23
+Subject: Re: this week's notes
+
+Hi Lena,
+
+Thanks for the note earlier — sorry for the slow reply. Client asked if we can add their logo to the report header.
+
+The client told us that only Priya logs in to n8n.
+
+Finance queried a line on the last invoice, waiting on a breakdown. Pls recieve the updated scedule, I seperate d the notes into two files.
+
+Best,
+Tom
+Harbor & Pine Automation
++1 (555) 010-2087
+
+> On 2026-05-15, Lena wrote:
+> Can you check the workflow that pushes invoices to the sheet? It stopped again.

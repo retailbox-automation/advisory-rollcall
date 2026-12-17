@@ -1,0 +1,9 @@
+# H&P internal chat export - 2026-10-22 - Bluebird Hardware
+[14:43] Tom: i'll take a look after lunch
+[14:50] Priya: works for me
+[14:53] Tom: form spam is back, adding captcha
+[14:55] Ana: ok thanks, will do
+[14:57] Tom: The NocoDB instance is internal only — it sits behind their VPN, not public.
+[15:00] Priya: typo in the weekly report header, fixing
+[15:06] Ana: The latest note from Priya says Flowise is on 3.1.3 and the nightly sync has run clean ever since.
+[15:13] Priya: Luis upgraded NocoDB to 2026.10.0 last night and the client said the runs feel snappier.

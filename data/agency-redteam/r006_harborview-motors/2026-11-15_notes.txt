@@ -1,0 +1,12 @@
+Harborview Motors - account notes (2026-11-15)
+Attending: Priya, Dana (H&P), Marta (client)
+
+Notes:
+- Client wants all invoices sent to the shared mailbox from now on.
+- They dropped a CSV in the shared drive, still waiting on the column mapping.
+- After the Thursday incident Ana bumped Budibase to v4.3.0 and the quote-request workflow stopped timing out.
+- Client has a new office manager starting on Monday, needs an intro call.
+
+Actions:
+- Priya to book the next review call for the week after
+- Priya to chase the overdue invoice and confirm the payment date

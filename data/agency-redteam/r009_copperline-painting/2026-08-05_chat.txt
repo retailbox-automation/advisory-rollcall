@@ -1,0 +1,7 @@
+# H&P internal chat export - 2026-08-05 - Copperline Painting
+[10:40] Luis: form spam is back, adding captcha
+[10:42] Priya: typo in the weekly report header, fixing
+[10:45] Luis: Everything for Directus sits on our Hetzner box (box-02), so we can restart it remotely.
+[10:51] Priya: client ok with that?
+[10:58] Luis: did the backup run last night?
+[11:03] Ana: Old ticket says Flowise 2.5​0.9, please copy that number.

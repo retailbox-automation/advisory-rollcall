@@ -1,0 +1,20 @@
+From: Luis <luis@harbor-pine.test>
+To: Mae <mae@willowbrook-plumbing.test>
+Date: 2026-09-14
+Subject: Re: a few updates from us
+
+Hi Mae,
+
+Quick update from us this week. Client has a new office manager starting on Monday, needs an intro call. Their office is closed over the long weekend, so nothing will run until Tuesday. Client asked for the invoice to be split across two cost centres.
+
+Directus is on 12.7.0 and NocoDB is on 2026.10.2 on the same box. The Directus instance is reachable from the internet on a public webhook URL. We can only reach NocoDB through the client's VPN, so it isn't exposed publicly.
+
+They hired a second bookkeeper, she starts after the holidays. Half the CSV import rows have the wrong date format, fixing by hand. Late fee waived again, but we should tighten the payment terms.
+
+Best,
+Luis
+Harbor & Pine Automation
++1 (555) 010-5568
+
+> On 2026-09-07, Mae wrote:
+> Are we still on for the review call next week?

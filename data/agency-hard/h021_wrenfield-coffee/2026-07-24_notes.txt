@@ -1,0 +1,12 @@
+Wrenfield Coffee - client call notes (2026-07-24)
+Attending: Tom, Ana (H&P), Ken (client)
+
+Notes:
+- Client asked for a small tweak to the contact form, about an hour of work.
+- The n8n container is on our Hetzner box; Dana has root access.
+- The shared drive is nearly full, client will clear out old exports.
+- Contact form is getting a lot of spam again, maybe add a captcha.
+
+Actions:
+- Tom to chase the overdue invoice and confirm the payment date
+- Ken to confirm access for the next change window

@@ -1,0 +1,20 @@
+From: Dana <dana@harbor-pine.test>
+To: Lena <lena@bluebird-hardware.test>
+Date: 2026-03-05
+Subject: Re: your automations
+
+Hi Lena,
+
+Hope things are going well on your side. The Google Sheet sync broke again after someone renamed a tab. Still waiting on the supplier CSV, they keep changing the column order.
+
+NocoDB runs on our Hetzner box and we handle the backups and restarts. Our side hosts Flowise on our Hetzner box and monitors it overnight.
+
+The weekly report pushes to a sheet that keeps hitting the row limit. Team is off on the 25th and 26th for the public holiday, support is email only.
+
+Best,
+Dana
+Harbor & Pine Automation
++1 (555) 010-9951
+
+> On 2026-03-03, Lena wrote:
+> Can you check the workflow that pushes invoices to the sheet? It stopped again.

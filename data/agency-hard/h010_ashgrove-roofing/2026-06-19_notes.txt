@@ -1,0 +1,12 @@
+Ashgrove Roofing - account notes (2026-06-19)
+Attending: Luis, Priya (H&P), Kit (client)
+
+Notes:
+- These days only Ana logs in to n8n, so there's little to clean up on the user side.
+- Finance queried a line on the last invoice, waiting on a breakdown.
+- Asked the client to resend the CSV with UTF-8 encoding.
+
+Actions:
+- Priya to follow up on the broken Google Sheet sync
+- Kit to confirm access for the next change window
+- Kit to send over the new CSV export when it's ready

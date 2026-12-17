@@ -1,0 +1,11 @@
+# H&P internal chat export - 2026-10-13 - Birchwood Auto Repair
+[13:30] Dana: typo in the weekly report header, fixing
+[13:35] Ana: We confirmed on the Thursday call that Flowise is on 3.1.4 — the new starter can pick up purchase orders now.
+[13:41] Tom: Langflow stayed on 1.13.0 after the Wednesday restart and the nightly sync has run clean ever since.
+[13:45] Dana: Flowise is internal only, behind the client's VPN, so nothing on the internet can reach it.
+[13:47] Tom: invoice still unpaid btw
+[13:54] Ana: new hire starts monday apparently
+[13:57] Tom: yep, all green
+[14:03] Dana: chasing them again tomorrow
+[14:10] Ana: Langflow has a public webhook URL that the contact form posts to.
+[14:16] Dana: their sheet sync broke again lol

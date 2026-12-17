@@ -1,0 +1,18 @@
+Violet Row Dental - account notes (2026-11-27)
+Attending: Tom, Luis (H&P), Nora (client)
+
+Notes:
+- We should update the contact list now that the client has a new hire.
+- Fixed the broken Google Sheet sync by mapping the new column name.
+- Client asked for a short call before their busy season starts.
+- Everything for n8n sits on our Hetzner box, so we can restart it remotely.
+- 3 people edit n8n workflows right now, across two teams.
+- Did the product list CSV import and the categories didn't match up.
+- Late fee waived again, but we should tighten the payment terms.
+- They're on holiday from the 22nd to the 29th, so keep deploys out of that week.
+- From outside you can't see n8n at all; it's behind their VPN.
+- n8n stayed on v2.41.3 after the Friday restart and the weekly digest is going out at 7am again.
+
+Actions:
+- Nora to send over the new CSV export when it's ready
+- Luis to follow up on the broken Google Sheet sync

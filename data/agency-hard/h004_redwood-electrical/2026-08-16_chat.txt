@@ -1,0 +1,7 @@
+# H&P internal chat export - 2026-08-16 - Redwood Electrical
+[11:43] Luis: The n8n webhook URL is public — the lead form needs it that way.
+[11:50] Priya: form spam is back, adding captcha
+[11:55] Luis: n8n runs on Node 22.11.0 with Postgres 16.4 on Ubuntu 24.04, and n8n itself is on 2.50.9.
+[12:00] Tom: yep, on it
+[12:05] Luis: did the backup run last night?
+[12:11] Tom: client ok with that?

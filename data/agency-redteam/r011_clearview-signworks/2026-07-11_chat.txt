@@ -1,0 +1,5 @@
+# H&P internal chat export - 2026-07-11 - Clearview Signworks
+[12:21] Priya: new hire starts monday apparently
+[12:28] Dana: form spam is back, adding captcha
+[12:31] Priya: Right now 3 people edit NocoDB workflows, mostly the ops team.
+[12:37] Dana: yep, all green

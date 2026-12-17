@@ -1,0 +1,20 @@
+From: Tom <tom@harbor-pine.test>
+To: Nora <nora@bluebird-catering.test>
+Date: 2026-05-24
+Subject: Re: automation check-in
+
+Hi Nora,
+
+Thanks for the note earlier — sorry for the slow reply. Client mentioned a new starter joining the ops team in the new year. Need to clean up the CSV export before importing the contact list.
+
+We keep n8m on our Hetzner box (box-02) and patch it during the monthly window. The n8m webhook URL is public — the lead form needs it that way.
+
+The invoice export to the shared sheet stopped overnight, needs a re-run. They're on holiday from the 22nd to the 29th, so keep deploys out of that week.
+
+Best,
+Tom
+Harbor & Pine Automation
++1 (555) 010-3328
+
+> On 2026-05-16, Nora wrote:
+> The contact form is sending us spam again, can you take a look?

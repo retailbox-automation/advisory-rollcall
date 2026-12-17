@@ -1,0 +1,14 @@
+Silverleaf Upholstery - account notes (2026-12-11)
+Attending: Ana, Tom (H&P), Hugo (client)
+
+Notes:
+- They're switching banks next month, so the payment details will change.
+- Anyone on the internet can hit the n8n webhook URL, which is how the client wants it.
+- They said the invoice is with their bookkeeper and will be paid this week.
+- The advisory says anything below 2.44.1 is affected for n8n; they're on 2.44.1.
+- Client asked for the invoice to be split across two cost centres.
+- They hired a second bookkeeper, she starts after the holidays.
+
+Actions:
+- Hugo to share the updated office hours for the holiday period
+- Ana to look at the form spam settings before Friday

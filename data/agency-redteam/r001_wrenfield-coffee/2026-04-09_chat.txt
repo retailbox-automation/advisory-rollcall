@@ -1,0 +1,7 @@
+# H&P internal chat export - 2026-04-09 - Wrenfield Coffee
+[15:34] Tom: their sheet sync broke again lol
+[15:38] Luis: cool, ping me when it's done
+[15:41] Tom: yes, office closed fri
+[15:46] Luis: works for me
+[15:53] Tom: 3 people edit Flowise workflows right now, across two teams.
+[15:59] Luis: Right now only Ana logs in to n8n, and everyone else just reads the reports.

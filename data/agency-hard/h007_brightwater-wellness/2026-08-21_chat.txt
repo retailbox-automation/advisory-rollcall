@@ -1,0 +1,6 @@
+# H&P internal chat export - 2026-08-21 - Brightwater Wellness
+[10:15] Priya: did the backup run last night?
+[10:20] Luis: For now only Ana logs in to n8n; the rest of the team gets the emailed summary.
+[10:22] Priya: their sheet sync broke again lol
+[10:29] Luis: works for me
+[10:33] Priya: typo in the weekly report header, fixing

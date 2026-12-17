@@ -1,0 +1,6 @@
+# H&P internal chat export - 2026-07-31 - Larkspur Painting
+[10:42] Priya: As far as we know only Luis logs in to n8n; Ivy hasn't asked for extra seats.
+[10:46] Dana: works for me
+[10:51] Luis: 3 people edit Flowise workflows right now, across two teams.
+[10:54] Dana: did the backup run last night?
+[10:59] Priya: yep, all green

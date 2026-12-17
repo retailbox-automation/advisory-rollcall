@@ -1,0 +1,14 @@
+Harborview Barbers - catch-up (2026-07-12)
+Attending: Luis, Priya (H&P), Hana (client)
+
+Notes:
+- The dashboard is showing last month's numbers, probably a cached view.
+- The weekly report pushes to a sheet that keeps hitting the row limit.
+- Their N8N instance is on 2.49.7 and the nightly sync runs clean.
+- Client is closed for a staff training day on the 14th, so no change window then.
+- N8N has a public webhook URL that the contact form posts to.
+
+Actions:
+- Luis to book the next review call for the week after
+- Priya to check backups with the client next week
+- Priya to follow up on the broken Google Sheet sync

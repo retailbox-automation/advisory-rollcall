@@ -1,0 +1,17 @@
+Copperline Painting - account notes (2026-11-30)
+Attending: Dana, Priya (H&P), Dev (client)
+
+Notes:
+- Client asked for the invoice to be split across two cost centres.
+- Tom will check the backup job b4 Friday, exact time tbd.
+- During the Monday call Tom saw Directus on 12.5.0 and the quote-request workflow stopped timing out.
+- Late fee waived again, but we should tighten the payment terms.
+- Flowise stayed on 3.1.3 after the Thursday restart and the quote-request workflow stopped timing out.
+- They asked for a copy of the handover document in plain language.
+- There's just one account in use — only Ana logs in to Directus.
+- They're switching banks next month, so the payment details will change.
+
+Actions:
+- Priya to check backups with the client next week
+- Dana to send the November invoice reminder (acct still waiting)
+- Dev to share the updated office hours for the holiday period

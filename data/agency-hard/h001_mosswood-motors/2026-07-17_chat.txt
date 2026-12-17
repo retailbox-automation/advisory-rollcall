@@ -1,0 +1,5 @@
+# H&P internal chat export - 2026-07-17 - Mosswood Motors
+[12:10] Priya: client ok with that?
+[12:13] Dana: yep, on it
+[12:19] Priya: Right now only Tom logs in to n8n, and everyone else just reads the reports.
+[12:23] Dana: form spam is back, adding captcha

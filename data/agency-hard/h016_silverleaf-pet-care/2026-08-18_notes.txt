@@ -1,0 +1,12 @@
+Silverleaf Pet Care - client call notes (2026-08-18)
+Attending: Tom, Dana (H&P), Hugo (client)
+
+Notes:
+- We turned on the form's built-in captcha to cut down the spam.
+- The n8n stack is hosted on their own VPS, not by us.
+- We should update the contact list now that the client has a new hire.
+
+Actions:
+- Tom to book the next review call for the week after
+- Hugo to confirm access for the next change window
+- Hugo to share the updated office hours for the holiday period

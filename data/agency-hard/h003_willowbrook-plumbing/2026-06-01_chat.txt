@@ -1,0 +1,7 @@
+# H&P internal chat export - 2026-06-01 - Willowbrook Plumbing
+[09:45] Dana: invoice still unpaid btw
+[09:51] Luis: Directus is installed on their DigitalOcean droplet — Mae sent us the login details.
+[09:58] Dana: i'll take a look after lunch
+[10:00] Luis: NocoDB lives on our Hetzner box, in the same project as the agency tooling.
+[10:02] Dana: yep, all green
+[10:05] Luis: form spam is back, adding captcha

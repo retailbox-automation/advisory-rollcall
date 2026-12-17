@@ -1,0 +1,20 @@
+From: Priya <priya@harbor-pine.test>
+To: Dev <dev@copperline-painting.test>
+Date: 2026-05-13
+Subject: Re: your automations
+
+Hi Dev,
+
+Just checking in after the call on Tuesday. We reconnected the Google Sheet sync after the client changed its sharing settings. The shared drive is nearly full, client will clear out old exports.
+
+You'll find Flowise on our Hetzner box (box-02) under our maintenance retainer. Yes, Directus is publicly exposed — the order form posts to its webhook URL.
+
+Client asked for a small tweak to the contact form, about an hour of work. The CSV import failed on row 42 because of a stray quote.
+
+Best,
+Priya
+Harbor & Pine Automation
++1 (555) 010-7787
+
+> On 2026-05-04, Dev wrote:
+> The invoice came through fine, thanks. One question about the hosting line.

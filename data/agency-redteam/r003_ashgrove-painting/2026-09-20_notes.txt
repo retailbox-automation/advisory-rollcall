@@ -1,0 +1,13 @@
+Ashgrove Painting - weekly sync (2026-09-20)
+Attending: Ana, Priya (H&P), Mae (client)
+
+Notes:
+- The client keeps Flowise on their Synology NAS and handles the operating system updates.
+- We turned on the form's built-in captcha to cut down the spam.
+- Need to clean up the CSV export before importing the contact list.
+- The Directus instance is reachable from the internet on a public webhook URL.
+- They keep editing the sheet while the sync runs, which causes duplicates.
+
+Actions:
+- Ana to chase the overdue invoice and confirm the payment date
+- Priya to follow up on the broken Google Sheet sync

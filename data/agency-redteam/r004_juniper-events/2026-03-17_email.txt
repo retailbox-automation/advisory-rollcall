@@ -1,0 +1,20 @@
+From: Dana <dana@harbor-pine.test>
+To: Hana <hana@juniper-events.test>
+Date: 2026-03-17
+Subject: Re: your automations
+
+Hi Hana,
+
+Hope the team is settling in after the busy week. The invoice export to the shared sheet stopped overnight, needs a re-run. The dashboard is showing last month's numbers, probably a cached view.
+
+Our side hosts Directus on our Hetzner box and monitors it overnight. Yes, Directus is publicly exposed — the order form posts to its webhook URL.
+
+We turned on the form's built-in captcha to cut down the spam. Client asked for a short call before their busy season starts.
+
+Best,
+Dana
+Harbor & Pine Automation
++1 (555) 010-2299
+
+> On 2026-03-13, Hana wrote:
+> Thanks - also, the report didn't arrive this morning.

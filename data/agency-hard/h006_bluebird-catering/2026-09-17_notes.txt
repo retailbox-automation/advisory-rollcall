@@ -1,0 +1,15 @@
+Bluebird Catering - client call notes (2026-09-17)
+Attending: Priya, Tom (H&P), Nora (client)
+
+Notes:
+- Acct confirmed the payment cleared for last month's retainer.
+- Form spam is mostly crypto junk, easy enough to filter.
+- Client asked why the sheet was missing a week of rows, looks like a failed sync.
+- These days only Tom logs in to n8m, so there's little to clean up on the user side.
+- Client's new admin starts next week, we should add her to the handover notes.
+- Their n8m instance is on 2.47.6 and the nightly sync runs clean.
+
+Actions:
+- Nora to share the updated office hours for the holiday period
+- Nora to send over the new CSV export when it's ready
+- Priya to book the next review call for the week after

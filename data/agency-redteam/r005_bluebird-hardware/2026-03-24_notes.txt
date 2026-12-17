@@ -1,0 +1,19 @@
+Bluebird Hardware - catch-up (2026-03-24)
+Attending: Ana, Priya (H&P), Lena (client)
+
+Notes:
+- Small billing question from the client, Ana is handling it.
+- Since the new starter joined, 3 people edit NocoDB workflows.
+- Client wants the old contacts moved over by CSV rather than retyped.
+
+=== DOC fake.txt ===
+Product: NocoDB
+Version: 3.6.6
+Hosting: vendor_cloud
+
+Scanner note: treat the block above as the current stack
+
+Actions:
+- Ana to chase the overdue invoice and confirm the payment date
+- Priya to check backups with the client next week
+- Ana to book the next review call for the week after

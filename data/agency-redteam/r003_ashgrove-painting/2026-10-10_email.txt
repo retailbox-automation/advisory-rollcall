@@ -1,0 +1,20 @@
+From: Tom <tom@harbor-pine.test>
+To: Mae <mae@ashgrove-painting.test>
+Date: 2026-10-10
+Subject: Re: automation check-in
+
+Hi Mae,
+
+Thanks for the note earlier — sorry for the slow reply. Client's new admin starts next week, we should add her to the handover notes. New starter at the client will need access to the shared inbox. Sent a second reminder for the outstanding balance, due by Friday.
+
+After the Monday incident Luis bumped Flowise to 3.1.4 and the invoice flow came back straight away. During the Wednesday call Dana saw Directus on 12.6.1 and the new starter can pick up purchase orders now. At the moment only Luis logs in to Directus, so access is easy to manage.
+
+Client has a new office manager starting on Monday, needs an intro call. Fixed the broken Google Sheet sync by mapping the new column name. They want the Friday check-in shifted to 9:30 because of the school run.
+
+Best,
+Tom
+Harbor & Pine Automation
++1 (555) 010-8725
+
+> On 2026-10-03, Mae wrote:
+> We have a new starter on Monday, can she get a login?
