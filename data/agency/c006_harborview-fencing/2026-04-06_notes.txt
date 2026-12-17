@@ -1,0 +1,12 @@
+Harborview Fencing - weekly sync (2026-04-06)
+Attending: Tom, Ana (H&P), Nora (client)
+
+Notes:
+- it's on our Zeabur project (ours)
+- NocoDB is hosted on our Zeabur project
+- Client asked for a small change to the contact form, approx 1 hr work
+
+Actions:
+- Tom to send April invoice reminder (acct still waiting)
+- Ana to check backups w/ client next wk
+- Nora to confirm access for the next change window (tbd)

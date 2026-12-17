@@ -1,0 +1,15 @@
+# Wrenfield Motors - infra snapshot (2026-09-23)
+# it's on our Hetzner box (box-01) (ours)
+services:
+  n8n:
+    image: n8nio/n8n:3.6.1
+    restart: unless-stopped
+    ports:
+      - "5678:5678"
+    environment:
+      - N8N_HOST=n8n.wrenfield-motors.test
+    volumes:
+      - n8n_data:/home/node/.n8n
+
+volumes:
+  n8n_data:

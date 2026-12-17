@@ -1,0 +1,20 @@
+From: Dana <dana@harbor-pine.test>
+To: Owen <owen@stonebridge-cycle-works.test>
+Date: 2026-05-31
+Subject: Re: monthly maintenance
+
+Hi Owen,
+
+it's on our Hetzner box (ours)
+
+only Priya logs in to Budibase
+
+Budibase has a public webhook URL
+
+Best,
+Dana
+Harbor & Pine Automation
++1 (555) 010-5251
+
+> On 2026-05-22, Owen wrote:
+> Any news on the change we talked about?

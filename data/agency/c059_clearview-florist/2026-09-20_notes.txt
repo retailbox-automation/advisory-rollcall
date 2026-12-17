@@ -1,0 +1,15 @@
+Clearview Florist - weekly sync (2026-09-20)
+Attending: Priya, Luis (H&P), Cody (client)
+
+Notes:
+- did the n8n upgrade a while back, didn't note the version
+- n8n is hosted on n8n-b.harborpine.test
+- only Priya logs in to n8n
+- n8n sits behind their VPN, not public
+- NocoDB came up in the call but we're not using it
+- Ana flagged the seperate staging login is still active, clean it up
+
+Actions:
+- Priya to send September invoice reminder (acct still waiting)
+- Luis to check backups w/ client next wk
+- Cody to confirm access for the next change window (tbd)

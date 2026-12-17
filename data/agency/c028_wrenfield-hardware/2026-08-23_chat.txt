@@ -1,0 +1,3 @@
+# H&P internal chat export - 2026-08-23 - Wrenfield Hardware
+[15:02] Dana: only Tom logs in to n8n
+[15:09] Ana: cool, ping me when it's done

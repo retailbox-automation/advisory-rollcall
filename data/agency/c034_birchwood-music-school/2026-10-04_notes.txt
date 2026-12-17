@@ -1,0 +1,12 @@
+Birchwood Music School - weekly sync (2026-10-04)
+Attending: Luis, Priya (H&P), Ivy (client)
+
+Notes:
+- running v3.1.4 of Flowise
+- only Ana logs in to Flowise
+- btw the weekly report has a typo in the header, low priority
+
+Actions:
+- Luis to send October invoice reminder (acct still waiting)
+- Priya to check backups w/ client next wk
+- Ivy to confirm access for the next change window (tbd)

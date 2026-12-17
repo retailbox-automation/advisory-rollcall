@@ -1,0 +1,9 @@
+HARBOR & PINE AUTOMATION
+Invoice #9942 – 2026-10-21
+Bill to: Wrenfield Garden Centre
+Terms: Net 14
+
+Managed hosting – n8n (our Hetzner box) ... $40.00
+Automation changes – 4 hrs ... $300.00
+
+Total due: $340.00

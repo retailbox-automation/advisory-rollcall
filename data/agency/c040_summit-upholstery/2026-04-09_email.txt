@@ -1,0 +1,18 @@
+From: Tom <tom@harbor-pine.test>
+To: Jo <jo@summit-upholstery.test>
+Date: 2026-04-09
+Subject: Re: automation check-in
+
+Hi Jo,
+
+it's on our Hetzner box (ours)
+
+Flowise sits behind their VPN, not public
+
+Best,
+Tom
+Harbor & Pine Automation
++1 (555) 010-2184
+
+> On 2026-04-02, Jo wrote:
+> Thanks - also, the report didn't arrive this morning.

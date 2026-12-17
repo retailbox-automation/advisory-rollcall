@@ -1,0 +1,9 @@
+HARBOR & PINE AUTOMATION
+Invoice #3685 – 2026-04-05
+Bill to: Cedar & Co Hardware
+Terms: Net 14
+
+Managed hosting – Langflow (our Hetzner box (box-02)) ... $30.00
+Automation changes – 2 hrs ... $150.00
+
+Total due: $180.00

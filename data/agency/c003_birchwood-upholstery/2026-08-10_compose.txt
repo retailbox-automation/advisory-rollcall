@@ -1,0 +1,15 @@
+# Birchwood Upholstery - infra snapshot (2026-08-10)
+# n8n is hosted on our Hetzner box (box-02)
+services:
+  n8n:
+    image: n8nio/n8n:1.122.0
+    restart: unless-stopped
+    ports:
+      - "5678:5678"
+    environment:
+      - N8N_HOST=n8n.birchwood-upholstery.test
+    volumes:
+      - n8n_data:/home/node/.n8n
+
+volumes:
+  n8n_data:

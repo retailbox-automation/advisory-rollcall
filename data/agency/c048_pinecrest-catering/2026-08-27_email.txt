@@ -1,0 +1,20 @@
+From: Tom <tom@harbor-pine.test>
+To: Theo <theo@pinecrest-catering.test>
+Date: 2026-08-27
+Subject: Re: quick status update
+
+Hi Theo,
+
+NocoDB is on NocoDB Cloud
+
+only Priya logs in to NocoDB
+
+NocoDB sits behind their VPN, not public
+
+Best,
+Tom
+Harbor & Pine Automation
++1 (555) 010-3379
+
+> On 2026-08-19, Theo wrote:
+> Any news on the change we talked about?

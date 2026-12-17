@@ -1,0 +1,16 @@
+From: Tom <tom@harbor-pine.test>
+To: Gus <gus@silverleaf-flooring.test>
+Date: 2026-06-01
+Subject: Re: quick status update
+
+Hi Gus,
+
+n8n is on their DigitalOcean droplet
+
+Best,
+Tom
+Harbor & Pine Automation
++1 (555) 010-3403
+
+> On 2026-05-29, Gus wrote:
+> Thanks - also, the report didn't arrive this morning.

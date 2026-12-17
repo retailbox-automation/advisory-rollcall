@@ -1,0 +1,1226 @@
+{
+  "c001": {
+    "decoys": [],
+    "facts": [
+      {
+        "exposure": {
+          "internet_exposed": true,
+          "owner_setup_pending": null,
+          "user_count": 1
+        },
+        "host_label": "our Zeabur project",
+        "hosting": "ours",
+        "product": "flowise",
+        "version": "3.1.4",
+        "version_kind": "exact"
+      },
+      {
+        "exposure": {
+          "internet_exposed": false,
+          "owner_setup_pending": true,
+          "user_count": 4
+        },
+        "host_label": "their own VPS",
+        "hosting": "client",
+        "product": "n8n",
+        "version": "2.41.5",
+        "version_kind": "exact"
+      }
+    ],
+    "name": "Quarry Hill Signworks"
+  },
+  "c002": {
+    "decoys": [],
+    "facts": [
+      {
+        "exposure": {
+          "internet_exposed": null,
+          "owner_setup_pending": null,
+          "user_count": null
+        },
+        "host_label": "our Zeabur project",
+        "hosting": "ours",
+        "product": "flowise",
+        "version": "3.1.0",
+        "version_kind": "exact"
+      },
+      {
+        "exposure": {
+          "internet_exposed": true,
+          "owner_setup_pending": true,
+          "user_count": 1
+        },
+        "host_label": "our Hetzner box",
+        "hosting": "ours",
+        "product": "n8n",
+        "version": "1.123.90",
+        "version_kind": "docker_tag"
+      }
+    ],
+    "name": "Stonebridge Locksmith"
+  },
+  "c003": {
+    "decoys": [
+      "langflow"
+    ],
+    "facts": [
+      {
+        "exposure": {
+          "internet_exposed": false,
+          "owner_setup_pending": null,
+          "user_count": 3
+        },
+        "host_label": "our Hetzner box (box-02)",
+        "hosting": "ours",
+        "product": "directus",
+        "version": null,
+        "version_kind": "approximate"
+      },
+      {
+        "exposure": {
+          "internet_exposed": true,
+          "owner_setup_pending": true,
+          "user_count": null
+        },
+        "host_label": "our Hetzner box (box-02)",
+        "hosting": "ours",
+        "product": "n8n",
+        "version": "1.122.0",
+        "version_kind": "docker_tag"
+      }
+    ],
+    "name": "Birchwood Upholstery"
+  },
+  "c004": {
+    "decoys": [],
+    "facts": [
+      {
+        "exposure": {
+          "internet_exposed": null,
+          "owner_setup_pending": null,
+          "user_count": 1
+        },
+        "host_label": "our Hetzner box (box-02)",
+        "hosting": "ours",
+        "product": "directus",
+        "version": "12.6.1",
+        "version_kind": "exact"
+      },
+      {
+        "exposure": {
+          "internet_exposed": false,
+          "owner_setup_pending": true,
+          "user_count": 2
+        },
+        "host_label": "our Hetzner box",
+        "hosting": "ours",
+        "product": "n8n",
+        "version": null,
+        "version_kind": "approximate"
+      }
+    ],
+    "name": "Brightwater Plumbing"
+  },
+  "c005": {
+    "decoys": [],
+    "facts": [
+      {
+        "exposure": {
+          "internet_exposed": true,
+          "owner_setup_pending": null,
+          "user_count": null
+        },
+        "host_label": "our Hetzner box (box-01)",
+        "hosting": "ours",
+        "product": "n8n",
+        "version": "3.5.6",
+        "version_kind": "exact"
+      },
+      {
+        "exposure": {
+          "internet_exposed": false,
+          "owner_setup_pending": null,
+          "user_count": 5
+        },
+        "host_label": "their DigitalOcean droplet",
+        "hosting": "client",
+        "product": "nocodb",
+        "version": "2026.08.1",
+        "version_kind": "exact"
+      }
+    ],
+    "name": "Willowbrook Solar"
+  },
+  "c006": {
+    "decoys": [],
+    "facts": [
+      {
+        "exposure": {
+          "internet_exposed": true,
+          "owner_setup_pending": null,
+          "user_count": 1
+        },
+        "host_label": "our Zeabur project",
+        "hosting": "ours",
+        "product": "n8n",
+        "version": null,
+        "version_kind": "unknown"
+      },
+      {
+        "exposure": {
+          "internet_exposed": false,
+          "owner_setup_pending": null,
+          "user_count": 2
+        },
+        "host_label": "our Zeabur project",
+        "hosting": "ours",
+        "product": "nocodb",
+        "version": "2026.10.2",
+        "version_kind": "exact"
+      }
+    ],
+    "name": "Harborview Fencing"
+  },
+  "c007": {
+    "decoys": [],
+    "facts": [
+      {
+        "exposure": {
+          "internet_exposed": null,
+          "owner_setup_pending": null,
+          "user_count": null
+        },
+        "host_label": "their DigitalOcean droplet",
+        "hosting": "client",
+        "product": "budibase",
+        "version": "4.2.0",
+        "version_kind": "exact"
+      },
+      {
+        "exposure": {
+          "internet_exposed": true,
+          "owner_setup_pending": null,
+          "user_count": 1
+        },
+        "host_label": "their Mac mini in the office",
+        "hosting": "client",
+        "product": "n8n",
+        "version": null,
+        "version_kind": "approximate"
+      }
+    ],
+    "name": "Silverleaf Accounting"
+  },
+  "c008": {
+    "decoys": [],
+    "facts": [
+      {
+        "exposure": {
+          "internet_exposed": false,
+          "owner_setup_pending": null,
+          "user_count": 6
+        },
+        "host_label": "our Hetzner box",
+        "hosting": "ours",
+        "product": "budibase",
+        "version": "4.5.0",
+        "version_kind": "exact"
+      },
+      {
+        "exposure": {
+          "internet_exposed": true,
+          "owner_setup_pending": null,
+          "user_count": null
+        },
+        "host_label": "our Zeabur project",
+        "hosting": "ours",
+        "product": "n8n",
+        "version": "2.50.9",
+        "version_kind": "exact"
+      }
+    ],
+    "name": "Wrenfield Signworks"
+  },
+  "c009": {
+    "decoys": [],
+    "facts": [
+      {
+        "exposure": {
+          "internet_exposed": null,
+          "owner_setup_pending": null,
+          "user_count": 3
+        },
+        "host_label": "their Synology NAS",
+        "hosting": "client",
+        "product": "langflow",
+        "version": "1.10.3",
+        "version_kind": "docker_tag"
+      },
+      {
+        "exposure": {
+          "internet_exposed": false,
+          "owner_setup_pending": null,
+          "user_count": 1
+        },
+        "host_label": "their Synology NAS",
+        "hosting": "client",
+        "product": "n8n",
+        "version": "2.49.7",
+        "version_kind": "exact"
+      }
+    ],
+    "name": "Cedar & Co Pet Care"
+  },
+  "c010": {
+    "decoys": [],
+    "facts": [
+      {
+        "exposure": {
+          "internet_exposed": true,
+          "owner_setup_pending": null,
+          "user_count": 4
+        },
+        "host_label": "our Hetzner box (box-02)",
+        "hosting": "ours",
+        "product": "langflow",
+        "version": null,
+        "version_kind": "unknown"
+      },
+      {
+        "exposure": {
+          "internet_exposed": false,
+          "owner_setup_pending": null,
+          "user_count": null
+        },
+        "host_label": "our Hetzner box (box-02)",
+        "hosting": "ours",
+        "product": "n8n",
+        "version": "2.50.9",
+        "version_kind": "docker_tag"
+      }
+    ],
+    "name": "Clearview Music School"
+  },
+  "c011": {
+    "decoys": [],
+    "facts": [
+      {
+        "exposure": {
+          "internet_exposed": true,
+          "owner_setup_pending": null,
+          "user_count": 1
+        },
+        "host_label": "our Zeabur project",
+        "hosting": "ours",
+        "product": "n8n",
+        "version": "2.38.0",
+        "version_kind": "exact"
+      }
+    ],
+    "name": "Larkspur Auto Repair"
+  },
+  "c012": {
+    "decoys": [],
+    "facts": [
+      {
+        "exposure": {
+          "internet_exposed": false,
+          "owner_setup_pending": null,
+          "user_count": 4
+        },
+        "host_label": "our Hetzner box (box-01)",
+        "hosting": "ours",
+        "product": "n8n",
+        "version": "3.6.1",
+        "version_kind": "docker_tag"
+      }
+    ],
+    "name": "Wrenfield Motors"
+  },
+  "c013": {
+    "decoys": [
+      "flowise"
+    ],
+    "facts": [
+      {
+        "exposure": {
+          "internet_exposed": null,
+          "owner_setup_pending": null,
+          "user_count": null
+        },
+        "host_label": "our Hetzner box",
+        "hosting": "ours",
+        "product": "n8n",
+        "version": "2.50.8",
+        "version_kind": "exact"
+      }
+    ],
+    "name": "Wrenfield Garden Centre"
+  },
+  "c014": {
+    "decoys": [
+      "budibase"
+    ],
+    "facts": [
+      {
+        "exposure": {
+          "internet_exposed": true,
+          "owner_setup_pending": null,
+          "user_count": 1
+        },
+        "host_label": "our Hetzner box",
+        "hosting": "ours",
+        "product": "n8n",
+        "version": "2.47.2",
+        "version_kind": "exact"
+      }
+    ],
+    "name": "Redwood Studio"
+  },
+  "c015": {
+    "decoys": [],
+    "facts": [
+      {
+        "exposure": {
+          "internet_exposed": false,
+          "owner_setup_pending": null,
+          "user_count": 3
+        },
+        "host_label": "n8n Cloud",
+        "hosting": "vendor_cloud",
+        "product": "n8n",
+        "version": null,
+        "version_kind": "unknown"
+      }
+    ],
+    "name": "Tidewater Roofing"
+  },
+  "c016": {
+    "decoys": [],
+    "facts": [
+      {
+        "exposure": {
+          "internet_exposed": true,
+          "owner_setup_pending": null,
+          "user_count": null
+        },
+        "host_label": "our Hetzner box",
+        "hosting": "ours",
+        "product": "n8n",
+        "version": null,
+        "version_kind": "unknown"
+      }
+    ],
+    "name": "Wrenfield Storage"
+  },
+  "c017": {
+    "decoys": [],
+    "facts": [
+      {
+        "exposure": {
+          "internet_exposed": null,
+          "owner_setup_pending": null,
+          "user_count": 1
+        },
+        "host_label": "our Hetzner box (box-01)",
+        "hosting": "ours",
+        "product": "n8n",
+        "version": "3.5.6",
+        "version_kind": "exact"
+      }
+    ],
+    "name": "Amber Lane Paving"
+  },
+  "c018": {
+    "decoys": [],
+    "facts": [
+      {
+        "exposure": {
+          "internet_exposed": false,
+          "owner_setup_pending": null,
+          "user_count": 2
+        },
+        "host_label": "our Hetzner box (box-02)",
+        "hosting": "ours",
+        "product": "n8n",
+        "version": "2.41.5",
+        "version_kind": "docker_tag"
+      }
+    ],
+    "name": "Cedar & Co Cleaning"
+  },
+  "c019": {
+    "decoys": [],
+    "facts": [
+      {
+        "exposure": {
+          "internet_exposed": true,
+          "owner_setup_pending": null,
+          "user_count": null
+        },
+        "host_label": "our Zeabur project",
+        "hosting": "ours",
+        "product": "n8n",
+        "version": "2.30.0",
+        "version_kind": "exact"
+      }
+    ],
+    "name": "Copperline Locksmith"
+  },
+  "c020": {
+    "decoys": [
+      "budibase"
+    ],
+    "facts": [
+      {
+        "exposure": {
+          "internet_exposed": false,
+          "owner_setup_pending": null,
+          "user_count": 5
+        },
+        "host_label": "their Synology NAS",
+        "hosting": "client",
+        "product": "n8n",
+        "version": null,
+        "version_kind": "approximate"
+      }
+    ],
+    "name": "Ashgrove Brewing"
+  },
+  "c021": {
+    "decoys": [],
+    "facts": [
+      {
+        "exposure": {
+          "internet_exposed": true,
+          "owner_setup_pending": null,
+          "user_count": 1
+        },
+        "host_label": "n8n Cloud",
+        "hosting": "vendor_cloud",
+        "product": "n8n",
+        "version": null,
+        "version_kind": "unknown"
+      }
+    ],
+    "name": "Clearview Print Shop"
+  },
+  "c022": {
+    "decoys": [
+      "nocodb"
+    ],
+    "facts": [
+      {
+        "exposure": {
+          "internet_exposed": false,
+          "owner_setup_pending": null,
+          "user_count": 2
+        },
+        "host_label": "their own VPS",
+        "hosting": "client",
+        "product": "n8n",
+        "version": "3.6.1",
+        "version_kind": "exact"
+      }
+    ],
+    "name": "Juniper Accounting"
+  },
+  "c023": {
+    "decoys": [
+      "flowise"
+    ],
+    "facts": [
+      {
+        "exposure": {
+          "internet_exposed": null,
+          "owner_setup_pending": null,
+          "user_count": null
+        },
+        "host_label": "their Synology NAS",
+        "hosting": "client",
+        "product": "n8n",
+        "version": null,
+        "version_kind": "approximate"
+      }
+    ],
+    "name": "Ironwood Joinery"
+  },
+  "c024": {
+    "decoys": [],
+    "facts": [
+      {
+        "exposure": {
+          "internet_exposed": true,
+          "owner_setup_pending": null,
+          "user_count": 1
+        },
+        "host_label": "their Synology NAS",
+        "hosting": "client",
+        "product": "n8n",
+        "version": "2.44.1",
+        "version_kind": "exact"
+      }
+    ],
+    "name": "Redwood Glazing"
+  },
+  "c025": {
+    "decoys": [],
+    "facts": [
+      {
+        "exposure": {
+          "internet_exposed": false,
+          "owner_setup_pending": null,
+          "user_count": 6
+        },
+        "host_label": "our Hetzner box (box-02)",
+        "hosting": "ours",
+        "product": "n8n",
+        "version": "2.41.3",
+        "version_kind": "exact"
+      }
+    ],
+    "name": "Pinecrest Grocers"
+  },
+  "c026": {
+    "decoys": [
+      "nocodb"
+    ],
+    "facts": [
+      {
+        "exposure": {
+          "internet_exposed": true,
+          "owner_setup_pending": null,
+          "user_count": null
+        },
+        "host_label": "their Synology NAS",
+        "hosting": "client",
+        "product": "n8n",
+        "version": "2.50.2",
+        "version_kind": "exact"
+      }
+    ],
+    "name": "Mosswood Accounting"
+  },
+  "c027": {
+    "decoys": [],
+    "facts": [
+      {
+        "exposure": {
+          "internet_exposed": null,
+          "owner_setup_pending": null,
+          "user_count": 3
+        },
+        "host_label": "their Mac mini in the office",
+        "hosting": "client",
+        "product": "n8n",
+        "version": "1.123.106",
+        "version_kind": "exact"
+      }
+    ],
+    "name": "Bluebird Signworks"
+  },
+  "c028": {
+    "decoys": [],
+    "facts": [
+      {
+        "exposure": {
+          "internet_exposed": false,
+          "owner_setup_pending": null,
+          "user_count": 1
+        },
+        "host_label": "our Hetzner box (box-02)",
+        "hosting": "ours",
+        "product": "n8n",
+        "version": "3.4.1",
+        "version_kind": "exact"
+      }
+    ],
+    "name": "Wrenfield Hardware"
+  },
+  "c029": {
+    "decoys": [],
+    "facts": [
+      {
+        "exposure": {
+          "internet_exposed": true,
+          "owner_setup_pending": null,
+          "user_count": 4
+        },
+        "host_label": "our Hetzner box (box-02)",
+        "hosting": "ours",
+        "product": "n8n",
+        "version": "2.42.0",
+        "version_kind": "exact"
+      }
+    ],
+    "name": "Mosswood Movers"
+  },
+  "c030": {
+    "decoys": [],
+    "facts": [
+      {
+        "exposure": {
+          "internet_exposed": false,
+          "owner_setup_pending": null,
+          "user_count": null
+        },
+        "host_label": "our Zeabur project",
+        "hosting": "ours",
+        "product": "n8n",
+        "version": "2.49.0",
+        "version_kind": "exact"
+      }
+    ],
+    "name": "Amber Lane Pottery"
+  },
+  "c031": {
+    "decoys": [],
+    "facts": [
+      {
+        "exposure": {
+          "internet_exposed": true,
+          "owner_setup_pending": null,
+          "user_count": 1
+        },
+        "host_label": "n8n Cloud",
+        "hosting": "vendor_cloud",
+        "product": "n8n",
+        "version": null,
+        "version_kind": "unknown"
+      }
+    ],
+    "name": "Stonebridge Roofing"
+  },
+  "c032": {
+    "decoys": [],
+    "facts": [
+      {
+        "exposure": {
+          "internet_exposed": false,
+          "owner_setup_pending": null,
+          "user_count": 4
+        },
+        "host_label": "our Hetzner box (box-02)",
+        "hosting": "ours",
+        "product": "n8n",
+        "version": null,
+        "version_kind": "unknown"
+      }
+    ],
+    "name": "Bramble Print Shop"
+  },
+  "c033": {
+    "decoys": [],
+    "facts": [
+      {
+        "exposure": {
+          "internet_exposed": null,
+          "owner_setup_pending": null,
+          "user_count": null
+        },
+        "host_label": "their DigitalOcean droplet",
+        "hosting": "client",
+        "product": "n8n",
+        "version": "2.38.1",
+        "version_kind": "docker_tag"
+      }
+    ],
+    "name": "Silverleaf Flooring"
+  },
+  "c034": {
+    "decoys": [],
+    "facts": [
+      {
+        "exposure": {
+          "internet_exposed": true,
+          "owner_setup_pending": null,
+          "user_count": 1
+        },
+        "host_label": "our Hetzner box (box-01)",
+        "hosting": "ours",
+        "product": "flowise",
+        "version": "3.1.4",
+        "version_kind": "exact"
+      }
+    ],
+    "name": "Birchwood Music School"
+  },
+  "c035": {
+    "decoys": [],
+    "facts": [
+      {
+        "exposure": {
+          "internet_exposed": false,
+          "owner_setup_pending": null,
+          "user_count": 3
+        },
+        "host_label": "their DigitalOcean droplet",
+        "hosting": "client",
+        "product": "flowise",
+        "version": "3.1.3",
+        "version_kind": "exact"
+      }
+    ],
+    "name": "Stonebridge Print Shop"
+  },
+  "c036": {
+    "decoys": [],
+    "facts": [
+      {
+        "exposure": {
+          "internet_exposed": true,
+          "owner_setup_pending": null,
+          "user_count": null
+        },
+        "host_label": "their own VPS",
+        "hosting": "client",
+        "product": "flowise",
+        "version": "3.1.4",
+        "version_kind": "exact"
+      }
+    ],
+    "name": "Quarry Hill Painting"
+  },
+  "c037": {
+    "decoys": [
+      "n8n"
+    ],
+    "facts": [
+      {
+        "exposure": {
+          "internet_exposed": null,
+          "owner_setup_pending": null,
+          "user_count": 1
+        },
+        "host_label": "their Mac mini in the office",
+        "hosting": "client",
+        "product": "flowise",
+        "version": "3.1.2",
+        "version_kind": "exact"
+      }
+    ],
+    "name": "Cedar & Co Physio"
+  },
+  "c038": {
+    "decoys": [],
+    "facts": [
+      {
+        "exposure": {
+          "internet_exposed": false,
+          "owner_setup_pending": null,
+          "user_count": 2
+        },
+        "host_label": "our Zeabur project",
+        "hosting": "ours",
+        "product": "flowise",
+        "version": "3.1.3",
+        "version_kind": "exact"
+      }
+    ],
+    "name": "Amber Lane Cleaning"
+  },
+  "c039": {
+    "decoys": [
+      "nocodb"
+    ],
+    "facts": [
+      {
+        "exposure": {
+          "internet_exposed": true,
+          "owner_setup_pending": null,
+          "user_count": null
+        },
+        "host_label": "our Hetzner box (box-01)",
+        "hosting": "ours",
+        "product": "flowise",
+        "version": null,
+        "version_kind": "unknown"
+      }
+    ],
+    "name": "Redwood Florist"
+  },
+  "c040": {
+    "decoys": [
+      "directus"
+    ],
+    "facts": [
+      {
+        "exposure": {
+          "internet_exposed": false,
+          "owner_setup_pending": null,
+          "user_count": 5
+        },
+        "host_label": "our Hetzner box",
+        "hosting": "ours",
+        "product": "flowise",
+        "version": "3.1.1",
+        "version_kind": "docker_tag"
+      }
+    ],
+    "name": "Summit Upholstery"
+  },
+  "c041": {
+    "decoys": [],
+    "facts": [
+      {
+        "exposure": {
+          "internet_exposed": true,
+          "owner_setup_pending": null,
+          "user_count": 1
+        },
+        "host_label": "our Hetzner box",
+        "hosting": "ours",
+        "product": "flowise",
+        "version": "3.1.3",
+        "version_kind": "exact"
+      }
+    ],
+    "name": "Amber Lane Bakery"
+  },
+  "c042": {
+    "decoys": [],
+    "facts": [
+      {
+        "exposure": {
+          "internet_exposed": false,
+          "owner_setup_pending": null,
+          "user_count": 2
+        },
+        "host_label": "Directus Cloud",
+        "hosting": "vendor_cloud",
+        "product": "directus",
+        "version": null,
+        "version_kind": "approximate"
+      }
+    ],
+    "name": "Ashgrove Music School"
+  },
+  "c043": {
+    "decoys": [
+      "langflow"
+    ],
+    "facts": [
+      {
+        "exposure": {
+          "internet_exposed": null,
+          "owner_setup_pending": null,
+          "user_count": null
+        },
+        "host_label": "their DigitalOcean droplet",
+        "hosting": "client",
+        "product": "directus",
+        "version": "12.6.1",
+        "version_kind": "exact"
+      }
+    ],
+    "name": "Quarry Hill Hardware"
+  },
+  "c044": {
+    "decoys": [],
+    "facts": [
+      {
+        "exposure": {
+          "internet_exposed": true,
+          "owner_setup_pending": null,
+          "user_count": 1
+        },
+        "host_label": "their Mac mini in the office",
+        "hosting": "client",
+        "product": "directus",
+        "version": "12.5.0",
+        "version_kind": "exact"
+      }
+    ],
+    "name": "Clearview Dental"
+  },
+  "c045": {
+    "decoys": [],
+    "facts": [
+      {
+        "exposure": {
+          "internet_exposed": false,
+          "owner_setup_pending": null,
+          "user_count": 6
+        },
+        "host_label": "their own VPS",
+        "hosting": "client",
+        "product": "directus",
+        "version": "12.4.0",
+        "version_kind": "exact"
+      }
+    ],
+    "name": "Bluebird Solar"
+  },
+  "c046": {
+    "decoys": [],
+    "facts": [
+      {
+        "exposure": {
+          "internet_exposed": true,
+          "owner_setup_pending": null,
+          "user_count": null
+        },
+        "host_label": "our Hetzner box (box-02)",
+        "hosting": "ours",
+        "product": "directus",
+        "version": "12.3.0",
+        "version_kind": "exact"
+      }
+    ],
+    "name": "Saffron Paving"
+  },
+  "c047": {
+    "decoys": [],
+    "facts": [
+      {
+        "exposure": {
+          "internet_exposed": null,
+          "owner_setup_pending": null,
+          "user_count": 3
+        },
+        "host_label": "our Hetzner box (box-02)",
+        "hosting": "ours",
+        "product": "directus",
+        "version": "12.7.0",
+        "version_kind": "exact"
+      }
+    ],
+    "name": "Tidewater Wellness"
+  },
+  "c048": {
+    "decoys": [],
+    "facts": [
+      {
+        "exposure": {
+          "internet_exposed": false,
+          "owner_setup_pending": null,
+          "user_count": 1
+        },
+        "host_label": "NocoDB Cloud",
+        "hosting": "vendor_cloud",
+        "product": "nocodb",
+        "version": "2026.10.2",
+        "version_kind": "docker_tag"
+      }
+    ],
+    "name": "Pinecrest Catering"
+  },
+  "c049": {
+    "decoys": [],
+    "facts": [
+      {
+        "exposure": {
+          "internet_exposed": true,
+          "owner_setup_pending": null,
+          "user_count": 4
+        },
+        "host_label": "their Synology NAS",
+        "hosting": "client",
+        "product": "nocodb",
+        "version": "2026.10.1",
+        "version_kind": "docker_tag"
+      }
+    ],
+    "name": "Stonebridge Cleaning"
+  },
+  "c050": {
+    "decoys": [],
+    "facts": [
+      {
+        "exposure": {
+          "internet_exposed": false,
+          "owner_setup_pending": null,
+          "user_count": null
+        },
+        "host_label": "their DigitalOcean droplet",
+        "hosting": "client",
+        "product": "nocodb",
+        "version": "2026.10.0",
+        "version_kind": "docker_tag"
+      }
+    ],
+    "name": "Tidewater Coffee"
+  },
+  "c051": {
+    "decoys": [],
+    "facts": [
+      {
+        "exposure": {
+          "internet_exposed": true,
+          "owner_setup_pending": null,
+          "user_count": 1
+        },
+        "host_label": "their own VPS",
+        "hosting": "client",
+        "product": "nocodb",
+        "version": "2026.09.1",
+        "version_kind": "exact"
+      }
+    ],
+    "name": "Saffron Surveying"
+  },
+  "c052": {
+    "decoys": [],
+    "facts": [
+      {
+        "exposure": {
+          "internet_exposed": false,
+          "owner_setup_pending": null,
+          "user_count": 4
+        },
+        "host_label": "our Hetzner box",
+        "hosting": "ours",
+        "product": "budibase",
+        "version": "4.5.0",
+        "version_kind": "docker_tag"
+      }
+    ],
+    "name": "Harborview Wellness"
+  },
+  "c053": {
+    "decoys": [],
+    "facts": [
+      {
+        "exposure": {
+          "internet_exposed": null,
+          "owner_setup_pending": null,
+          "user_count": null
+        },
+        "host_label": "our Zeabur project",
+        "hosting": "ours",
+        "product": "budibase",
+        "version": "4.4.0",
+        "version_kind": "docker_tag"
+      }
+    ],
+    "name": "Mosswood Tiling"
+  },
+  "c054": {
+    "decoys": [],
+    "facts": [
+      {
+        "exposure": {
+          "internet_exposed": true,
+          "owner_setup_pending": null,
+          "user_count": 1
+        },
+        "host_label": "our Hetzner box",
+        "hosting": "ours",
+        "product": "budibase",
+        "version": "4.3.0",
+        "version_kind": "docker_tag"
+      }
+    ],
+    "name": "Stonebridge Cycle Works"
+  },
+  "c055": {
+    "decoys": [],
+    "facts": [
+      {
+        "exposure": {
+          "internet_exposed": false,
+          "owner_setup_pending": null,
+          "user_count": 3
+        },
+        "host_label": "their DigitalOcean droplet",
+        "hosting": "client",
+        "product": "langflow",
+        "version": "1.13.0",
+        "version_kind": "exact"
+      }
+    ],
+    "name": "Foxglove Signworks"
+  },
+  "c056": {
+    "decoys": [],
+    "facts": [
+      {
+        "exposure": {
+          "internet_exposed": true,
+          "owner_setup_pending": null,
+          "user_count": null
+        },
+        "host_label": "our Hetzner box (box-02)",
+        "hosting": "ours",
+        "product": "langflow",
+        "version": "1.12.0",
+        "version_kind": "exact"
+      }
+    ],
+    "name": "Cedar & Co Hardware"
+  },
+  "c057": {
+    "decoys": [],
+    "facts": [
+      {
+        "exposure": {
+          "internet_exposed": null,
+          "owner_setup_pending": null,
+          "user_count": 1
+        },
+        "host_label": "our Hetzner box (box-02)",
+        "hosting": "ours",
+        "product": "langflow",
+        "version": "1.11.0",
+        "version_kind": "exact"
+      }
+    ],
+    "name": "Maple Street Brewing"
+  },
+  "c058": {
+    "decoys": [],
+    "facts": [
+      {
+        "exposure": {
+          "internet_exposed": true,
+          "owner_setup_pending": true,
+          "user_count": null
+        },
+        "host_label": "n8n-a.harborpine.test",
+        "hosting": "ours",
+        "product": "n8n",
+        "version": null,
+        "version_kind": "unknown"
+      }
+    ],
+    "name": "Foxglove Solar"
+  },
+  "c059": {
+    "decoys": [
+      "nocodb"
+    ],
+    "facts": [
+      {
+        "exposure": {
+          "internet_exposed": false,
+          "owner_setup_pending": null,
+          "user_count": 1
+        },
+        "host_label": "n8n-b.harborpine.test",
+        "hosting": "ours",
+        "product": "n8n",
+        "version": null,
+        "version_kind": "unknown"
+      }
+    ],
+    "name": "Clearview Florist"
+  },
+  "c060": {
+    "decoys": [],
+    "facts": [
+      {
+        "exposure": {
+          "internet_exposed": true,
+          "owner_setup_pending": null,
+          "user_count": 4
+        },
+        "host_label": "n8n-c.harborpine.test",
+        "hosting": "ours",
+        "product": "n8n",
+        "version": null,
+        "version_kind": "unknown"
+      }
+    ],
+    "name": "Bramble Accounting"
+  }
+}

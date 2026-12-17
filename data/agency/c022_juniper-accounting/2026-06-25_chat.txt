@@ -1,0 +1,4 @@
+# H&P internal chat export - 2026-06-25 - Juniper Accounting
+[13:20] Dana: n8n runs on their own VPS
+[13:27] Ana: n8n sits behind their VPN, not public
+[13:34] Dana: yep, on it

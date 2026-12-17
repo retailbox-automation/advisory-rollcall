@@ -1,0 +1,13 @@
+Redwood Studio - weekly sync (2026-11-08)
+Attending: Dana, Tom (H&P), Theo (client)
+
+Notes:
+- n8n is on 2.47.2 as of last week
+- n8n has a public webhook URL
+- they asked about Budibase but we went with n8n
+- Client asked for a small change to the contact form, approx 1 hr work
+
+Actions:
+- Dana to send November invoice reminder (acct still waiting)
+- Tom to check backups w/ client next wk
+- Theo to confirm access for the next change window (tbd)

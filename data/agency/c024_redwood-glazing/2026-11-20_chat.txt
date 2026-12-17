@@ -1,0 +1,4 @@
+# H&P internal chat export - 2026-11-20 - Redwood Glazing
+[15:20] Tom: upgraded n8n to 2.44.1 on Friday
+[15:22] Dana: only Dana logs in to n8n
+[15:27] Tom: ok thanks, will do

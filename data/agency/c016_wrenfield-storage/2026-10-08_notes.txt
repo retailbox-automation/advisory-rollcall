@@ -1,0 +1,12 @@
+Wrenfield Storage - weekly sync (2026-10-08)
+Attending: Dana, Priya (H&P), Marta (client)
+
+Notes:
+- did the n8n upgrade a while back, didn't note the version
+- n8n has a public webhook URL
+- Luis thinks the old scedule is still in the shared sheet, pls check
+
+Actions:
+- Dana to send October invoice reminder (acct still waiting)
+- Priya to check backups w/ client next wk
+- Marta to confirm access for the next change window (tbd)

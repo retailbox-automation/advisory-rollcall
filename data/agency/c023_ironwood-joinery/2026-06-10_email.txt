@@ -1,0 +1,18 @@
+From: Tom <tom@harbor-pine.test>
+To: Fay <fay@ironwood-joinery.test>
+Date: 2026-06-10
+Subject: Re: automation check-in
+
+Hi Fay,
+
+2.x-ish, not sure of the patch
+
+Flowise came up in the call but we're not using it
+
+Best,
+Tom
+Harbor & Pine Automation
++1 (555) 010-7646
+
+> On 2026-06-01, Fay wrote:
+> Could we move the Friday sync to Thursday?

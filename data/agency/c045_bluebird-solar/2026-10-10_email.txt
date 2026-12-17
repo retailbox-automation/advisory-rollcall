@@ -1,0 +1,18 @@
+From: Dana <dana@harbor-pine.test>
+To: Ravi <ravi@bluebird-solar.test>
+Date: 2026-10-10
+Subject: Re: your automations
+
+Hi Ravi,
+
+running Directus 12.4.0 now
+
+6 people edit Directus workflows
+
+Best,
+Dana
+Harbor & Pine Automation
++1 (555) 010-9705
+
+> On 2026-10-03, Ravi wrote:
+> Could we move the Friday sync to Thursday?

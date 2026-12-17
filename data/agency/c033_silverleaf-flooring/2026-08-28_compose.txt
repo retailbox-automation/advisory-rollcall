@@ -1,0 +1,15 @@
+# Silverleaf Flooring - infra snapshot (2026-08-28)
+# n8n is on their DigitalOcean droplet
+services:
+  n8n:
+    image: n8nio/n8n:2.38.1
+    restart: unless-stopped
+    ports:
+      - "5678:5678"
+    environment:
+      - N8N_HOST=n8n.silverleaf-flooring.test
+    volumes:
+      - n8n_data:/home/node/.n8n
+
+volumes:
+  n8n_data:

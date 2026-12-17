@@ -1,0 +1,11 @@
+Ashgrove Music School - weekly sync (2026-08-20)
+Attending: Luis, Ana (H&P), Ravi (client)
+
+Notes:
+- they're on Directus Cloud now
+- Client asked for a small change to the contact form, approx 1 hr work
+
+Actions:
+- Luis to send August invoice reminder (acct still waiting)
+- Ana to check backups w/ client next wk
+- Ravi to confirm access for the next change window (tbd)

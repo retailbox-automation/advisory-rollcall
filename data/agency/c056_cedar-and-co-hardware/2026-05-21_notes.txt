@@ -1,0 +1,12 @@
+Cedar & Co Hardware - weekly sync (2026-05-21)
+Attending: Tom, Dana (H&P), Dev (client)
+
+Notes:
+- running Langflow 1.12.0 now
+- Langflow has a public webhook URL
+- Client asked for a small change to the contact form, approx 1 hr work
+
+Actions:
+- Tom to send May invoice reminder (acct still waiting)
+- Dana to check backups w/ client next wk
+- Dev to confirm access for the next change window (tbd)

@@ -1,0 +1,13 @@
+Wrenfield Signworks - weekly sync (2026-11-11)
+Attending: Luis, Ana (H&P), Bea (client)
+
+Notes:
+- upgraded Budibase to 4.5.0 on Friday
+- upgraded n8n to 2.50.9 on Monday
+- Budibase sits behind their VPN, not public
+- Tom will look at the backup job b4 Friday, tbd on exact time
+
+Actions:
+- Luis to send November invoice reminder (acct still waiting)
+- Ana to check backups w/ client next wk
+- Bea to confirm access for the next change window (tbd)

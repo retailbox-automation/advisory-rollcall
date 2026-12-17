@@ -1,0 +1,11 @@
+Clearview Print Shop - weekly sync (2026-09-05)
+Attending: Dana, Ana (H&P), Lena (client)
+
+Notes:
+- only Dana logs in to n8n
+- btw the weekly report has a typo in the header, low priority
+
+Actions:
+- Dana to send September invoice reminder (acct still waiting)
+- Ana to check backups w/ client next wk
+- Lena to confirm access for the next change window (tbd)

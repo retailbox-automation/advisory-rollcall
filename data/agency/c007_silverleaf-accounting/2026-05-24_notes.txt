@@ -1,0 +1,13 @@
+Silverleaf Accounting - weekly sync (2026-05-24)
+Attending: Priya, Tom (H&P), Hana (client)
+
+Notes:
+- Budibase is on 4.2.0 as of last week
+- still on some 1.x build
+- only Luis logs in to n8n
+- btw the weekly report has a typo in the header, low priority
+
+Actions:
+- Priya to send May invoice reminder (acct still waiting)
+- Tom to check backups w/ client next wk
+- Hana to confirm access for the next change window (tbd)
