@@ -7,48 +7,130 @@
   <link rel="stylesheet" href="/static/app.css">
 </head>
 <body>
-  <header class="topbar">
-    <div class="brand">
-      <h1>Rollcall</h1>
-      <span class="sample-note">sample data — fictional agency</span>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <span class="logo ico" data-icon="check-square" data-size="30"></span>
+        <span class="wordmark">Rollcall</span>
+        <span class="vdiv" aria-hidden="true"></span>
+        <span class="agency">Harbor &amp; Pine Automation<span class="ico chev" data-icon="chevron-down" data-size="15"></span></span>
+        <span class="pill pill-grey">sample data</span>
+        <span class="pill pill-grey" id="replay-pill" hidden>replay of a recorded run</span>
+        <span class="sr-only">sample data — fictional agency</span>
+      </div>
+      <div class="stats">
+        <span class="stat"><span class="ico" data-icon="clock" data-size="18"></span><span><span id="elapsed">00:00</span> elapsed</span></span>
+        <span class="stat"><span class="ico" data-icon="stack" data-size="18"></span><span><span id="calls">0</span> model calls</span></span>
+        <span class="stat"><span class="ico" data-icon="coin" data-size="18"></span><span id="cost">$0.00</span></span>
+        <span class="models" id="models">—</span>
+        <button id="run-btn" class="btn-primary" type="button">
+          <span class="ico btn-ico" data-icon="play" data-size="16"></span>
+          <span id="run-label">Run roll call</span>
+        </button>
+      </div>
+    </header>
+
+    <div class="main">
+      <aside class="rail" aria-label="Advisories and source notes">
+        <div class="rail-scroll">
+          <div class="section-head">
+            <span class="ico" data-icon="shield" data-size="22"></span>
+            <h2>Advisories</h2>
+          </div>
+          <div class="adv-select-wrap">
+            <button class="selector" id="adv-selector" type="button" aria-haspopup="listbox" aria-expanded="false">
+              <span class="selector-label" id="adv-selector-label">No advisories yet</span>
+              <span class="ico" data-icon="chevron-down" data-size="17"></span>
+            </button>
+            <div class="adv-dropdown" id="adv-dropdown" role="listbox" hidden></div>
+          </div>
+          <ul class="adv-list" id="adv-list"></ul>
+          <button class="more-link" id="adv-more" type="button" hidden></button>
+        </div>
+        <div class="rail-bottom">
+          <div class="section-head small">
+            <span class="ico" data-icon="folder" data-size="19"></span>
+            <h3>Source notes</h3>
+          </div>
+          <ul class="notes-list" id="notes-list"></ul>
+          <button class="btn-outline full" id="view-notes" type="button">View all notes</button>
+        </div>
+      </aside>
+
+      <main class="center" aria-label="Client register">
+        <div class="center-head">
+          <div class="title-wrap">
+            <h1>Client register</h1>
+            <span class="pill pill-grey" id="client-count">0 clients</span>
+          </div>
+          <div class="head-actions">
+            <div class="search">
+              <span class="ico search-ico" data-icon="search" data-size="17"></span>
+              <input id="search" type="text" placeholder="Search clients /" autocomplete="off" spellcheck="false" aria-label="Search clients">
+            </div>
+            <div class="filter-wrap">
+              <button class="btn-outline" id="filter-btn" type="button">
+                <span class="ico" data-icon="filter" data-size="16"></span>
+                <span id="filter-label">Filter</span>
+              </button>
+              <div class="filter-menu" id="filter-menu" hidden></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="counters" id="counters">
+          <div class="counter">
+            <div class="counter-label">Affected</div>
+            <div class="counter-num c-red" id="cnt-AFFECTED">0</div>
+          </div>
+          <div class="counter">
+            <div class="counter-label">Check version</div>
+            <div class="counter-num c-amber" id="cnt-CHECK_VERSION">0</div>
+          </div>
+          <div class="counter">
+            <div class="counter-label">Clear</div>
+            <div class="counter-num c-green" id="cnt-NOT_AFFECTED">0</div>
+          </div>
+          <div class="counter">
+            <div class="counter-label">Vendor managed</div>
+            <div class="counter-num c-grey" id="cnt-VENDOR_MANAGED">0</div>
+          </div>
+        </div>
+
+        <div class="table-head">
+          <div class="th th-client">Client <span class="sort-ico">⇅</span></div>
+          <div class="th">Product &amp; version</div>
+          <div class="th">Hosting</div>
+          <div class="th">Users</div>
+          <div class="th">Status</div>
+        </div>
+
+        <div class="table-scroll" id="table-scroll">
+          <div id="table-body"></div>
+        </div>
+      </main>
+
+      <aside class="detail" aria-label="Client details">
+        <div class="detail-inner" id="detail-inner"></div>
+      </aside>
     </div>
-    <div class="controls">
-      <button id="run-btn" type="button">Run roll call</button>
-      <span class="stat"><span class="label">Elapsed</span> <span id="elapsed">0.0s</span></span>
-      <span class="stat"><span class="label">Calls</span> <span id="calls">0</span></span>
-      <span class="stat"><span class="label">Cost</span> <span id="cost">$0.0000</span></span>
-      <span class="stat"><span class="label">Models</span> <span id="models">—</span></span>
-      <span class="stat"><span class="label">Status</span> <span id="status">idle</span></span>
+  </div>
+
+  <div class="tooltip" id="tooltip" hidden></div>
+  <div class="toasts" id="toasts" aria-live="polite"></div>
+  <div class="modal-backdrop" id="modal" hidden>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <div class="modal-head">
+        <h3 id="modal-title">Source notes</h3>
+        <button class="icon-btn" id="modal-close" type="button" aria-label="Close">
+          <span class="ico" data-icon="x" data-size="18"></span>
+        </button>
+      </div>
+      <div class="modal-body" id="modal-body"></div>
     </div>
-  </header>
+  </div>
 
-  <main class="layout">
-    <section class="panel" id="facts-panel">
-      <h2>Stack registry</h2>
-      <ul id="facts" class="list"></ul>
-    </section>
-
-    <section class="panel" id="advisories-panel">
-      <h2>Advisories</h2>
-      <ul id="advisories" class="list"></ul>
-    </section>
-
-    <section class="panel wide" id="verdicts-panel">
-      <h2>Verdicts</h2>
-      <div id="verdicts" class="columns"></div>
-    </section>
-
-    <section class="panel" id="emails-panel">
-      <h2>Email drafts</h2>
-      <div id="emails" class="emails"></div>
-    </section>
-
-    <section class="panel" id="errors-panel">
-      <h2>Errors</h2>
-      <ul id="errors" class="list errors"></ul>
-    </section>
-  </main>
-
+  <script src="/static/icons.js"></script>
   <script src="/static/app.js"></script>
 </body>
 </html>
