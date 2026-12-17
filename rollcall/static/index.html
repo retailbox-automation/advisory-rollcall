@@ -32,7 +32,7 @@
     </header>
 
     <div class="main">
-      <aside class="rail" aria-label="Advisories and source notes">
+      <aside class="rail" id="rail" aria-label="Advisories and source notes">
         <div class="rail-scroll">
           <div class="section-head">
             <span class="ico" data-icon="shield" data-size="22"></span>
@@ -61,6 +61,7 @@
       <main class="center" aria-label="Client register">
         <div class="center-head">
           <div class="title-wrap">
+            <button class="btn-outline small rail-toggle" id="rail-toggle" type="button" aria-controls="rail" aria-expanded="false">Advisories</button>
             <h1>Client register</h1>
             <span class="pill pill-grey" id="client-count">0 clients</span>
           </div>

@@ -1375,20 +1375,31 @@ button, input { font-family: inherit; }
   .section-head h2 { font-size: 22px; }
 }
 
+/* Advisories toggle only appears when the rail is hidden (<= 1300px). */
+.rail-toggle { display: none; }
+
 @media (max-width: 1500px) {
   /* Users column collapses into the Hosting sub-line. */
   .table-head .th:nth-child(4),
   .row .c-users { display: none; }
   /* The served-model chip lives only in the right pane on narrow screens. */
   .row .model-chip { display: none; }
-  /* Explicit columns: Client 220, Product 190, Status 150, Hosting takes the rest (>= 200). */
+  /* Left rail narrows; the right pane never shrinks below 420px. */
+  .rail { width: 260px; flex: 0 0 260px; }
+  .detail { width: 420px; flex: 0 0 420px; min-width: 420px; }
+  /* Explicit columns: Client 200, Product 170, Status 140, Hosting takes the rest (>= 160). */
   .table-head,
   .row {
-    grid-template-columns: 220px 190px minmax(200px, 1fr) 150px;
+    grid-template-columns: 200px 170px minmax(160px, 1fr) 140px;
     column-gap: 8px;
   }
-  /* At 1440 the table needs 790px of row content; a 300px rail leaves 300px for the right pane (Hosting = 206px). */
-  .detail { width: 300px; flex-basis: 300px; }
+  .row .cell { overflow: hidden; }
+  /* Right-pane title wraps between words only. */
+  .detail-name {
+    word-break: normal;
+    overflow-wrap: normal;
+    hyphens: none;
+  }
   /* Right-pane fact values stay on one line; full text is in the title attribute. */
   .fact-value {
     white-space: nowrap;
@@ -1422,6 +1433,25 @@ button, input { font-family: inherit; }
   .counters { flex-wrap: nowrap; }
   .counter { padding: 0 14px; }
   .counter-label { overflow: hidden; text-overflow: ellipsis; }
+}
+
+@media (max-width: 1300px) {
+  /* Hide the left rail; the right pane keeps 400px of content (plus its 1px border). */
+  .rail { display: none; }
+  .detail { width: 401px; flex: 0 0 401px; min-width: 401px; }
+  .rail-toggle { display: inline-flex; position: relative; z-index: 61; }
+  /* The toggle opens the rail as an overlay drawer. */
+  .rail.open {
+    display: flex;
+    position: fixed;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    width: 300px;
+    flex: 0 0 300px;
+    z-index: 60;
+    box-shadow: 0 0 24px rgba(28, 27, 25, 0.18);
+  }
 }
 
 @media (max-height: 920px) {
