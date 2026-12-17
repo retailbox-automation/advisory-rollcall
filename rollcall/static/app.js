@@ -871,7 +871,7 @@
     const servedModel = fact && fact.served_model ? shortModel(fact.served_model) : "";
     const nameNode = h(
       "div",
-      { class: "client-name" + (hasRealName(cid) ? "" : " client-id-name") },
+      { class: "client-name" + (hasRealName(cid) ? "" : " client-id-name"), title: name },
       name
     );
     const clientText = h("div", { class: "client-text" }, nameNode, servedModel ? h("span", { class: "model-chip" }, servedModel) : null);
@@ -931,7 +931,15 @@
 
     // Column 3: hosting + exploitability
     const host = main ? (main.host_label || HOSTING_LABEL[main.hosting] || "Unknown") : "—";
-    const col3 = h("div", { class: "cell c-host" }, h("div", { class: "host-line" }, host));
+    const users = usersFromExposure(fact && fact.exposure);
+    // The user count also lives here as a muted suffix so the Users column can hide on narrow screens.
+    const hostLineKids = [h("span", { class: "host-name", title: host }, host)];
+    if (users) hostLineKids.push(h("span", { class: "host-users", title: users }, users));
+    const col3 = h(
+      "div",
+      { class: "cell c-host" },
+      h("div", { class: "host-line", title: host }, hostLineKids)
+    );
     if (status === "AFFECTED" && main) {
       if (state.provisional[cid]) {
         col3.appendChild(h("div", { class: "row-sub exp-line" }, "reading advisories…"));
@@ -954,7 +962,6 @@
     row.appendChild(col3);
 
     // Column 4: users
-    const users = usersFromExposure(fact && fact.exposure);
     row.appendChild(h("div", { class: "cell c-users" }, users || "—"));
 
     // Column 5: status stamp
