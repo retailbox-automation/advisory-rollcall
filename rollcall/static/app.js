@@ -118,8 +118,10 @@
       lastSeq: -1,
       advisories: [],
       conditions: {},
+      clientNames: {},
       factsByClient: {},
       rollups: {},
+      provisional: {},
       verdictsByClient: {},
       emails: {},
       probes: {},
@@ -285,6 +287,7 @@
   }
 
   function clientName(cid) {
+    if (state.clientNames[cid]) return state.clientNames[cid];
     const r = state.rollups[cid];
     if (r && r.client_name) return r.client_name;
     const any = (state.factsByClient[cid] || {});
@@ -294,6 +297,7 @@
   }
 
   function hasRealName(cid) {
+    if (state.clientNames[cid]) return true;
     const r = state.rollups[cid];
     return !!(r && r.client_name);
   }
@@ -589,7 +593,7 @@
 
   function setReplay(on) {
     state.replayed = !!on;
-    el.replayPill.hidden = !on;
+    if (el.replayPill) el.replayPill.hidden = !on;
   }
 
   function updateRunButton() {
@@ -929,18 +933,22 @@
     const host = main ? (main.host_label || HOSTING_LABEL[main.hosting] || "Unknown") : "—";
     const col3 = h("div", { class: "cell c-host" }, h("div", { class: "host-line" }, host));
     if (status === "AFFECTED" && main) {
-      const info = exploitInfo(cid, main.product);
-      if (info) {
-        const full = info.fullReason || info.reason || "";
-        const title = info.level + (full ? " · " + full : "");
-        col3.appendChild(
-          h(
-            "div",
-            { class: "row-sub exp-line", title: title },
-            h("span", { class: "exp-level exp-" + info.level }, info.level),
-            info.reason ? " · " + info.reason : ""
-          )
-        );
+      if (state.provisional[cid]) {
+        col3.appendChild(h("div", { class: "row-sub exp-line" }, "reading advisories…"));
+      } else {
+        const info = exploitInfo(cid, main.product);
+        if (info) {
+          const full = info.fullReason || info.reason || "";
+          const title = info.level + (full ? " · " + full : "");
+          col3.appendChild(
+            h(
+              "div",
+              { class: "row-sub exp-line", title: title },
+              h("span", { class: "exp-level exp-" + info.level }, info.level),
+              info.reason ? " · " + info.reason : ""
+            )
+          );
+        }
       }
     }
     row.appendChild(col3);
@@ -1217,6 +1225,10 @@
   function renderRisk(cid, status, main) {
     const wrap = h("div", { class: "risk" });
     if (status === "AFFECTED" && main) {
+      if (state.provisional[cid]) {
+        wrap.appendChild(h("div", { class: "detail-muted" }, "Reading advisories…"));
+        return wrap;
+      }
       const info = exploitInfo(cid, main.product) || { level: main.exploitability || "UNKNOWN", fullReason: "" };
       wrap.appendChild(
         h(
@@ -1720,6 +1732,14 @@
     if (ev.replayed === true) setReplay(true);
 
     switch (ev.type) {
+      case "agency": {
+        if (Array.isArray(ev.clients)) {
+          for (const c of ev.clients) {
+            if (c && c.client_id && c.name) state.clientNames[c.client_id] = c.name;
+          }
+        }
+        break;
+      }
       case "advisories": {
         if (Array.isArray(ev.advisories)) {
           state.advisories = ev.advisories.map(function (a) {
@@ -1760,6 +1780,7 @@
           state.flipAt[cid] = performance.now() + 900;
         }
         state.rollups[cid] = r;
+        state.provisional[cid] = ev.provisional === true;
         if (!state.knownClients.has(cid)) {
           state.knownClients.add(cid);
           state.clientOrder.push(cid);
@@ -1851,6 +1872,11 @@
     if (!snap || typeof snap !== "object") return;
     if (snap.mode === "replay") setReplay(true);
 
+    if (Array.isArray(snap.clients)) {
+      for (const c of snap.clients) {
+        if (c && c.client_id && c.name) state.clientNames[c.client_id] = c.name;
+      }
+    }
     if (Array.isArray(snap.advisories)) {
       state.advisories = snap.advisories.map(function (a) {
         return {

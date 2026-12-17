@@ -34,8 +34,9 @@ def test_index_contains_replay_script_before_app(built_site: Path) -> None:
     assert replay_at != -1
     assert app_at != -1
     assert replay_at < app_at
-    assert "Static replay of a recorded live run (Dec 17, 2026)" in html
-    assert "no backend, no key" in html
+    assert "Replay of a recorded live run · Dec 17, 2026 · no backend, no key" in html
+    assert "replay of a recorded run" not in html
+    assert 'id="replay-pill"' not in html
 
 
 def test_index_has_no_absolute_static_references(built_site: Path) -> None:
@@ -61,9 +62,10 @@ def test_static_replay_js_has_valid_syntax(built_site: Path) -> None:
     node = shutil.which("node")
     if node is None:
         pytest.skip("node is not available")
-    script = built_site / "static-replay.js"
-    result = subprocess.run([node, "--check", str(script)], capture_output=True, text=True)
-    assert result.returncode == 0, result.stderr
+    for name in ("static-replay.js", "app.js"):
+        script = built_site / name
+        result = subprocess.run([node, "--check", str(script)], capture_output=True, text=True)
+        assert result.returncode == 0, f"{name}: {result.stderr}"
 
 
 HARNESS = r"""
@@ -141,3 +143,51 @@ def test_static_replay_js_replays_recording(built_site: Path) -> None:
     assert snap["calls"]["count"] == 123
     assert data["missing"] == 404
     assert data["closed"] == 2
+
+
+PAGE_SPEED_HARNESS = r"""
+import fs from "node:fs";
+import vm from "node:vm";
+const [scriptPath, recordingPath] = process.argv.slice(2);
+const rec = fs.readFileSync(recordingPath, "utf8");
+const ctx = {
+  performance, setTimeout, clearTimeout, URLSearchParams, MessageEvent, Response, JSON, Math, Promise,
+  location: { search: "?speed=0" },
+  fetch: async () => new Response(rec, { status: 200 }),
+  EventSource: class { constructor() { throw new Error("original EventSource should not be used"); } },
+};
+ctx.window = ctx;
+vm.createContext(ctx);
+vm.runInContext(fs.readFileSync(scriptPath, "utf8"), ctx);
+const started = await (await ctx.fetch("/api/runs", { method: "POST" })).json();
+const es = new ctx.EventSource("/api/runs/" + started.run_id + "/events");
+let count = 0;
+es.onmessage = () => { count += 1; };
+await new Promise((resolve) => setTimeout(resolve, 150));
+console.log(JSON.stringify({ count }));
+es.close();
+"""
+
+
+def test_static_replay_js_speed_zero_from_page_url(built_site: Path) -> None:
+    node = shutil.which("node")
+    if node is None:
+        pytest.skip("node is not available")
+    harness = built_site.parent / "speed-harness.mjs"
+    harness.write_text(PAGE_SPEED_HARNESS, encoding="utf-8")
+    result = subprocess.run(
+        [
+            node,
+            str(harness),
+            str(built_site / "static-replay.js"),
+            str(built_site / "replay" / "demo-run.jsonl"),
+        ],
+        capture_output=True,
+        text=True,
+        timeout=30,
+    )
+    assert result.returncode == 0, result.stderr
+    import json
+
+    data = json.loads(result.stdout)
+    assert data["count"] == 780

@@ -13,6 +13,7 @@ Usage: ``python scripts/build_site.py [--out site]``
 from __future__ import annotations
 
 import argparse
+import re
 import shutil
 import sys
 from pathlib import Path
@@ -25,15 +26,19 @@ DEFAULT_OUT = ROOT / "site"
 REPLAY_SCRIPT_TAG = '<script src="static-replay.js"></script>'
 NOTE_HTML = (
     '<span class="pill pill-grey" id="static-replay-note">'
-    "Static replay of a recorded live run (Dec 17, 2026) — no backend, no key"
+    "Replay of a recorded live run · Dec 17, 2026 · no backend, no key"
     "</span>"
 )
+REPLAY_PILL_RE = re.compile(r'[ \t]*<span[^>]*id="replay-pill"[^>]*>.*?</span>[ \t]*\n?')
 
 
 def rewrite_index_html(html: str) -> str:
     """Make index.html work from a static site root."""
     # (a) /static/foo -> foo (relative to site root)
     html = html.replace("/static/", "")
+
+    # The static build has its own note; hide the generic "replay of a recorded run" pill.
+    html = REPLAY_PILL_RE.sub("", html)
 
     # (b) load the replay shim before app.js
     app_tag = '<script src="app.js"></script>'

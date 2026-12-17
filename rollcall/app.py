@@ -123,6 +123,7 @@ class RunState:
         self.recording_path: Path | None = None
 
         # Accumulated state for GET /api/runs/{run_id}.
+        self.clients: list[dict] = []
         self.facts: list[dict] = []
         self.advisories: list[dict] = []
         self.conditions: list[dict] = []
@@ -163,7 +164,10 @@ class RunState:
 
     def _accumulate(self, ev: dict) -> None:
         kind = ev.get("type")
-        if kind == "advisories":
+        if kind == "agency":
+            if isinstance(ev.get("clients"), list):
+                self.clients = [c for c in ev["clients"] if isinstance(c, dict)]
+        elif kind == "advisories":
             if isinstance(ev.get("advisories"), list):
                 self.advisories = [_advisory_summary(a) for a in ev["advisories"]]
         elif kind == "fact":
@@ -215,6 +219,7 @@ class RunState:
             "mode": self.mode,
             "status": self.status,
             "elapsed_s": round(time.monotonic() - self.started_mono, 3),
+            "clients": self.clients,
             "facts": self.facts,
             "advisories": self.advisories,
             "conditions": self.conditions,

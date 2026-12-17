@@ -305,6 +305,20 @@ async def run(cfg: RunConfig, emit: Emit) -> RunSummary:
         except Exception as exc:
             clients = []
             await emit_error("agency", str(exc))
+        await _emit(
+            emit,
+            {
+                "type": "agency",
+                "clients": [
+                    {
+                        "client_id": client.client_id,
+                        "name": client.name,
+                        "docs": [doc.doc_id for doc in client.docs],
+                    }
+                    for client in clients
+                ],
+            },
+        )
 
         # 2. Fetch advisories.
         feed: FeedResult = get_advisories(
@@ -370,6 +384,25 @@ async def run(cfg: RunConfig, emit: Emit) -> RunSummary:
                         "fact": fact.model_dump(mode="json"),
                     },
                 )
+            # Provisional rollup: status is already final (it does not depend on conditions),
+            # only exploitability may change once the advisory conditions are read.
+            provisional_verdicts: list[Verdict] = []
+            for fact in client_facts:
+                if not fact.verified:
+                    continue
+                for advisory in adv_by_product.get(fact.product, []):
+                    provisional_verdicts.append(decide(fact, advisory, None))
+            for client_rollup in rollup(
+                provisional_verdicts, client_facts, [client], advisories=advisories
+            ):
+                await _emit(
+                    emit,
+                    {
+                        "type": "rollup",
+                        "client": client_rollup.model_dump(mode="json"),
+                        "provisional": True,
+                    },
+                )
             return client_facts
 
         extracted = await asyncio.gather(*(extract_one(client) for client in clients))
@@ -432,11 +465,15 @@ async def run(cfg: RunConfig, emit: Emit) -> RunSummary:
                 verdicts.append(verdict)
                 await record_verdict(verdict)
 
-        # Per-client rollups after the first verdict pass.
+        # Per-client final rollups after the first verdict pass.
         for client_rollup in rollup(verdicts, facts, clients, advisories=advisories):
             await _emit(
                 emit,
-                {"type": "rollup", "client": client_rollup.model_dump(mode="json")},
+                {
+                    "type": "rollup",
+                    "client": client_rollup.model_dump(mode="json"),
+                    "provisional": False,
+                },
             )
 
         # 6. Probe CHECK_VERSION rows whose host is on the allow-list (once per host).
@@ -525,7 +562,11 @@ async def run(cfg: RunConfig, emit: Emit) -> RunSummary:
             ):
                 await _emit(
                     emit,
-                    {"type": "rollup", "client": client_rollup.model_dump(mode="json")},
+                    {
+                        "type": "rollup",
+                        "client": client_rollup.model_dump(mode="json"),
+                        "provisional": False,
+                    },
                 )
 
         # 7. Emails for clients with at least one AFFECTED or CHECK_VERSION verdict.

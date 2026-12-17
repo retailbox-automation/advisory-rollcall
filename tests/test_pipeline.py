@@ -272,8 +272,9 @@ async def test_pipeline_end_to_end(tmp_path):
 
     types = [event["type"] for event in events]
 
-    # --- event order: advisories < facts < conditions < verdicts < probe < emails < done ---
-    assert types[0] == "advisories"
+    # --- event order: agency < advisories < facts < conditions < verdicts < probe < emails < done ---
+    assert types[0] == "agency"
+    assert types[1] == "advisories"
     assert types[-1] == "done"
     assert types.index("advisories") < types.index("fact")
     assert max(i for i, t in enumerate(types) if t == "fact") < types.index("condition")
@@ -282,8 +283,19 @@ async def test_pipeline_end_to_end(tmp_path):
     assert max(i for i, t in enumerate(types) if t == "verdict") < types.index("email")
     assert max(i for i, t in enumerate(types) if t == "email") < types.index("done")
 
+    # --- agency event: ids, names and doc ids before advisories ---
+    agency_event = events[0]
+    assert [c["client_id"] for c in agency_event["clients"]] == ["c101", "c102", "c103"]
+    assert [c["name"] for c in agency_event["clients"]] == [
+        "Alder Bakery",
+        "Birch Studio",
+        "Cedar Works",
+    ]
+    assert agency_event["clients"][0]["docs"] == ["2026-11-03_email.txt"]
+    assert agency_event["clients"][1]["docs"] == ["2026-11-05_notes.txt"]
+
     # --- advisories event ---
-    advisories_event = events[0]
+    advisories_event = events[1]
     assert advisories_event["count"] == 3  # two n8n + one flowise
     assert advisories_event["stale"] is False
     assert advisories_event["source"]["n8n"] == "snapshot"
@@ -370,16 +382,33 @@ async def test_pipeline_end_to_end(tmp_path):
     assert summary.wall_seconds >= 0
     assert summary.run_id == "run-test-1"
 
-    # --- rollups: every client after verdicts, probed client again after the probe ---
+    # --- rollups: provisional per client during extraction, then finals, then probed client again ---
     rollup_events = [e for e in events if e["type"] == "rollup"]
-    assert len(rollup_events) == 4
-    first_rollup_index = types.index("rollup")
+    provisional = [e for e in rollup_events if e.get("provisional") is True]
+    finals = [e for e in rollup_events if e.get("provisional") is False]
+    assert all(e.get("provisional") in (True, False) for e in rollup_events)
+    # c101 and c102 extracted successfully; c103 failed so it gets no provisional rollup.
+    assert sorted(e["client"]["client_id"] for e in provisional) == ["c101", "c102"]
+    assert len(finals) == 4
+    assert len(rollup_events) == 6
+    last_provisional = max(i for i, e in enumerate(events) if e["type"] == "rollup" and e.get("provisional") is True)
+    first_final = min(i for i, e in enumerate(events) if e["type"] == "rollup" and e.get("provisional") is False)
+    assert last_provisional < first_final
+    # Provisional rollups arrive as soon as extraction finishes, before conditions are read.
+    assert last_provisional < types.index("condition")
+    first_rollup_index = first_final
     assert max(i for i, t in enumerate(types) if t == "verdict" and i < types.index("probe")) < first_rollup_index
     assert first_rollup_index < types.index("probe")
     assert max(i for i, t in enumerate(types) if t == "verdict") < max(
         i for i, t in enumerate(types) if t == "rollup"
     ) < types.index("email")
-    assert sorted(e["client"]["client_id"] for e in rollup_events[:3]) == ["c101", "c102", "c103"]
+    assert sorted(e["client"]["client_id"] for e in finals[:3]) == ["c101", "c102", "c103"]
+    # Provisional c101: status is already final (AFFECTED) but exploitability waits for conditions.
+    c101_provisional = next(
+        e["client"] for e in provisional if e["client"]["client_id"] == "c101"
+    )
+    assert c101_provisional["status"] == "AFFECTED"
+    assert c101_provisional["products"][0]["exploitability"] == "UNKNOWN"
     c102_rollup = [e["client"] for e in rollup_events if e["client"]["client_id"] == "c102"][-1]
     assert c102_rollup["status"] == "AFFECTED"
     product = c102_rollup["products"][0]

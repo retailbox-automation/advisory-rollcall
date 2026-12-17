@@ -43,6 +43,12 @@ def write_agency(root):
 
 def sample_events() -> list[dict]:
     return [
+        {
+            "type": "agency",
+            "clients": [
+                {"client_id": "c101", "name": "Alder Bakery", "docs": ["2026-11-03_email.txt"]}
+            ],
+        },
         {"type": "advisories", "count": 1, "stale": False, "source": {"n8n": "snapshot"}, "errors": []},
         {
             "type": "fact",
@@ -205,6 +211,9 @@ def test_run_streams_events_and_state(monkeypatch, tmp_path):
     assert state["run_id"] == run_id
     assert state["mode"] == "live"
     assert state["status"] == "done"
+    assert state["clients"] == [
+        {"client_id": "c101", "name": "Alder Bakery", "docs": ["2026-11-03_email.txt"]}
+    ]
     assert len(state["facts"]) == 1
     assert state["facts"][0]["served_model"] == "fake-model"
     assert state["conditions"][0]["ghsa_id"] == "GHSA-aaaa-bbbb-cccc"
@@ -294,7 +303,8 @@ def test_live_fake_run_writes_recording(monkeypatch, tmp_path):
     run_id = info["run_id"]
     events = parse_sse(client.get(f"/api/runs/{run_id}/events").text)
     types = [e["type"] for e in events]
-    assert types[0] == "advisories"
+    assert types[0] == "agency"
+    assert types[1] == "advisories"
     assert types[-1] == "done"
 
     recorded = tmp_path / "runs" / f"{run_id}.jsonl"
@@ -309,7 +319,11 @@ def test_live_fake_run_writes_recording(monkeypatch, tmp_path):
     assert state["calls"]["count"] >= 1
     assert state["calls"]["models"] == {"fake": state["calls"]["count"]}
     # Advisories from the snapshot are attached to the event and the state.
-    assert len(state["advisories"]) == len(events[0].get("advisories", []))
+    assert state["clients"] == [
+        {"client_id": "c101", "name": "Alder Bakery", "docs": ["2026-11-03_email.txt"]}
+    ]
+    advisories_event = next(e for e in events if e["type"] == "advisories")
+    assert len(state["advisories"]) == len(advisories_event.get("advisories", []))
     assert state["advisories"]
     first_advisory = state["advisories"][0]
     assert set(first_advisory) >= {"id", "product", "severity", "published", "summary"}

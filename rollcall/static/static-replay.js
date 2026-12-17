@@ -31,6 +31,7 @@
       status: "running",
       startedWall: performance.now(),
       elapsed: 0,
+      clients: [],
       facts: [],
       advisories: [],
       conditions: [],
@@ -57,7 +58,9 @@
   function accumulate(ev) {
     if (!run) return;
     const kind = ev.type;
-    if (kind === "advisories") {
+    if (kind === "agency") {
+      if (Array.isArray(ev.clients)) run.clients = ev.clients.slice();
+    } else if (kind === "advisories") {
       if (Array.isArray(ev.advisories)) run.advisories = ev.advisories.map(advisorySummary);
     } else if (kind === "fact") {
       if (ev.fact && typeof ev.fact === "object") run.facts.push(ev.fact);
@@ -115,6 +118,7 @@
       mode: run.mode,
       status: run.status,
       elapsed_s: Math.round(elapsed * 1000) / 1000,
+      clients: run.clients,
       facts: run.facts,
       advisories: run.advisories,
       conditions: run.conditions,
@@ -196,13 +200,19 @@
 
   function parseSpeed(url) {
     const raw = typeof url === "string" ? url : (url && url.url ? url.url : String(url));
+    let value = null;
     const q = raw.indexOf("?");
-    if (q === -1) return 1;
-    let query = raw.slice(q + 1);
-    const hash = query.indexOf("#");
-    if (hash !== -1) query = query.slice(0, hash);
-    const params = new URLSearchParams(query);
-    const value = params.get("speed");
+    if (q !== -1) {
+      let query = raw.slice(q + 1);
+      const hash = query.indexOf("#");
+      if (hash !== -1) query = query.slice(0, hash);
+      value = new URLSearchParams(query).get("speed");
+    }
+    // Fall back to the page URL so ?speed=0 on index.html also replays instantly.
+    if ((value === null || value === "") && typeof window !== "undefined" &&
+        window.location && typeof window.location.search === "string") {
+      value = new URLSearchParams(window.location.search).get("speed");
+    }
     if (value === null || value === "") return 1;
     const speed = Number(value);
     if (!isFinite(speed) || speed < 0) return 1;
