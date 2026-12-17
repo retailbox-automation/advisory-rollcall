@@ -1,9 +1,0 @@
-HARBOR & PINE AUTOMATION
-Invoice #4735 – 2026-03-18
-Bill to: Bluebird Solar
-Terms: Net 14
-
-Support retainer – Directus (their own VPS) ... $45.00
-Automation changes – 4 hrs ... $300.00
-
-Total due: $345.00

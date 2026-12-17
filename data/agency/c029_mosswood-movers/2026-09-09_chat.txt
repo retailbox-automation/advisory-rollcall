@@ -1,4 +1,0 @@
-# H&P internal chat export - 2026-09-09 - Mosswood Movers
-[10:34] Luis: n8n runs on our Hetzner box (box-02)
-[10:41] Dana: n8n has a public webhook URL
-[10:47] Luis: client ok with that?

@@ -1,0 +1,19 @@
+Foxglove Solar - account notes (2026-11-16)
+Attending: Ana, Luis (H&P), Cody (client)
+
+Notes:
+- They want the Friday check-in shifted to 9:30 because of the school run.
+- Acct team is still chasing the invoice for the previous quarter.
+- Pls recieve the updated scedule, I seperate d the notes into two files.
+- n8n is set up on n8n-a.harborpine.test with daily snapshots.
+- Client has a new office manager starting on Monday, needs an intro call.
+- The n8n webhook URL is public — the lead form needs it that way.
+- We updated n8n a while back but didn't write down which build.
+- Form spam is mostly crypto junk, easy enough to filter.
+- The sync to the client's Google Sheet is back up, will watch it for a few days.
+- Because the n8n owner setup was never finished, the setup wizard is still open to anyone.
+
+Actions:
+- Luis to follow up on the broken Google Sheet sync
+- Cody to share the updated office hours for the holiday period
+- Luis to add the client's new starter to the handover notes

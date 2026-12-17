@@ -1,0 +1,5 @@
+# H&P internal chat export - 2026-12-04 - Tidewater Coffee
+[12:42] Luis: anyone got the csv from them?
+[12:48] Tom: not yet, asked again
+[12:51] Luis: chasing them again tomorrow
+[12:54] Tom: NocoDB is firewalled to the office network and only reachable over their VPN.

@@ -1,0 +1,14 @@
+Clearview Print Shop - catch-up (2026-08-08)
+Attending: Priya, Ana (H&P), Lena (client)
+
+Notes:
+- Reminder sent about the overdue invoice from last month.
+- n8n is hosted by the vendor on n8n Cloud — upgrades are out of our hands.
+- They want the reminder emails to go out an hour later.
+- They're seeing junk enquiries through the website form every morning.
+- Client's new hire shadowed the team today, seems to pick things up fast.
+- n8n is reachable from the internet; the public webhook URL is in the site's scripts.
+
+Actions:
+- Priya to chase the overdue invoice and confirm the payment date
+- Priya to look at the form spam settings before Friday

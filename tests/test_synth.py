@@ -11,7 +11,7 @@ import pytest
 
 from rollcall.advisories import load_snapshot
 from rollcall.catalog import PRODUCTS
-from rollcall.synth import DEMO_HOSTS, generate
+from rollcall.synth import DEMO_HOSTS, PHRASE_BANKS, generate
 from rollcall.versions import check, parse_version
 
 REPO = Path(__file__).resolve().parents[1]
@@ -290,3 +290,111 @@ def test_special_demo_clients(agency):
     fact60 = gt["c060"]["facts"][0]
     assert fact60["exposure"]["user_count"] == 4
     assert "4 people edit" in _client_text(dirs["c060"])
+
+
+# --- natural, unambiguous documents -----------------------------------------
+
+
+def _sentences(text: str) -> list[str]:
+    return [s.strip() for s in re.split(r"\n+|(?<=[.!?])\s+", text) if s.strip()]
+
+
+def _aliases(product_key: str) -> set[str]:
+    product = PRODUCTS[product_key]
+    return {product_key.lower(), product.name.lower(), *(a.lower() for a in product.aliases)}
+
+
+def test_every_fact_sentence_names_its_product_and_version(agency):
+    out, _summary, gt = agency
+    dirs = _client_dirs(out)
+    for cid, entry in sorted(gt.items()):
+        sentences = _sentences(_client_text(dirs[cid]))
+        for fact in entry["facts"]:
+            aliases = _aliases(fact["product"])
+            version = fact["version"]
+            matching = [
+                s for s in sentences
+                if any(a in s.lower() for a in aliases)
+                and (version is None or version in s)
+            ]
+            assert matching, (
+                f"{cid} {fact['product']} version={version}: no sentence names the product"
+                + (" and its version" if version else "")
+            )
+
+
+def test_every_fact_hosting_and_exposure_sentence_names_its_product(agency):
+    out, _summary, gt = agency
+    dirs = _client_dirs(out)
+    for cid, entry in sorted(gt.items()):
+        sentences = _sentences(_client_text(dirs[cid]))
+        for fact in entry["facts"]:
+            aliases = _aliases(fact["product"])
+            labelled = [s for s in sentences if any(a in s.lower() for a in aliases)]
+
+            def has(predicate) -> bool:
+                return any(predicate(s.lower()) for s in labelled)
+
+            assert has(lambda s: (fact["host_label"] or "").lower() in s), (
+                f"{cid} {fact['product']}: host label {fact['host_label']} not in a product sentence"
+            )
+            exp = fact["exposure"]
+            if exp["owner_setup_pending"]:
+                assert has(lambda s: "owner setup" in s), f"{cid} {fact['product']}: owner setup ambiguous"
+            if exp["internet_exposed"] is True:
+                assert has(lambda s: "public" in s or "internet" in s), (
+                    f"{cid} {fact['product']}: public exposure ambiguous"
+                )
+            elif exp["internet_exposed"] is False:
+                assert has(lambda s: "vpn" in s), f"{cid} {fact['product']}: VPN exposure ambiguous"
+            if exp["user_count"] == 1:
+                assert has(lambda s: "logs in" in s), f"{cid} {fact['product']}: one-user exposure ambiguous"
+            elif isinstance(exp["user_count"], int) and exp["user_count"] > 1:
+                needle = f"{exp['user_count']} people edit"
+                assert has(lambda s: needle in s), f"{cid} {fact['product']}: multi-user exposure ambiguous"
+
+
+def test_no_bare_short_product_template_lines(agency):
+    out, _summary, _gt = agency
+    dirs = _client_dirs(out)
+    all_aliases = sorted({a for key in PRODUCTS for a in _aliases(key)})
+    for cid, cdir in sorted(dirs.items()):
+        for doc in _client_docs(cdir):
+            if "_compose." in doc.name:
+                continue  # compose syntax (image:, env vars) is not prose
+            for raw in doc.read_text(encoding="utf-8").splitlines():
+                line = re.sub(r"^\s*[-*>]\s*", "", raw)
+                line = re.sub(r"^\[\d{2}:\d{2}\]\s*\w+:\s*", "", line).strip()
+                low = line.lower()
+                if not any(alias in low for alias in all_aliases):
+                    continue
+                words = re.findall(r"\b\w+\b", line)
+                assert len(words) >= 6, (
+                    f"{cid}/{doc.name}: bare robotic product line ({len(words)} words): {raw!r}"
+                )
+
+
+def test_phrase_banks_are_varied_and_name_the_product():
+    required = [
+        "version", "docker_tag", "approximate", "implied",
+        "hosting_ours", "hosting_client", "hosting_vendor_cloud",
+        "exposure_one_user", "exposure_multi_user", "exposure_public",
+        "exposure_vpn", "exposure_owner_setup", "decoy",
+    ]
+    for bank in required:
+        templates = PHRASE_BANKS[bank]
+        assert len(set(templates)) >= 8, f"{bank} has only {len(set(templates))} phrasings"
+        for template in templates:
+            assert "{disp}" in template or "{decoy}" in template, (
+                f"{bank} template does not name its product: {template!r}"
+            )
+
+
+def test_some_docs_are_pure_noise(agency):
+    out, _summary, _gt = agency
+    pure = 0
+    for _cid, cdir in _client_dirs(out).items():
+        for doc in _client_docs(cdir):
+            if not _mentioned_products(doc.read_text(encoding="utf-8")):
+                pure += 1
+    assert pure >= 5, f"only {pure} pure-noise documents"

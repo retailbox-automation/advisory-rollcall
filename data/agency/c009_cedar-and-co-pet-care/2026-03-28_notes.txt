@@ -1,0 +1,15 @@
+Cedar & Co Pet Care - weekly sync (2026-03-28)
+Attending: Priya, Ana (H&P), Gus (client)
+
+Notes:
+- On the Friday call Gus confirmed that only Ana logs in to n8n.
+- They asked for a copy of the handover document in plain language.
+- Sent a second reminder for the outstanding balance, due by Friday.
+- Originally the client was still running n8n 2.30.0.
+- Someone changed the shared mailbox password, need the new one from the client.
+- New hire on their side will be handling the daily admin, asked for a walkthrough.
+- They chose to run Langflow on their Synology NAS rather than move it to our boxes.
+
+Actions:
+- Ana to add the client's new starter to the handover notes
+- Ana to check backups with the client next week

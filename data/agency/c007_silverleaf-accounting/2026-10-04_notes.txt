@@ -1,0 +1,20 @@
+Silverleaf Accounting - catch-up (2026-10-04)
+Attending: Ana, Priya (H&P), Hana (client)
+
+Notes:
+- Client says the printer is offline again, not really our problem.
+- The weekly report pushes to a sheet that keeps hitting the row limit.
+- n8n has a public webhook URL that the contact form posts to.
+- Budibase has been on 4.2.0 since the Monday maintenance window and the quote-request workflow stopped timing out.
+- Client wants the old contacts moved over by CSV rather than retyped.
+- Sent a second reminder for the outstanding balance, due by Friday.
+- They dropped a CSV in the shared drive, still waiting on the column mapping.
+- n8n is somewhere around 2.4 I think and the upgrade is still on the backlog.
+- They keep editing the sheet while the sync runs, which causes duplicates.
+- The dashboard is showing last month's numbers, probably a cached view.
+- n8n lives on their Mac mini in the office; Hana gave us the admin login.
+
+Actions:
+- Priya to add the client's new starter to the handover notes
+- Priya to check backups with the client next week
+- Ana to chase the overdue invoice and confirm the payment date

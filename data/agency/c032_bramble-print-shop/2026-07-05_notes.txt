@@ -1,0 +1,14 @@
+Bramble Print Shop - account notes (2026-07-05)
+Attending: Ana, Luis (H&P), Lena (client)
+
+Notes:
+- They dropped a CSV in the shared drive, still waiting on the column mapping.
+- We can only reach n8n through the client's VPN, so it isn't exposed publicly.
+- Client asked if we can add their logo to the report header.
+- Did the product list CSV import and the categories didn't match up.
+- n8n is set up on our Hetzner box (box-02) with daily snapshots.
+- The CSV import failed on row 42 because of a stray quote.
+
+Actions:
+- Luis to add the client's new starter to the handover notes
+- Ana to send the July invoice reminder (acct still waiting)

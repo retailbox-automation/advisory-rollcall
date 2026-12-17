@@ -1,0 +1,9 @@
+# H&P internal chat export - 2026-03-14 - Redwood Studio
+[15:25] Priya: client ok with that?
+[15:30] Dana: When we first audited the stack, n8n was on 2.41.3.
+[15:37] Luis: invoice still unpaid btw
+[15:40] Priya: They keep n8n open to the internet so the website can trigger workflows.
+[15:42] Dana: holiday hours start next week right?
+[15:45] Luis: You'll find n8n on our Hetzner box under our maintenance retainer.
+[15:51] Dana: form spam is back, adding captcha
+[15:55] Luis: not yet, asked again

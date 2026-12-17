@@ -1,5 +1,0 @@
-# H&P internal chat export - 2026-10-03 - Harborview Wellness
-[15:40] Ana: Budibase is hosted on our Hetzner box
-[15:46] Tom: 4 people edit Budibase workflows
-[15:53] Ana: Budibase sits behind their VPN, not public
-[15:59] Tom: ok thanks, will do

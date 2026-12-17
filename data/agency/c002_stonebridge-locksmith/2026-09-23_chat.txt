@@ -1,0 +1,11 @@
+# H&P internal chat export - 2026-09-23 - Stonebridge Locksmith
+[10:00] Dana: For now only Priya logs in to n8n; the rest of the team gets the emailed summary.
+[10:03] Tom: Quick check: Flowise is running v3.1.0 and the stock alerts are back on schedule.
+[10:09] Dana: not yet, asked again
+[10:11] Tom: form spam is back, adding captcha
+[10:13] Dana: works for me
+[10:19] Tom: We host Flowise on our Zeabur project alongside a couple of other client stacks.
+[10:22] Dana: their sheet sync broke again lol
+[10:24] Tom: n8n runs on our Hetzner box and we handle the backups and restarts.
+[10:27] Dana: Because the n8n owner setup was never finished, the setup wizard is still open to anyone.
+[10:32] Tom: Anyone on the internet can hit the n8n webhook URL, which is how the client wants it.

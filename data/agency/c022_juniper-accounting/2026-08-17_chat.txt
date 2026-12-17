@@ -1,0 +1,7 @@
+# H&P internal chat export - 2026-08-17 - Juniper Accounting
+[14:23] Tom: sounds good, i'll update the sheet
+[14:30] Ana: n8n is firewalled to the office network and only reachable over their VPN.
+[14:35] Tom: yep, on it
+[14:41] Ana: invoice still unpaid btw
+[14:44] Tom: They host n8n on their own VPS; we only have a login for the admin panel.
+[14:50] Ana: form spam is back, adding captcha

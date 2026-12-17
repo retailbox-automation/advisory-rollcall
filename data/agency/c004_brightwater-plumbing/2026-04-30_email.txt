@@ -1,0 +1,20 @@
+From: Tom <tom@harbor-pine.test>
+To: Dev <dev@brightwater-plumbing.test>
+Date: 2026-04-30
+Subject: Re: monthly maintenance
+
+Hi Dev,
+
+Hope things are going well on your side. Contact form is getting a lot of spam again, maybe add a captcha. We should tidy up the old test records before the next review.
+
+For now only Priya logs in to Directus; the rest of the team gets the emailed summary. From outside you can't see n8n at all; it's behind their VPN.
+
+Rescheduled the monthly review to the Wednesday after the bank holiday. Did the product list CSV import and the categories didn't match up.
+
+Best,
+Tom
+Harbor & Pine Automation
++1 (555) 010-8573
+
+> On 2026-04-24, Dev wrote:
+> We have a new starter on Monday, can she get a login?

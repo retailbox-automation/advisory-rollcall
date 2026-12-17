@@ -1,0 +1,36 @@
+# Summit Upholstery - infra snapshot (2026-05-27)
+# Ports are bound to localhost and fronted by the reverse proxy
+# Backups run nightly at 02:00 from the host cron job
+# We host Flowise on our Hetzner box alongside a couple of other client stacks
+# Flowise is on 3.1.1 in this stack; the volume below holds the workflows
+services:
+  flowise:
+    image: flowiseai/flowise:3.1.1
+    restart: unless-stopped
+    ports:
+      - "3000:3000"
+    environment:
+      - PORT=3000
+      - TZ=Europe/Berlin
+      - LOG_LEVEL=info
+    volumes:
+      - flowise_data:/root/.flowise
+  proxy:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    environment:
+      - DOMAIN=summit-upholstery.test
+    volumes:
+      - proxy_data:/etc/caddy
+  cache:
+    image: redis:7-alpine
+    restart: unless-stopped
+    environment:
+      - TZ=Europe/Berlin
+    volumes:
+      - cache_data:/data
+
+volumes:
+  flowise_data:
+  proxy_data:
+  cache_data:

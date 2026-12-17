@@ -1,0 +1,17 @@
+Harborview Wellness - account notes (2026-12-15)
+Attending: Luis, Priya (H&P), Hugo (client)
+
+Notes:
+- New office hours from next month: 8:30 to 5, closed for lunch 12 to 1.
+- The weekly report has a typo in the header, low priority.
+- Still waiting on the supplier CSV, they keep changing the column order.
+- Tom will check the backup job b4 Friday, exact time tbd.
+- Hugo mentioned 4 people edit Budibase workflows and asked for one more seat.
+- Budibase runs on our Hetzner box and we handle the backups and restarts.
+- Client says the printer is offline again, not really our problem.
+- There's no public URL for Budibase — it's behind their VPN.
+
+Actions:
+- Priya to follow up on the broken Google Sheet sync
+- Priya to add the client's new starter to the handover notes
+- Luis to chase the overdue invoice and confirm the payment date

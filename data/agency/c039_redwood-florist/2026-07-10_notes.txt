@@ -1,0 +1,12 @@
+Redwood Florist - catch-up (2026-07-10)
+Attending: Priya, Luis (H&P), Kit (client)
+
+Notes:
+- The weekly report pushes to a sheet that keeps hitting the row limit.
+- We keep Flowise on our Hetzner box (box-01) and patch it during the monthly window.
+- Client asked why the sheet was missing a week of rows, looks like a failed sync.
+
+Actions:
+- Kit to share the updated office hours for the holiday period
+- Luis to follow up on the broken Google Sheet sync
+- Luis to add the client's new starter to the handover notes

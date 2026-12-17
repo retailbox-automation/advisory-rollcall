@@ -1,0 +1,6 @@
+# H&P internal chat export - 2026-05-13 - Amber Lane Bakery
+[10:00] Tom: client ok with that?
+[10:05] Dana: did the backup run last night?
+[10:10] Tom: invoice still unpaid btw
+[10:15] Dana: Flowise runs on our Hetzner box and we handle the backups and restarts.
+[10:17] Tom: holiday hours start next week right?

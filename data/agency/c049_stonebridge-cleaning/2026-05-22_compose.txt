@@ -1,0 +1,30 @@
+# Stonebridge Cleaning - infra snapshot (2026-05-22)
+# The NocoDB stack is hosted on their Synology NAS, not by us
+# Last deploy set NocoDB to 2026.10.1 and restarted the container
+# Client asked for a weekly restart on Sunday mornings
+# Backups run nightly at 02:00 from the host cron job
+services:
+  nocodb:
+    image: nocodb/nocodb:2026.10.1
+    restart: unless-stopped
+    ports:
+      - "8080:8080"
+    environment:
+      - NC_PORT=8080
+      - TZ=Europe/Berlin
+      - NC_AUTH_JWT_SECRET=${NC_AUTH_JWT_SECRET}
+    volumes:
+      - nocodb_data:/usr/app/data
+  db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      - POSTGRES_DB=app
+      - POSTGRES_USER=app
+      - POSTGRES_PASSWORD=${DB_PASSWORD}
+    volumes:
+      - db_data:/var/lib/postgresql/data
+
+volumes:
+  nocodb_data:
+  db_data:

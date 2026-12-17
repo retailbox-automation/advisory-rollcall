@@ -1,0 +1,11 @@
+Quarry Hill Hardware - weekly sync (2026-06-25)
+Attending: Ana, Priya (H&P), Kit (client)
+
+Notes:
+- Client has a new office manager starting on Monday, needs an intro call.
+- They host Directus on their DigitalOcean droplet; we only have a login for the admin panel.
+- Ana flagged that the separate staging login is still active, clean it up.
+
+Actions:
+- Ana to chase the overdue invoice and confirm the payment date
+- Priya to follow up on the broken Google Sheet sync

@@ -1,0 +1,6 @@
+# H&P internal chat export - 2026-03-09 - Foxglove Signworks
+[09:03] Priya: From outside you can't see Langflow at all; it's behind their VPN.
+[09:07] Tom: works for me
+[09:09] Priya: client ok with that?
+[09:15] Luis: form spam is back, adding captcha
+[09:22] Tom: The client keeps Langflow on their DigitalOcean droplet and handles the operating system updates.

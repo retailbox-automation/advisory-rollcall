@@ -1,0 +1,6 @@
+# H&P internal chat export - 2026-10-23 - Saffron Surveying
+[11:39] Dana: These days only Dana logs in to NocoDB, so there's little to clean up on the user side.
+[11:46] Priya: did the backup run last night?
+[11:48] Dana: can we push the call to thurs?
+[11:55] Priya: After the Friday incident Ana bumped NocoDB to 2026.09.1 and the invoice flow came back straight away.
+[11:58] Dana: invoice still unpaid btw

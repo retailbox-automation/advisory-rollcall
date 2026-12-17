@@ -1,0 +1,9 @@
+HARBOR & PINE AUTOMATION
+Invoice #8604 – 2026-06-29
+Bill to: Maple Street Brewing
+Terms: Net 14
+
+Report header fix and resend ... $45.00
+Managed hosting for Langflow on our Hetzner box (box-02) (monthly) ... $30.00
+
+Total due: $75.00

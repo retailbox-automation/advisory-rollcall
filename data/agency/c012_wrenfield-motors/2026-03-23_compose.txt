@@ -1,0 +1,30 @@
+# Wrenfield Motors - infra snapshot (2026-03-23)
+# See the runbook in the shared drive for restore steps
+# Everything for n8n sits on our Hetzner box (box-01), so we can restart it remotely
+# Keep n8n at 3.6.1 until the webhook retry issue is closed
+# Backups run nightly at 02:00 from the host cron job
+services:
+  n8n:
+    image: n8nio/n8n:3.6.1
+    restart: unless-stopped
+    ports:
+      - "5678:5678"
+    environment:
+      - N8N_HOST=n8n.wrenfield-motors.test
+      - GENERIC_TIMEZONE=Europe/Berlin
+      - N8N_ENCRYPTION_KEY=${N8N_ENCRYPTION_KEY}
+    volumes:
+      - n8n_data:/home/node/.n8n
+  db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      - POSTGRES_DB=app
+      - POSTGRES_USER=app
+      - POSTGRES_PASSWORD=${DB_PASSWORD}
+    volumes:
+      - db_data:/var/lib/postgresql/data
+
+volumes:
+  n8n_data:
+  db_data:

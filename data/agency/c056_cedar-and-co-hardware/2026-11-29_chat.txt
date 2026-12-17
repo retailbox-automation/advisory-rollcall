@@ -1,0 +1,6 @@
+# H&P internal chat export - 2026-11-29 - Cedar & Co Hardware
+[15:09] Tom: sounds good, i'll update the sheet
+[15:16] Luis: typo in the weekly report header, fixing
+[15:19] Dana: Yes, Langflow is publicly exposed — the order form posts to its webhook URL.
+[15:26] Luis: Langflow is on 1.12.0 now — the weekly digest is going out at 7am again.
+[15:29] Dana: cool, ping me when it's done

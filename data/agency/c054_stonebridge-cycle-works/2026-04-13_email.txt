@@ -1,0 +1,18 @@
+From: Dana <dana@harbor-pine.test>
+To: Owen <owen@stonebridge-cycle-works.test>
+Date: 2026-04-13
+Subject: Re: invoice and next steps
+
+Hi Owen,
+
+Just checking in after the call on Tuesday. Booked the next review call for the first week of the month, invite sent.
+
+Late fee waived again, but we should tighten the payment terms. They're seeing junk enquiries through the website form every morning.
+
+Best,
+Dana
+Harbor & Pine Automation
++1 (555) 010-4228
+
+> On 2026-04-06, Owen wrote:
+> Can you check the workflow that pushes invoices to the sheet? It stopped again.

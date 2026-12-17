@@ -1,6 +1,0 @@
-# H&P internal chat export - 2026-11-18 - Clearview Music School
-[10:09] Ana: should be on the latest Langflow build
-[10:13] Dana: 4 people edit Langflow workflows
-[10:20] Ana: n8n is hosted on our Hetzner box (box-02)
-[10:27] Dana: migrated off Zapier onto n8n
-[10:31] Ana: yep, on it

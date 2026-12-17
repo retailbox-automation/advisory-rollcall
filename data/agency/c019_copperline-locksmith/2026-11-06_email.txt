@@ -1,0 +1,20 @@
+From: Tom <tom@harbor-pine.test>
+To: Jo <jo@copperline-locksmith.test>
+Date: 2026-11-06
+Subject: Re: automation check-in
+
+Hi Jo,
+
+Quick update from us this week. Reminder sent about the overdue invoice from last month. They dropped a CSV in the shared drive, still waiting on the column mapping. The dashboard is showing last month's numbers, probably a cached view.
+
+n8n is on v2.30.0 now — the quote-request workflow stopped timing out. Everything for n8n sits on our Zeabur project, so we can restart it remotely. The n8n instance is reachable from the internet on a public webhook URL.
+
+Still getting form spam from a few repeat IPs, will add a rate limit. Client asked why the sheet was missing a week of rows, looks like a failed sync. The CSV import failed on row 42 because of a stray quote.
+
+Best,
+Tom
+Harbor & Pine Automation
++1 (555) 010-1476
+
+> On 2026-10-31, Jo wrote:
+> Thanks - also, the report didn't arrive this morning.

@@ -1,0 +1,20 @@
+From: Ana <ana@harbor-pine.test>
+To: Sam <sam@quarry-hill-painting.test>
+Date: 2026-08-05
+Subject: Re: Friday catch-up
+
+Hi Sam,
+
+Hope the team is settling in after the busy week. Acct team is still chasing the invoice for the previous quarter.
+
+Flowise is on their own VPS and we connect to it through the client's network.
+
+Client mentioned a new starter joining the ops team in the new year. Client asked for a small tweak to the contact form, about an hour of work.
+
+Best,
+Ana
+Harbor & Pine Automation
++1 (555) 010-9871
+
+> On 2026-08-01, Sam wrote:
+> Could we move the Friday sync to Thursday?

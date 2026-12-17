@@ -1,4 +1,0 @@
-# H&P internal chat export - 2026-08-11 - Larkspur Auto Repair
-[14:48] Luis: n8n stayed on 2.38.0 after the Friday restart
-[14:55] Priya: n8n has a public webhook URL
-[14:58] Luis: cool, ping me when it's done

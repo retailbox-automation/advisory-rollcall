@@ -1,3 +1,0 @@
-# H&P internal chat export - 2026-04-07 - Saffron Paving
-[15:09] Luis: Directus has a public webhook URL
-[15:11] Priya: yep, on it

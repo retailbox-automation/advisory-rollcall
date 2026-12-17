@@ -1,0 +1,12 @@
+HARBOR & PINE AUTOMATION
+Invoice #9456 – 2026-06-03
+Bill to: Ironwood Joinery
+Terms: Net 14
+
+Report header fix and resend ... $45.00
+Backup check and runbook update ... $60.00
+Support retainer for n8n on their Synology NAS (monthly) ... $60.00
+Sheet sync fix and testing ... $75.00
+Monthly monitoring and health checks ... $35.00
+
+Total due: $275.00

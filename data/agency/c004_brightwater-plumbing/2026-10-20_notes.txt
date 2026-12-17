@@ -1,0 +1,19 @@
+Brightwater Plumbing - client call notes (2026-10-20)
+Attending: Dana, Ana (H&P), Dev (client)
+
+Notes:
+- Client sent a CSV import from their old system, about 800 rows.
+- Directus has been on 12.6.1 since the Tuesday maintenance window and the contact form stopped throwing errors.
+- They said the invoice is with their bookkeeper and will be paid this week.
+- We never finished the n8n owner setup after the install and forgot about it.
+- They're on holiday from the 22nd to the 29th, so keep deploys out of that week.
+- Client asked for a short call before their busy season starts.
+- Client has a new office manager starting on Monday, needs an intro call.
+- Backup job ran fine over the weekend, logs look clean.
+- n8n is 2.x-ish, not sure of the patch — Ana didn't want to touch it before the busy season.
+- You'll find n8n on our Hetzner box under our maintenance retainer.
+
+Actions:
+- Dana to book the next review call for the week after
+- Dev to share the updated office hours for the holiday period
+- Dev to confirm access for the next change window

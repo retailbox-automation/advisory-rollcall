@@ -1,0 +1,11 @@
+HARBOR & PINE AUTOMATION
+Invoice #3641 – 2026-04-17
+Bill to: Wrenfield Hardware
+Terms: Net 14
+
+Managed hosting for n8n on our Hetzner box (box-02) (monthly) ... $40.00
+Report header fix and resend ... $45.00
+Automation changes and workflow tweaks ... $75.00
+Monthly monitoring and health checks ... $35.00
+
+Total due: $195.00

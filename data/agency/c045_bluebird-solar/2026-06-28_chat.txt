@@ -1,0 +1,5 @@
+# H&P internal chat export - 2026-06-28 - Bluebird Solar
+[09:45] Tom: cool, ping me when it's done
+[09:52] Ana: not yet, asked again
+[09:59] Tom: Directus is on their own VPS and we connect to it through the client's network.
+[10:05] Ana: invoice still unpaid btw

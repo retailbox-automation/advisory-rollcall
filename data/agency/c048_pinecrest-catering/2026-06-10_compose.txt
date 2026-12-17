@@ -1,0 +1,28 @@
+# Pinecrest Catering - infra snapshot (2026-06-10)
+# NocoDB image is fixed at 2026.10.2 for now; the client signs off on upgrades
+# Ports are bound to localhost and fronted by the reverse proxy
+# Backups run nightly at 02:00 from the host cron job
+# NocoDB is hosted by the vendor on NocoDB Cloud — upgrades are out of our hands
+services:
+  nocodb:
+    image: nocodb/nocodb:2026.10.2
+    restart: unless-stopped
+    ports:
+      - "8080:8080"
+    environment:
+      - NC_PORT=8080
+      - TZ=Europe/Berlin
+      - NC_AUTH_JWT_SECRET=${NC_AUTH_JWT_SECRET}
+    volumes:
+      - nocodb_data:/usr/app/data
+  proxy:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    environment:
+      - DOMAIN=pinecrest-catering.test
+    volumes:
+      - proxy_data:/etc/caddy
+
+volumes:
+  nocodb_data:
+  proxy_data:

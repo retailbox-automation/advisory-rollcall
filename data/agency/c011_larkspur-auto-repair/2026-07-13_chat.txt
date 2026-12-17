@@ -1,0 +1,5 @@
+# H&P internal chat export - 2026-07-13 - Larkspur Auto Repair
+[13:03] Tom: At the moment only Ana logs in to n8n, so access is easy to manage.
+[13:07] Luis: typo in the weekly report header, fixing
+[13:13] Tom: anyone got the csv from them?
+[13:16] Luis: their sheet sync broke again lol

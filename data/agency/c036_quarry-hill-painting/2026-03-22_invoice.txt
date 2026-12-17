@@ -1,0 +1,10 @@
+HARBOR & PINE AUTOMATION
+Invoice #4163 – 2026-03-22
+Bill to: Quarry Hill Painting
+Terms: Net 14
+
+Support retainer for Flowise on their own VPS (monthly) ... $45.00
+Backup check and runbook update ... $60.00
+CSV import cleanup and column mapping ... $90.00
+
+Total due: $195.00

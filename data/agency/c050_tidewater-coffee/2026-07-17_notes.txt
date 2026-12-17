@@ -1,0 +1,11 @@
+Tidewater Coffee - client call notes (2026-07-17)
+Attending: Ana, Tom (H&P), Hugo (client)
+
+Notes:
+- NocoDB runs on their DigitalOcean droplet and the client's IT contact keeps an eye on it.
+- Team is off on the 25th and 26th for the public holiday, support is email only.
+- The weekly report has a typo in the header, low priority.
+
+Actions:
+- Tom to follow up on the broken Google Sheet sync
+- Tom to check backups with the client next week

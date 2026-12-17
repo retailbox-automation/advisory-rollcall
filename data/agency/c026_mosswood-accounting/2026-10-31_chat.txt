@@ -1,5 +1,0 @@
-# H&P internal chat export - 2026-10-31 - Mosswood Accounting
-[12:29] Luis: n8n is on 2.50.2 as of last week
-[12:31] Priya: n8n has a public webhook URL
-[12:34] Luis: we looked at NocoDB last year, nothing live there
-[12:41] Priya: ok thanks, will do

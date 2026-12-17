@@ -1,0 +1,20 @@
+From: Ana <ana@harbor-pine.test>
+To: Lena <lena@mosswood-accounting.test>
+Date: 2026-04-20
+Subject: Re: invoice and next steps
+
+Hi Lena,
+
+Just checking in after the call on Wednesday. Their new office coordinator starts on the 1st, wants a short tour of the tools. Ana flagged that the separate staging login is still active, clean it up.
+
+We inherited n8n on 2.38.1 and left it alone for a while. They chose to run n8n on their Synology NAS rather than move it to our boxes.
+
+They're switching banks next month, so the payment details will change. Asked the client to resend the CSV with UTF-8 encoding.
+
+Best,
+Ana
+Harbor & Pine Automation
++1 (555) 010-9740
+
+> On 2026-04-11, Lena wrote:
+> The invoice came through fine, thanks. One question about the hosting line.

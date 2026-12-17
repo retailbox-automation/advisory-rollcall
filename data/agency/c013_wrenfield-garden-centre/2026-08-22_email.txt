@@ -1,0 +1,20 @@
+From: Ana <ana@harbor-pine.test>
+To: Owen <owen@wrenfield-garden-centre.test>
+Date: 2026-08-22
+Subject: Re: invoice and next steps
+
+Hi Owen,
+
+Just checking in after the call on Friday. They want the Friday check-in shifted to 9:30 because of the school run. Rescheduled the monthly review to the Wednesday after the bank holiday.
+
+At the start of the contract n8n was on 2.49.0 and we planned an upgrade. n8n runs on our Hetzner box and we handle the backups and restarts.
+
+Client asked why the sheet was missing a week of rows, looks like a failed sync. They dropped a CSV in the shared drive, still waiting on the column mapping.
+
+Best,
+Ana
+Harbor & Pine Automation
++1 (555) 010-3378
+
+> On 2026-08-16, Owen wrote:
+> Could we move the Friday sync to Thursday?

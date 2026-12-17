@@ -1,0 +1,20 @@
+From: Luis <luis@harbor-pine.test>
+To: Ravi <ravi@bluebird-solar.test>
+Date: 2026-08-24
+Subject: Re: this week's notes
+
+Hi Ravi,
+
+Thanks for the note earlier — sorry for the slow reply. Fixed the broken Google Sheet sync by mapping the new column name.
+
+6 people edit Directus workflows right now, across two teams.
+
+They're seeing junk enquiries through the website form every morning. They're switching banks next month, so the payment details will change.
+
+Best,
+Luis
+Harbor & Pine Automation
++1 (555) 010-6662
+
+> On 2026-08-16, Ravi wrote:
+> Please send the updated quote when you get a moment.

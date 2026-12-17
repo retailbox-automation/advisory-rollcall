@@ -1,0 +1,11 @@
+# H&P internal chat export - 2026-11-05 - Birchwood Upholstery
+[12:25] Tom: On the client side 3 people edit Directus workflows; we have one admin seat.
+[12:32] Dana: We never finished the n8n owner setup after the install and forgot about it.
+[12:37] Tom: Directus sits behind their VPN and is not reachable from the internet.
+[12:43] Dana: yep, all green
+[12:50] Tom: Everything for Directus sits on our Hetzner box (box-02), so we can restart it remotely.
+[12:56] Dana: Directus came across as one of the 11.x releases during the Friday check-in.
+[13:00] Tom: Still deciding on Langflow? No, it was parked and never deployed.
+[13:06] Dana: n8n has a public webhook URL and a valid certificate, so it's reachable from anywhere.
+[13:13] Tom: not yet, asked again
+[13:20] Dana: ok thanks, will do

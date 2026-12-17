@@ -1,0 +1,28 @@
+# Cedar & Co Pet Care - infra snapshot (2026-10-05)
+# See the runbook in the shared drive for restore steps
+# They chose to run Langflow on their Synology NAS rather than move it to our boxes
+# Ports are bound to localhost and fronted by the reverse proxy
+# Last deploy set Langflow to 1.10.3 and restarted the container
+services:
+  langflow:
+    image: langflowai/langflow:1.10.3
+    restart: unless-stopped
+    ports:
+      - "7860:7860"
+    environment:
+      - LANGFLOW_PORT=7860
+      - TZ=Europe/Berlin
+      - LANGFLOW_LOG_LEVEL=info
+    volumes:
+      - langflow_data:/app/data
+  cache:
+    image: redis:7-alpine
+    restart: unless-stopped
+    environment:
+      - TZ=Europe/Berlin
+    volumes:
+      - cache_data:/data
+
+volumes:
+  langflow_data:
+  cache_data:

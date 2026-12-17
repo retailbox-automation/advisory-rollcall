@@ -1,0 +1,20 @@
+From: Tom <tom@harbor-pine.test>
+To: Sam <sam@amber-lane-cleaning.test>
+Date: 2026-08-30
+Subject: Re: automation check-in
+
+Hi Sam,
+
+Hope the team is settling in after the busy week. Client mentioned a new starter joining the ops team in the new year. They're seeing junk enquiries through the website form every morning. Client asked for the invoice to be split across two cost centres. Small billing question from the client, Ana is handling it.
+
+Flowise got updated to 3.1.3 before the weekend and the quote-request workflow stopped timing out. Our side hosts Flowise on our Zeabur project and monitors it overnight. On the client side 2 people edit Flowise workflows; we have one admin seat. They keep Flowise behind their VPN, which is fine for now.
+
+Acct confirmed the payment cleared for last month's retainer. The shared drive is nearly full, client will clear out old exports. Half the CSV import rows have the wrong date format, fixing by hand. Someone changed the shared mailbox password, need the new one from the client.
+
+Best,
+Tom
+Harbor & Pine Automation
++1 (555) 010-1600
+
+> On 2026-08-22, Sam wrote:
+> Any news on the change we talked about?

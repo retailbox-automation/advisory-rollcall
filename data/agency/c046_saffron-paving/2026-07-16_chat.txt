@@ -1,0 +1,6 @@
+# H&P internal chat export - 2026-07-16 - Saffron Paving
+[13:04] Luis: typo in the weekly report header, fixing
+[13:08] Ana: Directus has a public webhook URL that the contact form posts to.
+[13:12] Luis: i'll take a look after lunch
+[13:17] Ana: yep, on it
+[13:22] Luis: cool, ping me when it's done

@@ -1,4 +1,0 @@
-# H&P internal chat export - 2026-11-16 - Tidewater Coffee
-[12:31] Tom: NocoDB runs on their DigitalOcean droplet
-[12:33] Luis: NocoDB sits behind their VPN, not public
-[12:40] Tom: client ok with that?

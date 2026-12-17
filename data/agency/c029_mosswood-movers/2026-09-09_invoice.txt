@@ -1,0 +1,10 @@
+HARBOR & PINE AUTOMATION
+Invoice #4578 – 2026-09-09
+Bill to: Mosswood Movers
+Terms: Net 14
+
+Managed hosting for n8n on our Hetzner box (box-02) (monthly) ... $40.00
+Automation changes and workflow tweaks ... $75.00
+Form spam filter setup and captcha ... $65.00
+
+Total due: $180.00

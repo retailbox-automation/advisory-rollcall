@@ -1,0 +1,12 @@
+Mosswood Tiling - weekly sync (2026-08-15)
+Attending: Tom, Priya (H&P), Dev (client)
+
+Notes:
+- The CSV import failed on row 42 because of a stray quote.
+- We turned on the form's built-in captcha to cut down the spam.
+- Fixed the broken Google Sheet sync by mapping the new column name.
+
+Actions:
+- Tom to send the August invoice reminder (acct still waiting)
+- Priya to check backups with the client next week
+- Dev to share the updated office hours for the holiday period

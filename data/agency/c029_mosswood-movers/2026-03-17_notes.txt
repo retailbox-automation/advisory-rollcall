@@ -1,0 +1,15 @@
+Mosswood Movers - client call notes (2026-03-17)
+Attending: Tom, Dana (H&P), Marta (client)
+
+Notes:
+- Their new office coordinator starts on the 1st, wants a short tour of the tools.
+- Yes, n8n is publicly exposed — the order form posts to its webhook URL.
+- The dashboard is showing last month's numbers, probably a cached view.
+- Fixed the broken Google Sheet sync by mapping the new column name.
+- You'll find n8n on our Hetzner box (box-02) under our maintenance retainer.
+- New starter at the client will need access to the shared inbox.
+
+Actions:
+- Tom to chase the overdue invoice and confirm the payment date
+- Dana to add the client's new starter to the handover notes
+- Marta to send over the new CSV export when it's ready

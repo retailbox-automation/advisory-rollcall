@@ -1,6 +1,0 @@
-# H&P internal chat export - 2026-04-27 - Cedar & Co Pet Care
-[13:24] Tom: checked n8n - it's on 2.30.0
-[13:26] Priya: Langflow is on their Synology NAS
-[13:28] Tom: n8n runs on their Synology NAS
-[13:30] Priya: n8n sits behind their VPN, not public
-[13:32] Tom: ok thanks, will do

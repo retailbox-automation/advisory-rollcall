@@ -1,0 +1,28 @@
+# Harborview Wellness - infra snapshot (2026-11-04)
+# We rolled Budibase back to 4.5.0 and left it there over the holidays
+# Client asked for a weekly restart on Sunday mornings
+# Backups run nightly at 02:00 from the host cron job
+# Budibase runs on our Hetzner box and we handle the backups and restarts
+services:
+  budibase:
+    image: budibase/budibase:4.5.0
+    restart: unless-stopped
+    ports:
+      - "10000:10000"
+    environment:
+      - PORT=10000
+      - TZ=Europe/Berlin
+      - LOG_LEVEL=info
+    volumes:
+      - budibase_data:/data
+  proxy:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    environment:
+      - DOMAIN=harborview-wellness.test
+    volumes:
+      - proxy_data:/etc/caddy
+
+volumes:
+  budibase_data:
+  proxy_data:

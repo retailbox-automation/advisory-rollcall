@@ -1,0 +1,6 @@
+# H&P internal chat export - 2026-12-04 - Mosswood Movers
+[09:31] Tom: We confirmed on the Monday call that n8n is on v2.42.0 — the contact form stopped throwing errors.
+[09:37] Dana: sounds good, i'll update the sheet
+[09:43] Tom: Marta mentioned 4 people edit n8n workflows and asked for one more seat.
+[09:49] Luis: ok thanks, will do
+[09:52] Dana: did the backup run last night?

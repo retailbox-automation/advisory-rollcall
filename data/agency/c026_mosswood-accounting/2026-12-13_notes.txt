@@ -1,0 +1,15 @@
+Mosswood Accounting - weekly sync (2026-12-13)
+Attending: Ana, Tom (H&P), Lena (client)
+
+Notes:
+- They're switching banks next month, so the payment details will change.
+- Quick check: n8n is running 2.50.2 and the nightly sync has run clean ever since.
+- NocoDB was on the wish list, but we never installed it.
+- CSV import ran fine after we stripped the duplicate headers.
+- Booked the next review call for the first week of the month, invite sent.
+- Acct team is still chasing the invoice for the previous quarter.
+
+Actions:
+- Lena to confirm access for the next change window
+- Tom to check backups with the client next week
+- Tom to add the client's new starter to the handover notes

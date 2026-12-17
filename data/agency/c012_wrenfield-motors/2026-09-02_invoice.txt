@@ -1,0 +1,12 @@
+HARBOR & PINE AUTOMATION
+Invoice #6118 – 2026-09-02
+Bill to: Wrenfield Motors
+Terms: Net 14
+
+Managed hosting for n8n on our Hetzner box (box-01) (monthly) ... $40.00
+Sheet sync fix and testing ... $75.00
+Backup check and runbook update ... $60.00
+Holiday cover planning call ... $40.00
+Report header fix and resend ... $45.00
+
+Total due: $260.00

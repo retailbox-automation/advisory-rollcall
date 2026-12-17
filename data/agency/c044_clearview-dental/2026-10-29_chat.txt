@@ -1,0 +1,6 @@
+# H&P internal chat export - 2026-10-29 - Clearview Dental
+[14:09] Luis: Directus has a public webhook URL and a valid certificate, so it's reachable from anywhere.
+[14:14] Ana: yes, office closed fri
+[14:20] Luis: The client keeps Directus on their Mac mini in the office and handles the operating system updates.
+[14:27] Ana: their sheet sync broke again lol
+[14:32] Luis: cool, ping me when it's done

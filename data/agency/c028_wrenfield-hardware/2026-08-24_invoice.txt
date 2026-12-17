@@ -1,9 +1,0 @@
-HARBOR & PINE AUTOMATION
-Invoice #7209 – 2026-08-24
-Bill to: Wrenfield Hardware
-Terms: Net 14
-
-Managed hosting – n8n (our Hetzner box (box-02)) ... $40.00
-Automation changes – 3 hrs ... $225.00
-
-Total due: $265.00

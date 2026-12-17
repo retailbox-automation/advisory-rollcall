@@ -1,0 +1,12 @@
+Larkspur Auto Repair - account notes (2026-04-26)
+Attending: Dana, Priya (H&P), Hana (client)
+
+Notes:
+- n8n was moved onto our Zeabur project when we rebuilt the stack.
+- Sent a second reminder for the outstanding balance, due by Friday.
+- The enquiry form sent 40 spam messages over the weekend.
+
+Actions:
+- Priya to follow up on the broken Google Sheet sync
+- Dana to book the next review call for the week after
+- Dana to send the April invoice reminder (acct still waiting)

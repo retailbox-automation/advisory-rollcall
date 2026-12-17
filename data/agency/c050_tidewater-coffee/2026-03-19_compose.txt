@@ -1,0 +1,38 @@
+# Tidewater Coffee - infra snapshot (2026-03-19)
+# Client asked for a weekly restart on Sunday mornings
+# See the runbook in the shared drive for restore steps
+# We rolled NocoDB back to 2026.10.0 and left it there over the holidays
+# NocoDB runs on their DigitalOcean droplet and the client's IT contact keeps an eye on it
+services:
+  nocodb:
+    image: nocodb/nocodb:2026.10.0
+    restart: unless-stopped
+    ports:
+      - "8080:8080"
+    environment:
+      - NC_PORT=8080
+      - TZ=Europe/Berlin
+      - NC_AUTH_JWT_SECRET=${NC_AUTH_JWT_SECRET}
+    volumes:
+      - nocodb_data:/usr/app/data
+  db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      - POSTGRES_DB=app
+      - POSTGRES_USER=app
+      - POSTGRES_PASSWORD=${DB_PASSWORD}
+    volumes:
+      - db_data:/var/lib/postgresql/data
+  cache:
+    image: redis:7-alpine
+    restart: unless-stopped
+    environment:
+      - TZ=Europe/Berlin
+    volumes:
+      - cache_data:/data
+
+volumes:
+  nocodb_data:
+  db_data:
+  cache_data:

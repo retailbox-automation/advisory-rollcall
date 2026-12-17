@@ -1,0 +1,20 @@
+From: Ana <ana@harbor-pine.test>
+To: Nora <nora@saffron-surveying.test>
+Date: 2026-07-11
+Subject: Re: monthly maintenance
+
+Hi Nora,
+
+Just checking in after the call on Tuesday. Did the product list CSV import and the categories didn't match up. Late fee waived again, but we should tighten the payment terms.
+
+The client keeps NocoDB on their own VPS and handles the operating system updates. They keep NocoDB open to the internet so the website can trigger workflows.
+
+Their new office coordinator starts on the 1st, wants a short tour of the tools. Tom will check the backup job b4 Friday, exact time tbd.
+
+Best,
+Ana
+Harbor & Pine Automation
++1 (555) 010-2638
+
+> On 2026-07-03, Nora wrote:
+> Can you check the workflow that pushes invoices to the sheet? It stopped again.

@@ -1,4 +1,0 @@
-# H&P internal chat export - 2026-05-30 - Summit Upholstery
-[15:24] Luis: 5 people edit Flowise workflows
-[15:31] Tom: Directus came up in the call but we're not using it
-[15:34] Luis: client ok with that?

@@ -1,0 +1,16 @@
+Redwood Studio - account notes (2026-09-20)
+Attending: Tom, Ana (H&P), Theo (client)
+
+Notes:
+- Asked them to confirm the change window for the server patching next week.
+- We demoed Budibase once; it's not in use and the client stuck with n8n.
+- During the Monday call Priya saw n8n on 2.47.2 and the quote-request workflow stopped timing out.
+- Half the CSV import rows have the wrong date format, fixing by hand.
+- They keep editing the sheet while the sync runs, which causes duplicates.
+- The shared drive is nearly full, client will clear out old exports.
+- The weekly report pushes to a sheet that keeps hitting the row limit.
+- The client told us that only Priya logs in to n8n.
+
+Actions:
+- Ana to add the client's new starter to the handover notes
+- Theo to send over the new CSV export when it's ready

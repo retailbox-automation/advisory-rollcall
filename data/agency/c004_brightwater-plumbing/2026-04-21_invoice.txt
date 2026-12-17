@@ -1,0 +1,10 @@
+HARBOR & PINE AUTOMATION
+Invoice #8823 – 2026-04-21
+Bill to: Brightwater Plumbing
+Terms: Net 14
+
+Managed hosting for Directus on our Hetzner box (box-02) (monthly) ... $30.00
+Holiday cover planning call ... $40.00
+Managed hosting for n8n on our Hetzner box (monthly) ... $40.00
+
+Total due: $110.00

@@ -1,0 +1,20 @@
+From: Priya <priya@harbor-pine.test>
+To: Nora <nora@foxglove-signworks.test>
+Date: 2026-07-09
+Subject: Re: your automations
+
+Hi Nora,
+
+Quick update from us this week. Late fee waived again, but we should tighten the payment terms. Client wants all invoices sent to the shared mailbox from now on.
+
+Langflow has been on v1.13.0 since the Friday maintenance window and the new starter can pick up purchase orders now. 3 people edit Langflow workflows right now, across two teams.
+
+Need to clean up the CSV export before importing the contact list. The enquiry form sent 40 spam messages over the weekend.
+
+Best,
+Priya
+Harbor & Pine Automation
++1 (555) 010-4872
+
+> On 2026-07-06, Nora wrote:
+> The contact form is sending us spam again, can you take a look?

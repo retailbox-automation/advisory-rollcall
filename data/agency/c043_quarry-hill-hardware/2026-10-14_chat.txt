@@ -1,0 +1,7 @@
+# H&P internal chat export - 2026-10-14 - Quarry Hill Hardware
+[13:03] Luis: i'll take a look after lunch
+[13:09] Dana: Directus is on v12.6.1 now — the nightly sync has run clean ever since.
+[13:14] Luis: There's a quote from the spring for Langflow, but they went with Directus instead.
+[13:18] Tom: new hire starts monday apparently
+[13:25] Dana: yep, on it
+[13:27] Tom: sounds good, i'll update the sheet

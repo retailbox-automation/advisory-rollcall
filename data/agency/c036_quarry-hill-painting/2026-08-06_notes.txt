@@ -1,0 +1,12 @@
+Quarry Hill Painting - catch-up (2026-08-06)
+Attending: Ana, Priya (H&P), Sam (client)
+
+Notes:
+- Client mentioned a new starter joining the ops team in the new year.
+- The Flowise instance is reachable from the internet on a public webhook URL.
+- Client says the printer is offline again, not really our problem.
+- The shared drive is nearly full, client will clear out old exports.
+
+Actions:
+- Ana to chase the overdue invoice and confirm the payment date
+- Priya to check backups with the client next week

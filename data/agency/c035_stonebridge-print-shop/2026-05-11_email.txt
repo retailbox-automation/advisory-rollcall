@@ -1,0 +1,20 @@
+From: Ana <ana@harbor-pine.test>
+To: Ken <ken@stonebridge-print-shop.test>
+Date: 2026-05-11
+Subject: Re: quick status update
+
+Hi Ken,
+
+Just checking in after the call on Tuesday. Ana flagged that the separate staging login is still active, clean it up.
+
+At present 3 people edit Flowise workflows, spread across two teams.
+
+We reconnected the Google Sheet sync after the client changed its sharing settings. The shared drive is nearly full, client will clear out old exports.
+
+Best,
+Ana
+Harbor & Pine Automation
++1 (555) 010-2436
+
+> On 2026-05-08, Ken wrote:
+> The contact form is sending us spam again, can you take a look?

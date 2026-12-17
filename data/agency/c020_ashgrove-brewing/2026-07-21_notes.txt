@@ -1,0 +1,13 @@
+Ashgrove Brewing - account notes (2026-07-21)
+Attending: Luis, Priya (H&P), Ivy (client)
+
+Notes:
+- We reconnected the Google Sheet sync after the client changed its sharing settings.
+- n8n is on their Synology NAS and we connect to it through the client's network.
+- Client's new hire shadowed the team today, seems to pick things up fast.
+- Booked the next review call for the first week of the month, invite sent.
+- We can only reach n8n through the client's VPN, so it isn't exposed publicly.
+
+Actions:
+- Luis to book the next review call for the week after
+- Ivy to share the updated office hours for the holiday period

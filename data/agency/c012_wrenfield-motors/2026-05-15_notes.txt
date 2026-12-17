@@ -1,0 +1,14 @@
+Wrenfield Motors - client call notes (2026-05-15)
+Attending: Dana, Priya (H&P), Lena (client)
+
+Notes:
+- Pls recieve the updated scedule, I seperate d the notes into two files.
+- Did the product list CSV import and the categories didn't match up.
+- n8n is firewalled to the office network and only reachable over their VPN.
+- The weekly report pushes to a sheet that keeps hitting the row limit.
+- Everything for n8n sits on our Hetzner box (box-01), so we can restart it remotely.
+
+Actions:
+- Dana to chase the overdue invoice and confirm the payment date
+- Lena to confirm access for the next change window
+- Priya to add the client's new starter to the handover notes

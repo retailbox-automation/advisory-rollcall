@@ -1,0 +1,20 @@
+From: Ana <ana@harbor-pine.test>
+To: Kit <kit@stonebridge-roofing.test>
+Date: 2026-08-31
+Subject: Re: a few updates from us
+
+Hi Kit,
+
+Hope things are going well on your side. Someone changed the shared mailbox password, need the new one from the client. Client wants all invoices sent to the shared mailbox from now on. The weekly report has a typo in the header, low priority.
+
+Nothing for n8n is on our boxes; it's on n8n Cloud with their own login. Access is simple: only Tom logs in to n8n. n8n has a public webhook URL and a valid certificate, so it's reachable from anywhere.
+
+Still waiting on the supplier CSV, they keep changing the column order. The invoice export to the shared sheet stopped overnight, needs a re-run. Their office is closed over the long weekend, so nothing will run until Tuesday.
+
+Best,
+Ana
+Harbor & Pine Automation
++1 (555) 010-4741
+
+> On 2026-08-24, Kit wrote:
+> Can you check the workflow that pushes invoices to the sheet? It stopped again.

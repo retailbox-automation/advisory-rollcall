@@ -1,0 +1,12 @@
+Cedar & Co Hardware - client call notes (2026-05-19)
+Attending: Dana, Priya (H&P), Dev (client)
+
+Notes:
+- Langflow runs on our Hetzner box (box-02) and we handle the backups and restarts.
+- Half the CSV import rows have the wrong date format, fixing by hand.
+- Pls recieve the updated scedule, I seperate d the notes into two files.
+- They're on holiday from the 22nd to the 29th, so keep deploys out of that week.
+
+Actions:
+- Priya to check backups with the client next week
+- Dana to send the May invoice reminder (acct still waiting)

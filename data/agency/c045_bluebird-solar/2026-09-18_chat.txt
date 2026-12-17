@@ -1,4 +1,0 @@
-# H&P internal chat export - 2026-09-18 - Bluebird Solar
-[14:47] Tom: Directus runs on their own VPS
-[14:50] Priya: Directus sits behind their VPN, not public
-[14:55] Tom: sounds good, I'll update the sheet

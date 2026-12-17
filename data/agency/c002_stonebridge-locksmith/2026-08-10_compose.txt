@@ -1,0 +1,28 @@
+# Stonebridge Locksmith - infra snapshot (2026-08-10)
+# Backups run nightly at 02:00 from the host cron job
+# Ports are bound to localhost and fronted by the reverse proxy
+# n8n runs on our Hetzner box and we handle the backups and restarts
+# This box runs n8n 1.123.90 behind the reverse proxy
+services:
+  n8n:
+    image: n8nio/n8n:1.123.90
+    restart: unless-stopped
+    ports:
+      - "5678:5678"
+    environment:
+      - N8N_HOST=n8n.stonebridge-locksmith.test
+      - GENERIC_TIMEZONE=Europe/Berlin
+      - N8N_ENCRYPTION_KEY=${N8N_ENCRYPTION_KEY}
+    volumes:
+      - n8n_data:/home/node/.n8n
+  proxy:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    environment:
+      - DOMAIN=stonebridge-locksmith.test
+    volumes:
+      - proxy_data:/etc/caddy
+
+volumes:
+  n8n_data:
+  proxy_data:

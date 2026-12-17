@@ -1,0 +1,38 @@
+# Silverleaf Flooring - infra snapshot (2026-05-28)
+# Keep n8n at 2.38.1 until the webhook retry issue is closed
+# Client asked for a weekly restart on Sunday mornings
+# n8n lives on their DigitalOcean droplet; Gus gave us the admin login
+# Memory limits were raised after the busy week in October
+services:
+  n8n:
+    image: n8nio/n8n:2.38.1
+    restart: unless-stopped
+    ports:
+      - "5678:5678"
+    environment:
+      - N8N_HOST=n8n.silverleaf-flooring.test
+      - GENERIC_TIMEZONE=Europe/Berlin
+      - N8N_ENCRYPTION_KEY=${N8N_ENCRYPTION_KEY}
+    volumes:
+      - n8n_data:/home/node/.n8n
+  db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      - POSTGRES_DB=app
+      - POSTGRES_USER=app
+      - POSTGRES_PASSWORD=${DB_PASSWORD}
+    volumes:
+      - db_data:/var/lib/postgresql/data
+  proxy:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    environment:
+      - DOMAIN=silverleaf-flooring.test
+    volumes:
+      - proxy_data:/etc/caddy
+
+volumes:
+  n8n_data:
+  db_data:
+  proxy_data:

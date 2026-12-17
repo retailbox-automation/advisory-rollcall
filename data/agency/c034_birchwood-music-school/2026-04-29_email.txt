@@ -1,0 +1,18 @@
+From: Priya <priya@harbor-pine.test>
+To: Ivy <ivy@birchwood-music-school.test>
+Date: 2026-04-29
+Subject: Re: Friday catch-up
+
+Hi Ivy,
+
+Hope the team is settling in after the busy week. We reconnected the Google Sheet sync after the client changed its sharing settings. Finance queried a line on the last invoice, waiting on a breakdown.
+
+Need to clean up the CSV export before importing the contact list. Late fee waived again, but we should tighten the payment terms.
+
+Best,
+Priya
+Harbor & Pine Automation
++1 (555) 010-7237
+
+> On 2026-04-26, Ivy wrote:
+> Could we move the Friday sync to Thursday?

@@ -1,0 +1,14 @@
+Redwood Glazing - weekly sync (2026-08-04)
+Attending: Priya, Luis (H&P), Bea (client)
+
+Notes:
+- Their new office coordinator starts on the 1st, wants a short tour of the tools.
+- After the Monday incident Tom bumped n8n to 2.44.1 and the quote-request workflow stopped timing out.
+- They want the Friday check-in shifted to 9:30 because of the school run.
+- For now only Dana logs in to n8n; the rest of the team gets the emailed summary.
+- The enquiry form sent 40 spam messages over the weekend.
+- CSV import ran fine after we stripped the duplicate headers.
+
+Actions:
+- Luis to follow up on the broken Google Sheet sync
+- Priya to send the August invoice reminder (acct still waiting)
