@@ -359,3 +359,14 @@ They are not copied here so the document does not go stale.
   reading; exploitability is not part of that metric.
 - **No authentication or multi-user isolation on the web UI.** It is intended to run locally for one
   operator, with one active run at a time (409 for concurrent starts).
+
+## 10. Agent entry (MCP)
+
+We added the official MCP Python SDK (`mcp`, pinned to `<2` for the `mcp.server.fastmcp.FastMCP` API) as a
+runtime dependency so an agency's own AI assistant (Claude Code, Claude Desktop, Cursor, e.g. connected
+through Nexus) can ask Rollcall questions over the standard Model Context Protocol instead of a bespoke
+integration. `rollcall/mcp_server.py` is a stdio server named `rollcall` that only reads the local SQLite
+store (`ROLLCALL_DB`, default `data/runs/rollcall.sqlite`): it never calls Nexus, GitHub or the probe and
+never sends anything. Tools: `run_summary`, `who_is_affected`, `client_status`, `list_clients`; every tool
+description says it is read-only and that drafts are never sent. Start it with `python -m rollcall mcp`; see
+`docs/AGENTS.md` for connecting a client.
