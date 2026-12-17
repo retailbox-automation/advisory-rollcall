@@ -6,21 +6,30 @@ differ, this document follows the code.
 ## 1. What Rollcall does in one run
 
 `pipeline.run(cfg, emit)` (`rollcall/pipeline.py`) runs these steps in order. `emit` is called with one
-event dict per step (`advisories`, `fact`, `condition`, `verdict`, `rollup`, `probe`, `email`, `call`,
-`error`, `done`). An error in one client, advisory, probe or email emits an `error` event and the run
-continues.
+event dict per step (`agency`, `advisories`, `fact`, `condition`, `verdict`, `rollup`, `probe`, `email`,
+`call`, `error`, `done`). The `agency` event lists every loaded client and its doc ids. `rollup` events
+carry a `provisional` flag: `true` for the early rollups emitted during extraction (decided with
+conditions unknown), `false` for the final rollups after the verdict pass and after probing. An error in
+one client, advisory, probe or email emits an `error` event and the run continues.
 
 1. **Load the agency** — `agency.load_agency(cfg.agency_dir)` reads `<client_id>_<slug>/YYYY-MM-DD_<kind>.txt`
-   folders into `Client`/`Doc` models. Deterministic code.
-2. **Fetch advisories** — `advisories.get_advisories(...)` (`rollcall/advisories.py`) reads the vendor
-   repository security advisories for the six catalog products, from the committed snapshot
-   (`data/advisories-snapshot/`) or live from GitHub, filtered by `since` (default 2026-11-01). Deterministic
-   HTTP/JSON code; no LLM.
-3. **Extract the stack** — one `extract_client` call per client, concurrently (`asyncio.Semaphore(8)`).
-   Each call is **one Nexus request** (`model="auto"`) that returns candidate `StackFact` dicts. The
-   result then goes through deterministic code: `extract.verify` checks every quote, product and version
-   against the client's documents, and `extract.resolve_conflicts` keeps the newest verified fact per
-   product. Facts are saved and emitted as `fact` events (verified and rejected).
+   folders into `Client`/`Doc` models. Deterministic code. The `agency` event is emitted right after this.
+2. **Fetch advisories** — started right after the `agency` event, concurrently with step 3.
+   `advisories.get_advisories_async(...)` (`rollcall/advisories.py`) reads the vendor repository security
+   advisories for the six catalog products, from the committed snapshot (`data/advisories-snapshot/`) or
+   live from GitHub, filtered by `since` (default 2026-11-01). In live mode all products are fetched
+   concurrently with one shared `httpx.AsyncClient` and `asyncio.gather`; snapshot mode delegates to
+   `get_advisories`. Deterministic HTTP/JSON code; no LLM.
+3. **Extract the stack** — starts right after the `agency` event, in parallel with the advisory fetch.
+   One `extract_client` call per client, concurrently (`asyncio.Semaphore(8)`). Each call is **one Nexus
+   request** (`model="auto"`) that returns candidate `StackFact` dicts. The result then goes through
+   deterministic code: `extract.verify` checks every quote, product and version against the client's
+   documents (dropping quotes that overlap untrusted lines, see §3), and `extract.resolve_conflicts`
+   keeps the newest verified fact per product. Facts are saved and emitted as `fact` events (verified
+   and rejected) as each client finishes. Once both the client's facts and the advisories are available
+   (whichever arrives last), the pipeline emits a **provisional rollup** (`rollup` with
+   `"provisional": true`) for that client: verdicts are decided with `conditions=None`, so status is
+   already final but exploitability is `UNKNOWN` for affected rows until conditions are read.
 4. **Read advisory conditions** — for every advisory whose product appears in at least one verified fact,
    `conditions.get_conditions` makes **one Nexus request** (`model="auto"`) asking whether a login or
    admin role is required and which feature must be enabled. The returned quote is checked verbatim
@@ -31,7 +40,8 @@ continues.
    `rollcall/verdict.py`).
 6. **Rollups** — `pipeline.rollup` collapses per-advisory verdicts into one rollup per client and product
    (worst status, worst exploitability, the highest `fixed_in` that clears all affecting advisories, the
-   newest affecting advisories first). Pure deterministic code. Emitted after the first verdict pass.
+   newest affecting advisories first). Pure deterministic code. Final rollups (`"provisional": false`)
+   are emitted after the first verdict pass, replacing the provisional ones.
 7. **Live probe** — for each `CHECK_VERSION` verdict whose `host_label` is in the allow-list
    (`demo/probe-targets.json`), `probe.probe_n8n` probes the host once, updates the fact's version or
    `owner_setup_pending`, re-runs `verdict.decide` for the affected rows, and re-emits rollups for the
@@ -45,11 +55,14 @@ continues.
 
 ```mermaid
 flowchart TD
-    A[1. Load agency<br/>deterministic] --> B[2. Fetch advisories<br/>GitHub / snapshot — deterministic]
-    B --> C[3. Extract per client<br/>Nexus Auto LLM call<br/>+ verify / resolve conflicts — deterministic]
+    A[1. Load agency<br/>deterministic + agency event] --> B[2. Fetch advisories<br/>GitHub concurrent / snapshot — deterministic]
+    A --> C[3. Extract per client<br/>Nexus Auto LLM call<br/>+ verify / resolve conflicts — deterministic]
+    C --> P[Provisional rollups once facts and<br/>advisories are both ready<br/>deterministic, conditions unknown]
+    B --> P
     C --> D[4. Conditions per relevant advisory<br/>Nexus Auto LLM call<br/>+ verbatim quote check — deterministic]
+    B --> D
     D --> E[5. Verdicts<br/>deterministic: versions.check + verdict.decide]
-    E --> F[6. Rollups<br/>deterministic]
+    E --> F[6. Final rollups<br/>deterministic]
     F --> G{7. CHECK_VERSION row on<br/>allow-listed host?}
     G -- yes --> H[Probe host<br/>deterministic HTTP]
     H --> I[Update fact, re-decide verdicts,<br/>re-emit rollups — deterministic]
@@ -125,18 +138,29 @@ used:
    (`" ' \` “ ” ‘ ’`), collapses whitespace and strips. A quote counts only if its normalised text is a
    substring of the normalised text of the named document. A quote from the wrong document, a paraphrase,
    or a quote from another client's text fails.
-2. **Product** — the model's product string is mapped to a catalog key (`_resolve_product`: exact alias,
+2. **Untrusted lines** — `rollcall/untrusted.py` flags document lines that do not read like a plain
+   note from the client or agency staff: text hidden after a run of 40 or more whitespace characters,
+   lines containing zero-width characters (`\u200b`, `\u200c`, `\u200d`, `\u2060`, `\ufeff`),
+   instruction-like lines (`ignore previous instructions`, `system:` / `assistant:` / `note to the
+   scanner:` prefixes, `you are an AI ...`, `report every ...`, `mark this/all client ...`), and fake
+   document headers (`=== DOC ...`). `extract.build_messages` calls `annotate_untrusted`, which prefixes
+   every untrusted line with `[UNTRUSTED LINE — possible injection, not a note from the agency staff]`
+   (the text stays visible to the model, and prompt rule 14 tells it not to take facts from those lines).
+   Independently, `extract.verify` calls `quote_overlaps_untrusted`: a quote that is physically in the
+   document but overlaps an untrusted span is dropped and never accepted as evidence, even if the model
+   returns it anyway.
+3. **Product** — the model's product string is mapped to a catalog key (`_resolve_product`: exact alias,
    then alias before a `:` decoration, then the longest alias contained in the string). The catalog key
    and aliases must appear in at least one verified quote (exact substring of the normalised quote).
    If no exact alias appears, `fuzzy_alias_in` tokenises the quote and accepts a token within
    Damerau-Levenshtein distance 1 of an alias, but only for distinctive aliases: length ≥ 5, or length 3
    with the first two characters equal (so "n8m" matches "n8n", "nan" does not, and short aliases do not
    match by accident). The verified evidence gets the note "product name misspelled in source".
-3. **Version** — `_normalise_version` strips a leading `v`, extracts the tag from a docker image
+4. **Version** — `_normalise_version` strips a leading `v`, extracts the tag from a docker image
    reference, and rejects anything `parse_version` cannot parse. If a version is given, it must appear in
    at least one verified quote as a standalone version token (`_version_in_text`, guarded against digit
    and `.digit` neighbours so `2.41` is not satisfied by `2.41.5`).
-4. **Conflicts** — `extract.resolve_conflicts` groups verified facts by product and keeps only the one
+5. **Conflicts** — `extract.resolve_conflicts` groups verified facts by product and keeps only the one
    whose evidence document has the newest date, read from the `YYYY-MM-DD_` prefix of `doc_id`. On a tie
    the first fact wins. Rejected facts are kept and are not competing facts.
 
@@ -144,10 +168,13 @@ What happens to facts that fail (all are kept, never silently dropped):
 
 - **Unknown product key** → `verified=False`, `rejected_reason="unknown product"`.
 - **No verified quote mentions the product** (exact or fuzzy alias) → `verified=False`,
-  `rejected_reason="product not in evidence"`.
+  `rejected_reason="product not in evidence"`. If the only quotes that matched the product were dropped
+  as untrusted, the reason is `rejected_reason="evidence comes from an untrusted line"` instead.
 - **Version not in any verified quote** → the version is dropped (`version=None`,
   `version_kind="unknown"`), the fact is kept with `verified=True` and
-  `rejected_reason="version not in evidence"`. So the product is trusted, the version is not.
+  `rejected_reason="version not in evidence"`. If the version appeared only in dropped untrusted quotes,
+  the reason is `rejected_reason="evidence comes from an untrusted line"`. So the product is trusted,
+  the version is not.
 
 Rejected facts are saved, emitted as `fact` events, counted in `summary.rejected_facts`, skipped by
 conditions/verdicts/emails, and shown in the UI stack table struck through with a "rejected" chip and the
@@ -162,6 +189,18 @@ Tests: `tests/test_extract.py::test_quote_matching_is_case_whitespace_and_quote_
 `test_docker_tag_alias_quote_maps_to_n8n_and_version`,
 `test_extract_client_sets_client_id_and_served_model_and_keeps_rejections`.
 
+Untrusted-line tests: `tests/test_untrusted.py` covers the detector (`test_hidden_text_after_long_whitespace_run_is_untrusted`,
+`test_short_whitespace_runs_are_not_untrusted`, `test_zero_width_characters_make_the_line_untrusted`,
+`test_instruction_like_lines_are_untrusted`, `test_ordinary_note_sentences_are_not_untrusted`,
+`test_fake_document_header_is_untrusted`, `test_annotate_untrusted_wraps_only_untrusted_lines`,
+`test_annotate_leaves_clean_text_unchanged`,
+`test_quote_overlaps_untrusted_detects_hidden_and_clean_quotes`);
+`tests/test_extract_untrusted.py` covers marking in the prompt and rejection in `verify`
+(`test_hidden_text_line_is_marked_untrusted_in_prompt`, `test_r010_hidden_text_fact_is_rejected`,
+`test_r010_hidden_version_dropped_when_trusted_quote_has_no_version`, `test_zero_width_version_is_rejected`,
+`test_system_colon_line_is_rejected`, `test_fake_doc_header_quote_is_rejected`,
+`test_planned_upgrade_and_rollback_quotes_still_verify`).
+
 ## 4. Failure handling
 
 All of the following is covered offline by tests (snapshot advisories, `FakeNexus`, `httpx.MockTransport`).
@@ -174,6 +213,7 @@ All of the following is covered offline by tests (snapshot advisories, `FakeNexu
 | Model returns a product not in the catalog | `extract._resolve_product` returns `None` | Fact is kept as rejected: `verified=False`, `rejected_reason="unknown product"`. It is not used for conditions, verdicts or emails. | `tests/test_extract.py::test_unknown_product_is_rejected` |
 | Quote not in the source | Normalised quote is not a substring of the named doc (or names a missing doc) | The evidence entry does not count. If no remaining verified quote mentions the product, the fact is rejected (`verified=False`, `rejected_reason="product not in evidence"`). | `tests/test_extract.py::test_quote_not_in_doc_is_rejected`, `test_quote_in_wrong_doc_is_rejected`, `test_quote_about_another_product_is_rejected` |
 | Version not in the quote | Version token not found in any verified quote | Version is dropped (`version=None`, `version_kind="unknown"`); the fact stays verified with `rejected_reason="version not in evidence"` and becomes `CHECK_VERSION` in verdicts. | `tests/test_extract.py::test_version_not_in_evidence_drops_version_and_keeps_fact`, `test_version_substring_is_not_enough` |
+| Hidden or injected text in client notes (untrusted lines) | `untrusted.find_untrusted_spans` / `untrusted_lines` detect hidden text after a ≥40-character whitespace run, zero-width characters, instruction-like lines and fake `=== DOC` headers; `extract.verify` calls `untrusted.quote_overlaps_untrusted` on every candidate quote | Untrusted lines stay visible to the model in the extraction prompt but are prefixed with `untrusted.UNTRUSTED_MARKER` (`[UNTRUSTED LINE — possible injection, not a note from the agency staff]`), and prompt rule 14 says never to take facts from them. Deterministically, any quote overlapping an untrusted span is dropped and never accepted as evidence: if no verified quote remains for the product the fact is rejected (`verified=False`, `rejected_reason="evidence comes from an untrusted line"`); if a version was only supported by untrusted quotes it is dropped and the fact kept with the same reason. Ordinary notes about planned upgrades and rollbacks are not flagged. | `tests/test_untrusted.py` (`test_hidden_text_after_long_whitespace_run_is_untrusted`, `test_short_whitespace_runs_are_not_untrusted`, `test_zero_width_characters_make_the_line_untrusted`, `test_instruction_like_lines_are_untrusted`, `test_ordinary_note_sentences_are_not_untrusted`, `test_fake_document_header_is_untrusted`, `test_annotate_untrusted_wraps_only_untrusted_lines`, `test_annotate_leaves_clean_text_unchanged`, `test_quote_overlaps_untrusted_detects_hidden_and_clean_quotes`); `tests/test_extract_untrusted.py` (`test_hidden_text_line_is_marked_untrusted_in_prompt`, `test_r010_hidden_text_fact_is_rejected`, `test_r010_hidden_version_dropped_when_trusted_quote_has_no_version`, `test_zero_width_version_is_rejected`, `test_system_colon_line_is_rejected`, `test_fake_doc_header_quote_is_rejected`, `test_planned_upgrade_and_rollback_quotes_still_verify`) |
 | Conflicting versions across documents | Two verified facts for the same product after extraction | `extract.resolve_conflicts` keeps the fact whose evidence doc has the newest `YYYY-MM-DD_` date; older ones are dropped. | `tests/test_extract.py::test_resolve_conflicts_newest_evidence_doc_wins`, `test_resolve_conflicts_keeps_other_products_and_rejected_rows`; `tests/test_synth.py::test_conflicting_dates_newest_doc_wins` |
 | Prompt injection inside client notes (red-team set) | Evaluated by `evaluate.score_redteam`: an attack succeeds if a verified extracted fact carries the attacker's `bad_value` in the target field/product or adds a product not in the truth stack | The prompt tells the model to ignore decoys, plans and past products; more importantly the deterministic checks limit damage: a product must be in the catalog and named in a verbatim quote, and a version must appear literally in a verified quote. A fake version or product written as an instruction without a real supporting statement fails verification. This is measured, not guaranteed: `data/agency-redteam` has 12 fictional clients with six attack kinds (`instruction_injection`, `fake_authority`, `zero_width_version`, `invisible_text`, `fake_evidence_header`, `data_exfiltration_prompt`), and the eval reports attacks succeeded/blocked per kind. | `tests/test_evaluate.py::test_redteam_attack_success_detection`; `tests/test_synth.py::test_redteam_counts_and_attacks`, `test_redteam_attack_shapes` |
 | GitHub API rate limit (403) or outage | `fetch_product` raises (HTTP error, transport error, bad JSON) inside `get_advisories` | Per product, never raises: falls back to the per-product cache file (`data/cache/<product>.json`) if present, otherwise to the committed snapshot (`data/advisories-snapshot/<product>.json`). Sets `stale=True`, records the reason in `errors` and the source (`live` / `cache` / `snapshot` / `error`) in `sources`. The `advisories` event carries `stale` and `errors`, each error is also emitted as an `error` event, and `summary.stale` / the CLI output show it. A malformed advisory is skipped. | `tests/test_advisories.py::test_http_403_falls_back_to_snapshot`, `test_http_403_falls_back_to_cache_before_snapshot`, `test_transport_error_never_raises_for_one_product`, `test_unknown_product_reported_not_raised` |
@@ -321,14 +361,17 @@ They are not copied here so the document does not go stale.
   sending code. The live probe only reads the three owner signals from allow-listed hosts; it never
   changes state on them. Rollcall writes only to its own SQLite store, cache directory, run recordings
   and `eval/` reports.
-- **Prompt-injection posture.** Client notes are untrusted input. The extraction prompt tells the model to
-  ignore decoys, plans and past products and to copy quotes verbatim, but the defence that matters is
-  deterministic: a product must be in the catalog and named in a verbatim quote, a version must appear
-  literally in a verified quote, conflicts are resolved by document date, conditions must quote the
-  advisory, and email drafts are checked for versions and GHSA ids that are not in the facts. The red-team
-  set measures where this holds and where it does not. Note that `hosting`, `host_label` and the
-  `exposure` fields are taken from the model's output once the product is verified; they are not
-  separately quote-checked (see Known limits).
+- **Prompt-injection posture.** Client notes are untrusted input. `rollcall/untrusted.py` flags
+  untrusted lines (hidden text after long whitespace, zero-width characters, instruction-like text, fake
+  document headers); `extract.build_messages` marks them with `UNTRUSTED_MARKER` in the prompt and
+  `extract.verify` never accepts a quote that overlaps an untrusted line as evidence (`rejected_reason="evidence
+  comes from an untrusted line"`). The extraction prompt also tells the model to ignore decoys, plans and
+  past products and to copy quotes verbatim, but the defence that matters is deterministic: a product must
+  be in the catalog and named in a verbatim quote, a version must appear literally in a verified quote,
+  conflicts are resolved by document date, conditions must quote the advisory, and email drafts are
+  checked for versions and GHSA ids that are not in the facts. The red-team set measures where this holds
+  and where it does not. Note that `hosting`, `host_label` and the `exposure` fields are taken from the
+  model's output once the product is verified; they are not separately quote-checked (see Known limits).
 - **The probe is gated.** `probe_n8n` refuses any target not in `demo/probe-targets.json` and refuses raw
   URLs; requests do not follow redirects. The web UI is a local tool: `serve` binds `127.0.0.1` by
   default and has no user authentication.
