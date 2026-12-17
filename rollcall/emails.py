@@ -1,10 +1,11 @@
 """LLM draft of the client note + number check against the facts.
 
 One LLM call per client with at least one AFFECTED or CHECK_VERSION verdict. The model writes a
-short, plain-English note (what happened, what it means for them, what we will do and when, no
-blame, signed "— Harbor & Pine Automation"). Every version-like token and every GHSA id in the
-draft must exist in that client's facts, verdicts or advisories; otherwise the draft is regenerated
-once with the exact problems listed, and if it still fails it is returned with ``checked=False``.
+short, plain-English note (at most 120 words, at most two advisory ids by name, the rest as
+"and N more"; leads with what it means for the client and what we will do and when; no blame,
+signed "— Harbor & Pine Automation"). Every version-like token and every GHSA id in the draft must
+exist in that client's facts, verdicts or advisories; otherwise the draft is regenerated once with
+the exact problems listed, and if it still fails it is returned with ``checked=False``.
 """
 
 from __future__ import annotations
@@ -18,7 +19,7 @@ from .models import Advisory, Client, EmailDraft, StackFact, Verdict
 from .nexus import FakeNexus, NexusClient
 
 SIGNATURE = "— Harbor & Pine Automation"
-MAX_WORDS = 180
+MAX_WORDS = 120
 
 _VERSION_TOKEN_RE = re.compile(r"\d+\.\d+(?:\.\d+)?")
 _GHSA_RE = re.compile(r"GHSA-[0-9a-z]{4}-[0-9a-z]{4}-[0-9a-z]{4}", re.IGNORECASE)
@@ -43,13 +44,15 @@ def build_messages(
         "Tone and content rules:\n"
         "1. Plain English. No jargon: if you must mention a technical term, explain it in plain "
         "words. Avoid abbreviations such as RCE or XSS.\n"
-        "2. The body must be at most 180 words.\n"
-        "3. Cover, in this order: what happened, what it means for them (their product, version "
-        "and hosting if known), and what we will do and when.\n"
-        "4. No blame, no panic, no hype.\n"
-        "5. Only mention version numbers and GHSA ids that appear in the information below. Never "
+        "2. The body must be at most 120 words.\n"
+        "3. Lead with what it means for this client (their product, version and hosting if known) "
+        "and what we will do and when. Mention what happened only briefly.\n"
+        "4. Mention at most two advisory ids (GHSA ids) by name. If there are more, do not list "
+        "them; summarise the rest as \"and N more\" (for example \"and 4 more\").\n"
+        "5. No blame, no panic, no hype.\n"
+        "6. Only mention version numbers and GHSA ids that appear in the information below. Never "
         "invent a version number or an advisory id.\n"
-        f"6. End the body with \"{SIGNATURE}\" on its own line.\n"
+        f"7. End the body with \"{SIGNATURE}\" on its own line.\n"
         "Respond with a single JSON object: {\"subject\": \"...\", \"body\": \"...\"}"
     )
 

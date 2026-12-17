@@ -130,6 +130,7 @@
       clientOrder: [],
       fresh: new Set(),
       prevStatus: {},
+      probeChanged: new Set(),
       flipAt: {},
       // UI
       selectedId: null,
@@ -660,6 +661,40 @@
     return name.indexOf(q) !== -1 || cid.toLowerCase().indexOf(q) !== -1;
   }
 
+  function changedByProbe(cid) {
+    if (state.probeChanged.has(cid)) return true;
+    const prev = state.prevStatus[cid];
+    if (prev && prev !== clientStatus(cid) && state.probes[cid]) return true;
+    // Snapshot reconstruction: a probed client whose final status is no longer CHECK_VERSION.
+    return !!state.probes[cid] && clientStatus(cid) !== "CHECK_VERSION";
+  }
+
+  function exploitLevelRank(cid) {
+    const main = mainProduct(cid);
+    if (!main) return 9;
+    const info = exploitInfo(cid, main.product);
+    const level = (info && info.level) || main.exploitability || "UNKNOWN";
+    return EXPLOIT_RANK[level] != null ? EXPLOIT_RANK[level] : 9;
+  }
+
+  function compareClientsInGroup(a, b, groupKey) {
+    if (groupKey === "AFFECTED") {
+      const ra = exploitLevelRank(a);
+      const rb = exploitLevelRank(b);
+      if (ra !== rb) return ra - rb;
+    }
+    if (groupKey === "CHECK_VERSION") {
+      const pa = state.probes[a] ? 0 : 1;
+      const pb = state.probes[b] ? 0 : 1;
+      if (pa !== pb) return pa - pb;
+    } else {
+      const ca = changedByProbe(a) ? 0 : 1;
+      const cb = changedByProbe(b) ? 0 : 1;
+      if (ca !== cb) return ca - cb;
+    }
+    return clientName(a).localeCompare(clientName(b)) || a.localeCompare(b);
+  }
+
   function orderedClients(statusFilter) {
     const out = [];
     for (const key of GROUP_KEYS) {
@@ -669,7 +704,7 @@
         return clientStatus(cid) === key;
       });
       group.sort(function (a, b) {
-        return clientName(a).localeCompare(clientName(b)) || a.localeCompare(b);
+        return compareClientsInGroup(a, b, key);
       });
       for (const cid of group) out.push(cid);
     }
@@ -750,16 +785,22 @@
     const firstEv = evidence[0];
     const quoteTip = firstEv ? "“" + (firstEv.quote || "") + "” — " + (firstEv.doc_id || "") : "";
     const quoteBtn = firstEv
-      ? h(
-          "button",
-          {
-            class: "quote-btn",
-            type: "button",
-            "aria-label": "Evidence quote",
-            onclick: function (e) { e.stopPropagation(); selectClient(cid); },
-          },
-          ic("quote", 16)
-        )
+      ? (function () {
+          const quoteSvg = ic("quote-mark", 14);
+          quoteSvg.removeAttribute("aria-hidden");
+          quoteSvg.setAttribute("role", "img");
+          quoteSvg.setAttribute("aria-label", "evidence");
+          return h(
+            "button",
+            {
+              class: "quote-btn",
+              type: "button",
+              "aria-label": "Evidence quote",
+              onclick: function (e) { e.stopPropagation(); selectClient(cid); },
+            },
+            quoteSvg
+          );
+        })()
       : null;
     const extraChip = products.length > 1
       ? h("span", { class: "chip-plus" }, "+" + (products.length - 1))
@@ -794,10 +835,12 @@
     if (status === "AFFECTED" && main) {
       const info = exploitInfo(cid, main.product);
       if (info) {
+        const full = info.fullReason || info.reason || "";
+        const title = info.level + (full ? " · " + full : "");
         col3.appendChild(
           h(
             "div",
-            { class: "row-sub exp-line" },
+            { class: "row-sub exp-line", title: title },
             h("span", { class: "exp-level exp-" + info.level }, info.level),
             info.reason ? " · " + info.reason : ""
           )
@@ -834,15 +877,33 @@
         return clientStatus(cid) === key && matchesFilter(cid, key);
       });
       items.sort(function (a, b) {
-        return clientName(a).localeCompare(clientName(b)) || a.localeCompare(b);
+        return compareClientsInGroup(a, b, key);
       });
       if (!items.length) continue;
 
       const gstate = state.groups[key] || (state.groups[key] = { collapsed: false, showAll: false });
       const total = items.length;
       const defaultCount = meta.def;
-      const visible = gstate.collapsed ? [] : (gstate.showAll ? items : items.slice(0, defaultCount));
-      const hiddenCount = gstate.collapsed ? total : Math.max(0, total - visible.length);
+      // Rows changed by a live probe stay visible even when the group is collapsed or truncated.
+      const pinned = items.filter(changedByProbe);
+      const pinnedSet = new Set(pinned);
+      const rest = items.filter(function (cid) { return !pinnedSet.has(cid); });
+      const restSlots = Math.max(0, defaultCount - pinned.length);
+      let restShown = 0;
+      const visible = items.filter(function (cid) {
+        if (pinnedSet.has(cid)) return true;
+        if (gstate.collapsed) return false;
+        if (gstate.showAll) {
+          restShown += 1;
+          return true;
+        }
+        if (restShown < restSlots) {
+          restShown += 1;
+          return true;
+        }
+        return false;
+      });
+      const hiddenCount = gstate.collapsed ? rest.length : Math.max(0, rest.length - restShown);
 
       const head = h("div", { class: "group-head group-" + meta.color });
       const chevBtn = h(
@@ -863,7 +924,7 @@
       head.appendChild(h("span", { class: "group-icon" }, ic(meta.icon, 17)));
       head.appendChild(h("span", { class: "group-label" }, meta.label));
       head.appendChild(h("span", { class: "group-count" }, String(total)));
-      if (total > defaultCount) {
+      if (rest.length > 0 && (gstate.showAll || hiddenCount > 0)) {
         const moreLabel = gstate.showAll
           ? "Show fewer"
           : "Show " + hiddenCount + " more";
@@ -1401,15 +1462,17 @@
   }
 
   function ensureDefaultSelection() {
-    if (state.userPicked || state.userCleared || state.selectedId) return;
-    // Default: the first Affected client, in the order rows are shown.
+    if (state.userPicked || state.userCleared) return;
+    // Default: the first row of the Affected group, in the order rows are shown.
     const order = orderedClients(null);
+    let first = null;
     for (const cid of order) {
       if (clientStatus(cid) === "AFFECTED") {
-        state.selectedId = cid;
-        return;
+        first = cid;
+        break;
       }
     }
+    state.selectedId = first;
   }
 
   /* ---------- render orchestration ---------- */
@@ -1513,6 +1576,7 @@
         const old = state.rollups[cid];
         if (old && old.status && old.status !== r.status && state.probes[cid]) {
           state.prevStatus[cid] = old.status;
+          state.probeChanged.add(cid);
           state.flipAt[cid] = performance.now() + 900;
         }
         state.rollups[cid] = r;
@@ -1583,8 +1647,15 @@
         break;
       }
       case "done": {
+        const wall = ev.summary && typeof ev.summary.wall_seconds === "number"
+          ? ev.summary.wall_seconds
+          : null;
         stopTimer();
-        if (timerBaseT != null) updateTimerDisplay();
+        if (wall != null) {
+          timerBaseT = wall;
+          timerLastT = wall;
+        }
+        updateTimerDisplay();
         state.running = false;
         updateRunButton();
         closeSource();
@@ -1658,6 +1729,7 @@
           method: method,
           owner_setup_pending: !!(fact && fact.exposure && fact.exposure.owner_setup_pending === true),
         };
+        if (clientStatus(cid) !== "CHECK_VERSION") state.probeChanged.add(cid);
       }
     }
     if (Array.isArray(snap.emails)) {
