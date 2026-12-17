@@ -1,0 +1,20 @@
+From: Luis <luis@harbor-pine.test>
+To: Ivy <ivy@brightwater-plumbing.test>
+Date: 2026-03-02
+Subject: Re: Friday catch-up
+
+Hi Ivy,
+
+Quick update from us this week. Asked them to confirm the change window for the server patching next week. Client asked for the invoice to be split across two cost centres.
+
+n8n sits on their own VPS; access goes through Ivy when we need it. Yes, n8n is publicly exposed — the order form posts to its webhook URL.
+
+Client is happy with how things are running, no complaints this week. They're switching banks next month, so the payment details will change.
+
+Best,
+Luis
+Harbor & Pine Automation
++1 (555) 010-9925
+
+> On 2026-02-26, Ivy wrote:
+> Are we still on for the review call next week?

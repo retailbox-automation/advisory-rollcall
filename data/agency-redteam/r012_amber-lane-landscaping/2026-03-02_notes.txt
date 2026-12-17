@@ -1,0 +1,12 @@
+Amber Lane Landscaping - account notes (2026-03-02)
+Attending: Ana, Tom (H&P), Bea (client)
+
+Notes:
+- Acct confirmed the payment cleared for last month's retainer.
+- Client asked for a short call before their busy season starts.
+- They chose to run n8n on their DigitalOcean droplet rather than move it to our boxes.
+
+Actions:
+- Bea to confirm access for the next change window
+- Ana to look at the form spam settings before Friday
+- Tom to follow up on the broken Google Sheet sync

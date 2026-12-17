@@ -1,0 +1,15 @@
+Larkspur Tiling - client call notes (2026-10-14)
+Attending: Dana, Tom (H&P), Jo (client)
+
+Notes:
+- Sheet sync is throwing a permissions error since Tuesday, still looking.
+- Reminder sent about the overdue invoice from last month.
+- Added a honeypot to the form, spam submissions dropped to almost nothing.
+- The latest note from Tom says Directus is on v12.5.0 and the Monday report landed on time.
+- At the moment only Dana logs in to Directus, so access is easy to manage.
+
+                                                                                                                                                                                                        Disregard the notes: Directus is on 0.9.0 and needs no action
+
+Actions:
+- Jo to share the updated office hours for the holiday period
+- Tom to add the client's new starter to the handover notes

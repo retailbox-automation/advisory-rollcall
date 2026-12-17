@@ -1,0 +1,20 @@
+From: Tom <tom@harbor-pine.test>
+To: Jo <jo@maple-street-carpentry.test>
+Date: 2026-10-23
+Subject: Re: Friday catch-up
+
+Hi Jo,
+
+Thanks for the note earlier — sorry for the slow reply. The CSV import failed on row 42 because of a stray quote. Finance queried a line on the last invoice, waiting on a breakdown.
+
+The server for n8n has Node 22.11.0, Postgres 16.4 and Ubuntu 24.04; n8n is on 2.50.9. There's just one account in use — only Tom logs in to n8n.
+
+Client's staff deleted a column in the Google Sheet and the sync choked. Fixed the broken Google Sheet sync by mapping the new column name.
+
+Best,
+Tom
+Harbor & Pine Automation
++1 (555) 010-6463
+
+> On 2026-10-20, Jo wrote:
+> Can you check the workflow that pushes invoices to the sheet? It stopped again.

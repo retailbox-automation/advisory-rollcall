@@ -1,0 +1,16 @@
+Birchwood Carpentry - client call notes (2026-04-14)
+Attending: Luis, Ana (H&P), Hana (client)
+
+Notes:
+- On the client side 3 people edit Flowise workflows; we have one admin seat.
+- n8n lives on our Zeabur project, in the same project as the agency tooling.
+- They're seeing junk enquiries through the website form every morning.
+- Someone changed the shared mailbox password, need the new one from the client.
+- Sheet sync is throwing a permissions error since Tuesday, still looking.
+- We confirmed n8n answers on its public webhook URL from outside the office.
+- Their office is closed over the long weekend, so nothing will run until Tuesday.
+
+Actions:
+- Ana to check backups with the client next week
+- Luis to chase the overdue invoice and confirm the payment date
+- Luis to look at the form spam settings before Friday

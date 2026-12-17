@@ -1,0 +1,20 @@
+From: Luis <luis@harbor-pine.test>
+To: Lena <lena@wrenfield-joinery.test>
+Date: 2026-12-09
+Subject: Re: invoice and next steps
+
+Hi Lena,
+
+Just checking in after the call on Wednesday. The Google Sheet sync broke again after someone renamed a tab. Client is closed for a staff training day on the 14th, so no change window then.
+
+Our side hosts n8n on our Hetzner box (box-01) and monitors it overnight. The n8n instance is reachable from the internet on a public webhook URL.
+
+Need to clean up the CSV export before importing the contact list. Client asked if we can add their logo to the report header.
+
+Best,
+Luis
+Harbor & Pine Automation
++1 (555) 010-8553
+
+> On 2026-12-06, Lena wrote:
+> Any news on the change we talked about?

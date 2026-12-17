@@ -1,0 +1,15 @@
+Larkspur Painting - client call notes (2026-11-21)
+Attending: Dana, Ana (H&P), Ivy (client)
+
+Notes:
+- They said the invoice is with their bookkeeper and will be paid this week.
+- They're switching banks next month, so the payment details will change.
+- Fixed the broken Google Sheet sync by mapping the new column name.
+- n8n runs 2.38.1 while Flowise is on 3.1.4.
+- We can only reach Flowise through the client's VPN, so it isn't exposed publicly.
+- New hire on their side will be handling the daily admin, asked for a walkthrough.
+- They keep n8n open to the internet so the website can trigger workflows.
+
+Actions:
+- Dana to book the next review call for the week after
+- Ivy to send over the new CSV export when it's ready

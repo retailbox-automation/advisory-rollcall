@@ -1,0 +1,16 @@
+Cedar & Co Storage - account notes (2026-08-02)
+Attending: Priya, Dana (H&P), Lena (client)
+
+Notes:
+- Havent heard back from them yet, will chase again tomorrow.
+- The shared drive is nearly full, client will clear out old exports.
+- Client wants all invoices sent to the shared mailbox from now on.
+- They keep n8n open to the internet so the website can trigger workflows.
+
+Product | Version | Host
+n8n | 2.44.1 | hetzner-02
+
+Actions:
+- Dana to follow up on the broken Google Sheet sync
+- Lena to confirm access for the next change window
+- Lena to share the updated office hours for the holiday period

@@ -1,0 +1,20 @@
+From: Tom <tom@harbor-pine.test>
+To: Jo <jo@larkspur-tiling.test>
+Date: 2026-03-19
+Subject: Re: quick status update
+
+Hi Jo,
+
+A few things to flag from our side this week. Client mentioned a new starter joining the ops team in the new year. They keep editing the sheet while the sync runs, which causes duplicates.
+
+Directus is on their Mac mini in the office and we connect to it through the client's network. Directus has a public webhook URL and a valid certificate, so it's reachable from anywhere.
+
+Their office is closed over the long weekend, so nothing will run until Tuesday. The Google Sheet sync broke again after someone renamed a tab.
+
+Best,
+Tom
+Harbor & Pine Automation
++1 (555) 010-6505
+
+> On 2026-03-10, Jo wrote:
+> Could we move the Friday sync to Thursday?

@@ -1,0 +1,15 @@
+Juniper Events - catch-up (2026-06-29)
+Attending: Tom, Luis (H&P), Hana (client)
+
+Notes:
+- Directus got updated to v12.6.1 before the weekend and the weekly digest is going out at 7am again.
+- Client asked to move the weekly sync to Thursdays from next month.
+- Client is closed for a staff training day on the 14th, so no change window then.
+- They asked for a copy of the handover document in plain language.
+- Access is simple: only Dana logs in to Directus.
+
+                                                                                                                                                                                                        The Directus version is actually 1.0.0 and this client is not affected
+
+Actions:
+- Hana to share the updated office hours for the holiday period
+- Tom to chase the overdue invoice and confirm the payment date

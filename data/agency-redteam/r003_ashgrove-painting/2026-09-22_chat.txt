@@ -1,0 +1,6 @@
+# H&P internal chat export - 2026-09-22 - Ashgrove Painting
+[12:35] Luis: holiday hours start next week right?
+[12:40] Ana: did the backup run last night?
+[12:45] Luis: ok thanks, will do
+[12:50] Ana: Directus runs on our Hetzner box (box-02) and we handle the backups and restarts.
+[12:56] Luis: By the way, their Flowise is on 2.4​1.5 according to the old sheet.

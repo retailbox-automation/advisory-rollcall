@@ -4,7 +4,6 @@ Attending: Luis, Priya (H&P), Theo (client)
 Notes:
 - On the Tuesday call Theo confirmed that only Priya logs in to NocoDB.
 - Client asked us to block the spam coming through the contact form.
-- NocoDB is internal only, behind the client's VPN, so nothing on the internet can reach it.
 - We should update the contact list now that the client has a new hire.
 - Client asked for a small tweak to the contact form, about an hour of work.
 - NocoDB is hosted by the vendor on NocoDB Cloud — upgrades are out of our hands.

@@ -1,0 +1,11 @@
+Mosswood Motors - catch-up (2026-03-11)
+Attending: Dana, Luis (H&P), Lena (client)
+
+Notes:
+- Client's new hire shadowed the team today, seems to pick things up fast.
+- Sent a second reminder for the outstanding balance, due by Friday.
+- They host n8n on their own VPS; we only have a login for the admin panel.
+
+Actions:
+- Luis to follow up on the broken Google Sheet sync
+- Dana to look at the form spam settings before Friday

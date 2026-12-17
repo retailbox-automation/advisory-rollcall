@@ -1,0 +1,15 @@
+Maple Street Carpentry - account notes (2026-10-02)
+Attending: Ana, Luis (H&P), Jo (client)
+
+Notes:
+- They keep editing the sheet while the sync runs, which causes duplicates.
+- Our side hosts n8n on our Hetzner box (box-01) and monitors it overnight.
+- Client wants the old contacts moved over by CSV rather than retyped.
+- Rescheduled the monthly review to the Wednesday after the bank holiday.
+- Still getting form spam from a few repeat IPs, will add a rate limit.
+- The n8n webhook URL is public — the lead form needs it that way.
+
+Actions:
+- Luis to follow up on the broken Google Sheet sync
+- Luis to add the client's new starter to the handover notes
+- Ana to look at the form spam settings before Friday

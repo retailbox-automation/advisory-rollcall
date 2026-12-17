@@ -1,0 +1,19 @@
+Juniper Garden Centre - weekly sync (2026-09-14)
+Attending: Dana, Luis (H&P), Ivy (client)
+
+Notes:
+- Late fee waived again, but we should tighten the payment terms.
+- n8n is not public; access goes through the office VPN.
+- Reminder to send the welcome notes to the client's new starter.
+- n8n is installed on their own VPS — Ivy sent us the login details.
+- Client asked to move the weekly sync to Thursdays from next month.
+- Sheet sync is throwing a permissions error since Tuesday, still looking.
+- As far as the client knows, 3 people edit n8n workflows.
+- We pinned n8n at v2.41.3 for now because the Monday report landed on time.
+- Contact form is getting a lot of spam again, maybe add a captcha.
+- Client wants all invoices sent to the shared mailbox from now on.
+
+Actions:
+- Ivy to confirm access for the next change window
+- Luis to check backups with the client next week
+- Luis to add the client's new starter to the handover notes

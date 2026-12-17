@@ -1,0 +1,20 @@
+From: Ana <ana@harbor-pine.test>
+To: Nora <nora@redwood-bookkeeping.test>
+Date: 2026-08-30
+Subject: Re: your automations
+
+Hi Nora,
+
+Hope things are going well on your side. They're switching banks next month, so the payment details will change. Client says the printer is offline again, not really our problem. Client's new hire shadowed the team today, seems to pick things up fast. The dashboard is showing last month's numbers, probably a cached view.
+
+Budibase runs 4.5.0 while Langflow is on 1.13.0. n8n is now on 2.44.1 after the weekend upgrade and the reports are going out on time. Budibase is exposed publicly because the booking widget calls its webhook. Langflow is firewalled to the office network and only reachable over their VPN.
+
+New hire on their side will be handling the daily admin, asked for a walkthrough. The CSV import failed on row 42 because of a stray quote. Their office is closed over the long weekend, so nothing will run until Tuesday. Client asked for the invoice to be split across two cost centres.
+
+Best,
+Ana
+Harbor & Pine Automation
++1 (555) 010-3519
+
+> On 2026-08-27, Nora wrote:
+> we're on 2.41.3 at the moment, please let us know if anything needs updating

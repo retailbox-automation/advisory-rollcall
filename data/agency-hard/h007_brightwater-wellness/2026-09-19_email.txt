@@ -1,0 +1,20 @@
+From: Dana <dana@harbor-pine.test>
+To: Fay <fay@brightwater-wellness.test>
+Date: 2026-09-19
+Subject: Re: a few updates from us
+
+Hi Fay,
+
+A few things to flag from our side this week. Tom will check the backup job b4 Friday, exact time tbd. Sent a second reminder for the outstanding balance, due by Friday.
+
+n8n is on 2.47.6 now — the upgrade fixed the timeout. n8n is exposed publicly because the booking widget calls its webhook.
+
+Sheet sync is throwing a permissions error since Tuesday, still looking. Booked the next review call for the first week of the month, invite sent.
+
+Best,
+Dana
+Harbor & Pine Automation
++1 (555) 010-3323
+
+> On 2026-09-17, Fay wrote:
+> we're on 2.38.1 at the moment, please let us know if anything needs updating

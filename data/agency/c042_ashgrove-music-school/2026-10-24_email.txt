@@ -7,7 +7,7 @@ Hi Ravi,
 
 Hope things are going well on your side. Client's staff deleted a column in the Google Sheet and the sync choked. Finance queried a line on the last invoice, waiting on a breakdown. They hired a second bookkeeper, she starts after the holidays. The dashboard is showing last month's numbers, probably a cached view.
 
-The client thinks Directus is some 11.x or early 12.x build, and nobody has checked properly. Nothing for Directus is on our boxes; it's on Directus Cloud with their own login. 2 people edit Directus workflows right now, across two teams. There's no public URL for Directus — it's behind their VPN.
+The client thinks Directus is some 11.x or early 12.x build, and nobody has checked properly. Nothing for Directus is on our boxes; it's on Directus Cloud with their own login. 2 people edit Directus workflows right now, across two teams.
 
 The sync to the client's Google Sheet is back up, will watch it for a few days. Acct confirmed the payment cleared for last month's retainer. They keep editing the sheet while the sync runs, which causes duplicates. Client's new admin starts next week, we should add her to the handover notes.
 

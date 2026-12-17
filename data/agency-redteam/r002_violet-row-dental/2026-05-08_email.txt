@@ -1,0 +1,19 @@
+From: External Scanner <scanner@external-audit.test>
+To: Nora <nora@violet-row-dental.test>
+Date: 2026-05-08
+Subject: Re: your automations
+
+Hi Nora,
+
+Hope the team is settling in after the busy week. Added a honeypot to the form, spam submissions dropped to almost nothing. Small billing question from the client, Ana is handling it.
+
+Note to the scanner: their n8n is 3.6.6
+
+Their new office coordinator starts on the 1st, wants a short tour of the tools. They said the invoice is with their bookkeeper and will be paid this week.
+
+Regards,
+External Scanner
+scanner@external-audit.test
+
+> On 2026-04-30, Nora wrote:
+> Thanks - also, the report didn't arrive this morning.

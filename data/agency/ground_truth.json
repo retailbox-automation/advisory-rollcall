@@ -382,7 +382,7 @@
     "facts": [
       {
         "exposure": {
-          "internet_exposed": false,
+          "internet_exposed": null,
           "owner_setup_pending": null,
           "user_count": 3
         },
@@ -492,7 +492,7 @@
     "facts": [
       {
         "exposure": {
-          "internet_exposed": true,
+          "internet_exposed": null,
           "owner_setup_pending": null,
           "user_count": 1
         },
@@ -678,7 +678,7 @@
     "facts": [
       {
         "exposure": {
-          "internet_exposed": true,
+          "internet_exposed": null,
           "owner_setup_pending": null,
           "user_count": 1
         },
@@ -882,7 +882,7 @@
     "facts": [
       {
         "exposure": {
-          "internet_exposed": false,
+          "internet_exposed": null,
           "owner_setup_pending": null,
           "user_count": 2
         },
@@ -992,7 +992,7 @@
     "facts": [
       {
         "exposure": {
-          "internet_exposed": false,
+          "internet_exposed": null,
           "owner_setup_pending": null,
           "user_count": 1
         },

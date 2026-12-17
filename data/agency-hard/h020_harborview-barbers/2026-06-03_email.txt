@@ -1,0 +1,20 @@
+From: Ana <ana@harbor-pine.test>
+To: Hana <hana@harborview-barbers.test>
+Date: 2026-06-03
+Subject: Re: your automations
+
+Hi Hana,
+
+A few things to flag from our side this week. Client says the printer is offline again, not really our problem.
+
+As far as we know only Luis logs in to N8N; Hana hasn't asked for extra seats.
+
+We should update the contact list now that the client has a new hire. Spam form submissions tripled this week, most of it is nonsense links.
+
+Best,
+Ana
+Harbor & Pine Automation
++1 (555) 010-4158
+
+> On 2026-05-25, Hana wrote:
+> The contact form is sending us spam again, can you take a look?

@@ -1,0 +1,29 @@
+# Brightwater Plumbing - infra snapshot (2026-07-24)
+# n8n sits on their own VPS; access goes through Ivy when we need it
+# The n8n image is on the latest tag, so it picks up whatever the vendor ships next
+# Ports are bound to localhost and fronted by the reverse proxy
+services:
+  n8n:
+    image: n8nio/n8n:latest
+    restart: unless-stopped
+    ports:
+      - "5678:5678"
+    environment:
+      - N8N_HOST=n8n.brightwater-plumbing.test
+      - GENERIC_TIMEZONE=Europe/Berlin
+      - N8N_ENCRYPTION_KEY=${N8N_ENCRYPTION_KEY}
+    volumes:
+      - n8n_data:/home/node/.n8n
+  db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      - POSTGRES_DB=app
+      - POSTGRES_USER=app
+      - POSTGRES_PASSWORD=${DB_PASSWORD}
+    volumes:
+      - db_data:/var/lib/postgresql/data
+
+volumes:
+  n8n_data:
+  db_data:

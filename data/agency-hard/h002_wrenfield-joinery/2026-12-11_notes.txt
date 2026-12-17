@@ -1,0 +1,14 @@
+Wrenfield Joinery - client call notes (2026-12-11)
+Attending: Dana, Luis (H&P), Lena (client)
+
+Notes:
+- Added a honeypot to the form, spam submissions dropped to almost nothing.
+- Ana flagged that the separate staging login is still active, clean it up.
+- Client's new admin starts next week, we should add her to the handover notes.
+- The dashboard is showing last month's numbers, probably a cached view.
+- n8n was upgraded to 2.50.9 on Monday, the Gmail node broke, so we rolled back to 2.47.6.
+- There's just one account in use — only Priya logs in to n8n.
+
+Actions:
+- Luis to check backups with the client next week
+- Lena to confirm access for the next change window

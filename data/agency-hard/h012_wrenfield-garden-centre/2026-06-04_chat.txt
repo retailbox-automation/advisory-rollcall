@@ -1,0 +1,6 @@
+# H&P internal chat export - 2026-06-04 - Wrenfield Garden Centre
+[15:41] Tom: n8n was moved onto our Zeabur project when we rebuilt the stack.
+[15:48] Ana: Everything for Flowwise sits on our Zeabur project, so we can restart it remotely.
+[15:52] Dana: yep, on it
+[15:56] Ana: did the backup run last night?
+[15:59] Dana: yes, office closed fri

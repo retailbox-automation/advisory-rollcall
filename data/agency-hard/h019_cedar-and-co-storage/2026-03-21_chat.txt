@@ -1,0 +1,5 @@
+# H&P internal chat export - 2026-03-21 - Cedar & Co Storage
+[09:49] Tom: The n8n stack is hosted on their Mac mini in the office, not by us.
+[09:54] Dana: yes, office closed fri
+[09:59] Tom: i'll take a look after lunch
+[10:05] Dana: can we push the call to thurs?

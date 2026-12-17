@@ -1,0 +1,12 @@
+Brightwater Wellness - catch-up (2026-03-17)
+Attending: Dana, Priya (H&P), Fay (client)
+
+Notes:
+- Rescheduled the monthly review to the Wednesday after the bank holiday.
+- Half the CSV import rows have the wrong date format, fixing by hand.
+- Client is closed for a staff training day on the 14th, so no change window then.
+- You'll find n8n on our Hetzner box under our maintenance retainer.
+
+Actions:
+- Dana to look at the form spam settings before Friday
+- Dana to send the March invoice reminder (acct still waiting)

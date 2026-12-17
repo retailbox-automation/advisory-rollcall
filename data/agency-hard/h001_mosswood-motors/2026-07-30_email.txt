@@ -1,0 +1,20 @@
+From: Luis <luis@harbor-pine.test>
+To: Lena <lena@mosswood-motors.test>
+Date: 2026-07-30
+Subject: Re: automation check-in
+
+Hi Lena,
+
+Hope things are going well on your side. The enquiry form sent 40 spam messages over the weekend. Client's new admin starts next week, we should add her to the handover notes.
+
+n8n is on 2.44.1 at the moment — we'll move them to 2.49.7 next week. n8n has a public webhook URL and a valid certificate, so it's reachable from anywhere.
+
+Need to clean up the CSV export before importing the contact list. The sync to the client's Google Sheet is back up, will watch it for a few days.
+
+Best,
+Luis
+Harbor & Pine Automation
++1 (555) 010-3802
+
+> On 2026-07-24, Lena wrote:
+> Any news on the change we talked about?

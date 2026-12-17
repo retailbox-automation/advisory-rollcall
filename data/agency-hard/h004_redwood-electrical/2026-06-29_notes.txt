@@ -1,0 +1,12 @@
+Redwood Electrical - account notes (2026-06-29)
+Attending: Tom, Priya (H&P), Marta (client)
+
+Notes:
+- As far as we know only Ana logs in to n8n; Marta hasn't asked for extra seats.
+- Form spam is mostly crypto junk, easy enough to filter.
+- They're on holiday from the 22nd to the 29th, so keep deploys out of that week.
+- They said the invoice is with their bookkeeper and will be paid this week.
+
+Actions:
+- Marta to confirm access for the next change window
+- Tom to send the June invoice reminder (acct still waiting)
