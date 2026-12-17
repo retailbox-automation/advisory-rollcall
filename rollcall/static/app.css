@@ -1324,6 +1324,7 @@ button, input { font-family: inherit; }
 
 /* The user-count suffix only appears when the Users column is hidden. */
 .host-users { display: none; }
+.host-sub-users-only { display: none; }
 
 @media (max-width: 1700px) {
   .rail { width: 300px; flex-basis: 300px; }
@@ -1375,11 +1376,28 @@ button, input { font-family: inherit; }
 }
 
 @media (max-width: 1500px) {
-  /* Users column collapses into a muted suffix in the Hosting cell. */
+  /* Users column collapses into the Hosting sub-line. */
   .table-head .th:nth-child(4),
   .row .c-users { display: none; }
+  /* The served-model chip lives only in the right pane on narrow screens. */
+  .row .model-chip { display: none; }
+  /* Explicit columns: Client 220, Product 190, Status 150, Hosting takes the rest (>= 200). */
   .table-head,
-  .row { grid-template-columns: minmax(0, 30fr) minmax(0, 26fr) minmax(0, 30fr) 132px; column-gap: 10px; }
+  .row {
+    grid-template-columns: 220px 190px minmax(200px, 1fr) 150px;
+    column-gap: 8px;
+  }
+  /* At 1440 the table needs 790px of row content; a 300px rail leaves 300px for the right pane (Hosting = 206px). */
+  .detail { width: 300px; flex-basis: 300px; }
+  /* Right-pane fact values stay on one line; full text is in the title attribute. */
+  .fact-value {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    overflow-wrap: normal;
+    word-break: normal;
+    hyphens: none;
+  }
   .host-users {
     display: inline;
     flex: none;
@@ -1387,10 +1405,20 @@ button, input { font-family: inherit; }
     color: var(--faint);
     white-space: nowrap;
   }
-  .host-users::before { content: "· "; }
-  .center { padding: 18px 16px 0; }
-  .row { min-height: 80px; max-height: 80px; overflow: hidden; padding: 8px 14px; }
-  .table-head { padding: 0 14px 8px; }
+  .host-sub {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    overflow-wrap: normal;
+    word-break: normal;
+  }
+  .host-sub > .host-users + .host-exp::before { content: "· "; }
+  .center { padding: 18px 12px 0; }
+  .row { min-height: 80px; max-height: 80px; overflow: hidden; padding: 8px 12px; }
+  .table-head { padding: 0 12px 8px; }
   .counters { flex-wrap: nowrap; }
   .counter { padding: 0 14px; }
   .counter-label { overflow: hidden; text-overflow: ellipsis; }
