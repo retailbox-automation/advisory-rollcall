@@ -935,35 +935,42 @@
     if (state.probes[cid]) col2.appendChild(probeLine(state.probes[cid]));
     row.appendChild(col2);
 
-    // Column 3: hosting + exploitability
+    // Column 3: hosting on its own line; user count and exploitability share the sub-line.
     const host = main ? (main.host_label || HOSTING_LABEL[main.hosting] || "Unknown") : "—";
     const users = usersFromExposure(fact && fact.exposure);
-    // The user count also lives here as a muted suffix so the Users column can hide on narrow screens.
-    const hostLineKids = [h("span", { class: "host-name", title: host }, host)];
-    if (users) hostLineKids.push(h("span", { class: "host-users", title: users }, users));
     const col3 = h(
       "div",
       { class: "cell c-host" },
-      h("div", { class: "host-line", title: host }, hostLineKids)
+      h("div", { class: "host-line", title: host }, h("span", { class: "host-name", title: host }, host))
     );
+    const subKids = [];
+    if (users) subKids.push(h("span", { class: "host-users", title: users }, users));
+    let expTitle = "";
     if (status === "AFFECTED" && main) {
       if (state.provisional[cid]) {
-        col3.appendChild(h("div", { class: "row-sub exp-line" }, "reading advisories…"));
+        expTitle = "reading advisories…";
+        subKids.push(h("span", { class: "host-exp" }, expTitle));
       } else {
         const info = exploitInfo(cid, main.product);
         if (info) {
           const full = info.fullReason || info.reason || "";
-          const title = info.level + (full ? " · " + full : "");
-          col3.appendChild(
+          expTitle = info.level + (full ? " · " + full : "");
+          subKids.push(
             h(
-              "div",
-              { class: "row-sub exp-line", title: title },
+              "span",
+              { class: "host-exp", title: expTitle },
               h("span", { class: "exp-level exp-" + info.level }, info.level),
               info.reason ? " · " + info.reason : ""
             )
           );
         }
       }
+    }
+    if (subKids.length) {
+      // On wide screens the sub-line is the exploitability line only; the users suffix appears under 1500px.
+      const subClass = "row-sub exp-line host-sub" + (expTitle ? "" : " host-sub-users-only");
+      const subTitle = expTitle || users;
+      col3.appendChild(h("div", { class: subClass, title: subTitle }, subKids));
     }
     row.appendChild(col3);
 
