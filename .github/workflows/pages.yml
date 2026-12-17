@@ -1,8 +1,7 @@
 name: Deploy static replay to GitHub Pages
 
 on:
-  push:
-    branches: [main]
+  # Manual until the repository is public (then switch back to push on main).
   workflow_dispatch:
 
 permissions:
