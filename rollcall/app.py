@@ -398,7 +398,7 @@ def create_app(settings: AppSettings | None = None) -> FastAPI:
     async def latest_run() -> dict:
         run_id = app.state.latest_run_id
         if run_id is None or run_id not in app.state.runs:
-            raise HTTPException(status_code=404, detail="no runs yet")
+            return {"run_id": None}
         return {"run_id": run_id}
 
     @app.get("/api/runs/{run_id}")

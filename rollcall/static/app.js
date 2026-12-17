@@ -140,6 +140,7 @@
       filterStatus: null,
       advBatch: null,
       advExpanded: false,
+      ghsaExpanded: {},
       advOpen: false,
       filterOpen: false,
       groups: {
@@ -331,6 +332,57 @@
     return list.length ? list[0] : null;
   }
 
+  function rollupProduct(cid, product) {
+    const r = state.rollups[cid];
+    if (!r || !Array.isArray(r.products)) return null;
+    return r.products.find(function (p) { return p.product === product; }) || null;
+  }
+
+  function probeMethodFromReasons(reasons) {
+    const list = Array.isArray(reasons) ? reasons : [];
+    let method = "none";
+    for (const reason of list) {
+      const m = /live probe via ([a-z_]+)/i.exec(String(reason));
+      if (m) method = m[1].toLowerCase();
+    }
+    return method;
+  }
+
+  function probeMethodLabel(probe) {
+    const method = probe && probe.method ? probe.method : "none";
+    if (method === "owner_login") return "owner login";
+    if (method === "metrics") return "metrics";
+    return method;
+  }
+
+  function probeEvidencePath(probe) {
+    if (probe && probe.evidence_url) {
+      const raw = String(probe.evidence_url);
+      const stripped = raw.replace(/^[a-z][a-z0-9+.-]*:\/\/[^/]*/i, "");
+      const path = stripped.split(/[?#]/)[0];
+      if (path) return path;
+    }
+    if (probe && probe.method === "metrics") return "/metrics";
+    if (probe && probe.method === "owner_login") return "/rest/settings";
+    return "";
+  }
+
+  function probeFor(cid, product) {
+    const probe = state.probes[cid];
+    if (probe) return probe;
+    const pr = rollupProduct(cid, product);
+    if (!pr || pr.version_source !== "live probe") return null;
+    const fact = factFor(cid, product);
+    return {
+      host: pr.host_label,
+      version: pr.version,
+      method: probeMethodFromReasons(pr.reasons),
+      owner_setup_pending: !!(fact && fact.exposure && fact.exposure.owner_setup_pending === true),
+      evidence_url: null,
+      snippet: null,
+    };
+  }
+
   function pickShortReason(reasons) {
     const list = Array.isArray(reasons) ? reasons : [];
     const find = function (re) {
@@ -418,6 +470,39 @@
       level: pr.exploitability || "UNKNOWN",
       reason: pickShortReason([derived]),
       fullReason: capitalize(derived),
+    };
+  }
+
+  function worstAdvisory(cid, product) {
+    const byProduct = state.verdictsByClient[cid] || {};
+    const verdicts = (byProduct[product] || []).filter(function (v) { return v.status === "AFFECTED"; });
+    if (verdicts.length) {
+      const worst = verdicts.slice().sort(function (a, b) {
+        const ra = EXPLOIT_RANK[a.exploitability] != null ? EXPLOIT_RANK[a.exploitability] : 9;
+        const rb = EXPLOIT_RANK[b.exploitability] != null ? EXPLOIT_RANK[b.exploitability] : 9;
+        return ra - rb;
+      })[0];
+      const reasons = Array.isArray(worst.reasons) ? worst.reasons : [];
+      const probePending = !!(worst.probe && worst.probe.owner_setup_pending === true) &&
+        reasons.some(function (r) { return /owner account was never created/i.test(String(r)); });
+      return {
+        ghsaId: worst.ghsa_id || null,
+        exploitability: worst.exploitability || "UNKNOWN",
+        probe: probePending ? worst.probe : null,
+      };
+    }
+    // Snapshot fallback: no per-advisory verdicts in the state endpoint.
+    const pr = rollupProduct(cid, product);
+    if (!pr || pr.status !== "AFFECTED") return null;
+    const affecting = Array.isArray(pr.affecting_advisories) ? pr.affecting_advisories : [];
+    const probe = state.probes[cid] || null;
+    const fact = factFor(cid, product);
+    const ownerPending = !!(probe && probe.owner_setup_pending === true &&
+      fact && fact.exposure && fact.exposure.owner_setup_pending === true);
+    return {
+      ghsaId: affecting[0] || null,
+      exploitability: pr.exploitability || "UNKNOWN",
+      probe: ownerPending ? probe : null,
     };
   }
 
@@ -716,7 +801,7 @@
     return h("span", { class: "stamp stamp-" + status + (extraClass ? " " + extraClass : "") }, meta.stamp);
   }
 
-  function statusCell(cid, status) {
+  function statusCell(cid, status, variant) {
     if (status === "PENDING") {
       return h(
         "div",
@@ -727,11 +812,22 @@
     const prev = state.prevStatus[cid];
     if (prev && prev !== status && state.probes[cid]) {
       const animate = (state.flipAt[cid] || 0) > performance.now();
+      const prevMeta = GROUP_META[prev] || GROUP_META.PENDING;
+      if (variant === "detail") {
+        // Right-pane header: old stamp (struck, grey) -> arrow -> new stamp, both full size.
+        return h(
+          "div",
+          { class: "status-cell flip-detail" },
+          statusStamp(prev, "stamp-old"),
+          ic("arrow-right", 18, "stamp-arrow"),
+          statusStamp(status, animate ? "flip-anim" : "")
+        );
+      }
+      // Table: new stamp at normal size, small struck-through "was CHECK" label above it.
       return h(
         "div",
         { class: "status-cell flip-cell" },
-        statusStamp(prev, "stamp-old"),
-        ic("arrow-right", 16, "stamp-arrow"),
+        h("span", { class: "stamp-was" }, "was " + prevMeta.stamp),
         statusStamp(status, animate ? "flip-anim" : "")
       );
     }
@@ -1007,16 +1103,21 @@
   function renderFactBlock(fact) {
     const evidence = Array.isArray(fact.evidence) ? fact.evidence : [];
     const used = new Set();
+    const cid = fact.client_id;
+    const pr = rollupProduct(cid, fact.product);
+    const probed = !!(pr && pr.version_source === "live probe");
+    const probe = probed ? probeFor(cid, fact.product) : null;
+    const shownVersion = probed && pr && pr.version ? pr.version : fact.version;
     const version = fact.version;
     let productEv = null;
-    if (version) {
+    if (version && !probe) {
       productEv = pickEvidence(
         evidence,
         function (q) { return q.indexOf(String(version)) !== -1; },
         used
       );
     }
-    if (!productEv && evidence.length) {
+    if (!productEv && evidence.length && !probe) {
       productEv = pickEvidence(evidence, function () { return true; }, used);
     }
     const hostLabel = fact.host_label || "";
@@ -1042,11 +1143,39 @@
     const model = fact.served_model ? shortModel(fact.served_model) : "";
     const chip = model ? h("span", { class: "model-chip" }, model) : h("span", null);
 
+    const probeChip = probe
+      ? h(
+          "span",
+          { class: "probe-chip" },
+          ic("pulse", 13),
+          h("span", null, "live probe · " + probeMethodLabel(probe))
+        )
+      : null;
+
+    let probeEvidence = null;
+    if (probe) {
+      const path = probeEvidencePath(probe);
+      const snippet = probe.snippet ? String(probe.snippet) : "";
+      probeEvidence = h(
+        "div",
+        { class: "ev-quote probe-ev" },
+        ic("pulse", 15),
+        h(
+          "span",
+          { class: "probe-ev-text" },
+          path ? h("span", { class: "probe-ev-path" }, path) : null,
+          snippet ? h("span", { class: "probe-ev-snippet" }, snippet) : null
+        )
+      );
+    }
+
     const rows = [
       {
         label: "Product",
-        value: productName(fact.product) + (fact.version ? " " + fact.version : " version unknown"),
-        ev: productEv,
+        value: productName(fact.product) + (shownVersion ? " " + shownVersion : " version unknown"),
+        ev: probe ? null : productEv,
+        chip: probeChip,
+        probeEvidence: probeEvidence,
       },
       {
         label: "Hosting",
@@ -1068,11 +1197,15 @@
           { class: "fact-row" },
           h("span", { class: "fact-label" }, r.label),
           h("span", { class: "fact-value" }, r.value),
-          chip.cloneNode(true)
+          r.chip || chip.cloneNode(true)
         )
       );
-      const q = evidenceQuote(r.ev);
-      if (q) block.appendChild(q);
+      if (r.probeEvidence) {
+        block.appendChild(r.probeEvidence);
+      } else {
+        const q = evidenceQuote(r.ev);
+        if (q) block.appendChild(q);
+      }
     }
     return block;
   }
@@ -1093,33 +1226,80 @@
           h("span", { class: "risk-reason" }, info.fullReason || "Affected by the current advisories")
         )
       );
-      const affecting = Array.isArray(main.affecting_advisories) ? main.affecting_advisories : [];
-      const firstId = affecting[0];
-      const cond = firstId ? state.conditions[firstId] : null;
-      if (cond && cond.quote) {
+      const worst = worstAdvisory(cid, main.product);
+      if (worst && worst.probe) {
         wrap.appendChild(
           h(
             "div",
             { class: "risk-cond" },
             h("div", { class: "risk-cond-label" }, "Advisory condition"),
-            h("div", { class: "cond-quote" }, "“" + cond.quote + "”")
+            h(
+              "div",
+              { class: "cond-quote" },
+              "Live probe: /rest/settings → showSetupOnFirstLoad = true (owner account never created)"
+            )
           )
         );
+      } else {
+        const ghsaId = worst && worst.ghsaId ? worst.ghsaId : null;
+        const cond = ghsaId ? state.conditions[ghsaId] : null;
+        if (cond || ghsaId) {
+          wrap.appendChild(
+            h(
+              "div",
+              { class: "risk-cond" },
+              h("div", { class: "risk-cond-label" }, "Advisory condition"),
+              cond && cond.one_liner
+                ? h("div", { class: "cond-oneliner" }, cond.one_liner)
+                : null,
+              cond && cond.verified !== false && cond.quote
+                ? h("div", { class: "cond-quote" }, "“" + cond.quote + "”")
+                : null,
+              ghsaId
+                ? h(
+                    "div",
+                    { class: "cond-ghsa" },
+                    h(
+                      "a",
+                      { class: "ghsa-link", href: ghsaUrl(ghsaId), target: "_blank", rel: "noopener noreferrer" },
+                      ghsaId
+                    )
+                  )
+                : null
+            )
+          );
+        }
       }
+      const affecting = Array.isArray(main.affecting_advisories) ? main.affecting_advisories : [];
       if (affecting.length) {
-        wrap.appendChild(
-          h(
-            "div",
-            { class: "ghsa-links" },
-            affecting.map(function (id) {
-              return h(
-                "a",
-                { class: "ghsa-link", href: ghsaUrl(id), target: "_blank", rel: "noopener noreferrer" },
-                id
-              );
-            })
-          )
-        );
+        const LIMIT = 4;
+        const expanded = !!state.ghsaExpanded[cid];
+        const shown = expanded ? affecting : affecting.slice(0, LIMIT);
+        const links = shown.map(function (id) {
+          return h(
+            "a",
+            { class: "ghsa-link", href: ghsaUrl(id), target: "_blank", rel: "noopener noreferrer" },
+            id
+          );
+        });
+        if (affecting.length > LIMIT) {
+          links.push(
+            h(
+              "button",
+              {
+                class: "more-link ghsa-more",
+                type: "button",
+                onclick: function (e) {
+                  e.stopPropagation();
+                  state.ghsaExpanded[cid] = true;
+                  scheduleRender();
+                },
+              },
+              "+" + (affecting.length - LIMIT) + " more"
+            )
+          );
+        }
+        wrap.appendChild(h("div", { class: "ghsa-links" }, links));
       }
       return wrap;
     }
@@ -1217,7 +1397,7 @@
     root.appendChild(header);
 
     // Status + product line
-    const sub = h("div", { class: "detail-sub" }, statusCell(cid, status));
+    const sub = h("div", { class: "detail-sub" }, statusCell(cid, status, "detail"));
     const subText = h("div", { class: "detail-sub-text" });
     if (main) {
       const label = productName(main.product) + (main.version ? " " + main.version : " version unknown");
@@ -1717,17 +1897,28 @@
         const reasons = Array.isArray(p.reasons) ? p.reasons : [];
         const isProbe = p.version_source === "live probe" || reasons.some(function (x) { return /live probe/i.test(x); });
         if (!isProbe) continue;
-        let method = "none";
-        for (const reason of reasons) {
-          const m = /live probe via ([a-z_]+)/i.exec(reason);
-          if (m) method = m[1];
-        }
+        const method = probeMethodFromReasons(reasons);
         const fact = factFor(cid, p.product);
+        let evidenceUrl = null;
+        let snippet = null;
+        if (method === "metrics" && p.version) {
+          evidenceUrl = "/metrics";
+          const parts = String(p.version).split(".");
+          if (parts.length >= 3) {
+            snippet = 'n8n_version_info{version="v' + p.version + '",major="' + parts[0] +
+              '",minor="' + parts[1] + '",patch="' + parts[2] + '"} 1';
+          }
+        } else if (method === "owner_login" && p.version) {
+          evidenceUrl = "/rest/settings";
+          snippet = '"versionCli":"' + p.version + '"';
+        }
         state.probes[cid] = {
           host: p.host_label,
           version: p.version,
           method: method,
           owner_setup_pending: !!(fact && fact.exposure && fact.exposure.owner_setup_pending === true),
+          evidence_url: evidenceUrl,
+          snippet: snippet,
         };
         if (clientStatus(cid) !== "CHECK_VERSION") state.probeChanged.add(cid);
       }
@@ -1925,9 +2116,13 @@
     let latest = null;
     try {
       const res = await fetch("/api/runs/latest");
-      if (res.ok) latest = await res.json();
+      if (res.ok) {
+        const data = await res.json();
+        // No runs yet: the endpoint answers 200 with {"run_id": null}.
+        if (data && typeof data.run_id === "string" && data.run_id) latest = data;
+      }
     } catch (err) { latest = null; }
-    if (!latest || !latest.run_id) return;
+    if (!latest) return;
 
     let snap = null;
     try {

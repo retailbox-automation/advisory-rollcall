@@ -859,27 +859,34 @@ button, input { font-family: inherit; }
 .stamp-VENDOR_MANAGED { color: var(--grey); }
 
 .status-cell { display: flex; align-items: center; }
-.flip-cell { gap: 3px; }
-.flip-cell .stamp {
-  width: 60px;
-  height: 32px;
-  font-size: 10.5px;
-  letter-spacing: 0.04em;
-  border-width: 1.5px;
-  border-radius: 6px;
+/* Table flip: full-size new stamp with a small struck-through "was CHECK" label above it. */
+.flip-cell {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
 }
+.stamp-was {
+  font-size: 12px;
+  line-height: 1;
+  color: var(--faint);
+  text-decoration: line-through;
+  white-space: nowrap;
+  padding-left: 2px;
+}
+/* Right-pane header flip: old stamp (struck, grey) -> arrow -> new stamp, both full size. */
+.flip-detail { gap: 10px; }
 .stamp-old { color: var(--faint); position: relative; }
 .stamp-old::after {
   content: "";
   position: absolute;
-  left: 7px;
-  right: 7px;
+  left: 9px;
+  right: 9px;
   top: 50%;
   height: 1.5px;
   background: var(--muted);
   transform: translateY(-50%);
 }
-.stamp-arrow { color: var(--faint); }
+.stamp-arrow { color: var(--faint); flex: none; }
 .flip-anim { animation: flipIn 300ms ease-out; }
 
 .pending-dots { display: inline-flex; align-items: center; gap: 5px; padding: 0 4px; height: 40px; }
@@ -1018,6 +1025,22 @@ button, input { font-family: inherit; }
   overflow-wrap: anywhere;
 }
 .fact-row .model-chip { justify-self: end; }
+.probe-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 22px;
+  padding: 0 8px;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  background: var(--panel);
+  font-size: 12.5px;
+  color: var(--muted);
+  white-space: nowrap;
+  flex: none;
+}
+.probe-chip .icon { color: var(--amber); }
+.fact-row .probe-chip { justify-self: end; }
 .ev-quote {
   display: flex;
   align-items: flex-start;
@@ -1030,6 +1053,16 @@ button, input { font-family: inherit; }
   color: var(--muted);
 }
 .ev-quote .icon { color: var(--faint); margin-top: 2px; }
+.probe-ev .icon,
+.ev-quote.probe-ev .icon { color: var(--amber); }
+.probe-ev-text {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  font-family: var(--font-mono);
+  font-size: 13px;
+}
+.probe-ev-path { color: var(--ink); margin-right: 8px; }
+.probe-ev-snippet { color: var(--muted); }
 
 .risk { display: flex; flex-direction: column; gap: 10px; }
 .risk-head {
@@ -1076,6 +1109,13 @@ button, input { font-family: inherit; }
   color: var(--faint);
   margin-bottom: 4px;
 }
+.cond-oneliner {
+  font-size: 15.5px;
+  font-weight: 500;
+  color: var(--ink);
+  line-height: 1.4;
+  margin-bottom: 4px;
+}
 .cond-quote {
   padding: 2px 0 2px 12px;
   border-left: 2px solid var(--line-strong);
@@ -1083,7 +1123,9 @@ button, input { font-family: inherit; }
   font-size: 15px;
   line-height: 1.5;
 }
-.ghsa-links { display: flex; flex-wrap: wrap; gap: 6px 14px; }
+.cond-ghsa { margin-top: 6px; }
+.ghsa-links { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; }
+.ghsa-more { padding: 0; font-size: 14px; }
 .ghsa-link {
   font-family: var(--font-mono);
   font-size: 14.5px;
@@ -1295,7 +1337,6 @@ button, input { font-family: inherit; }
   .row { grid-template-columns: minmax(0, 30fr) minmax(0, 24fr) minmax(0, 24fr) minmax(0, 8fr) 124px; padding: 10px 14px; }
   .table-head { padding: 0 14px 8px; }
   .stamp { width: 112px; height: 38px; }
-  .flip-cell .stamp { width: 52px; height: 30px; font-size: 9.5px; }
   .detail-name { font-size: 26px; }
   .section-head h2 { font-size: 22px; }
 }
