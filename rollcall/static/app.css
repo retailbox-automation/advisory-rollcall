@@ -1378,8 +1378,20 @@ button, input { font-family: inherit; }
   /* Users column collapses into a muted suffix in the Hosting cell. */
   .table-head .th:nth-child(4),
   .row .c-users { display: none; }
+  /* The served-model chip lives only in the right pane on narrow screens. */
+  .row .model-chip { display: none; }
+  /* Client name and product get room to fit without ellipsis; Hosting shrinks instead. */
   .table-head,
-  .row { grid-template-columns: minmax(0, 30fr) minmax(0, 26fr) minmax(0, 30fr) 132px; column-gap: 10px; }
+  .row { grid-template-columns: minmax(0, 34fr) minmax(0, 21fr) minmax(0, 9fr) 132px; column-gap: 10px; }
+  /* Right-pane fact values stay on one line; full text is in the title attribute. */
+  .fact-value {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    overflow-wrap: normal;
+    word-break: normal;
+    hyphens: none;
+  }
   .host-users {
     display: inline;
     flex: none;

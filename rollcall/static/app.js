@@ -607,9 +607,15 @@
     el.cost.textContent = "$" + state.cost.toFixed(2);
     const entries = Object.keys(state.models).map(function (m) { return [m, state.models[m]]; });
     entries.sort(function (a, b) { return b[1] - a[1] || a[0].localeCompare(b[0]); });
-    el.models.textContent = entries.length
+    const fullModels = entries.length
       ? entries.map(function (e) { return e[0] + " ×" + e[1]; }).join(" · ")
       : "—";
+    el.models.title = fullModels;
+    // On narrow screens the header shows only the top model and "+N"; the title has the full breakdown.
+    const narrow = window.matchMedia && window.matchMedia("(max-width: 1500px)").matches;
+    el.models.textContent = narrow && entries.length > 1
+      ? entries[0][0] + " ×" + entries[0][1] + " +" + (entries.length - 1)
+      : fullModels;
     const n = state.knownClients.size;
     el.clientCount.textContent = n + (n === 1 ? " client" : " clients");
   }
@@ -1211,7 +1217,7 @@
           "div",
           { class: "fact-row" },
           h("span", { class: "fact-label" }, r.label),
-          h("span", { class: "fact-value" }, r.value),
+          h("span", { class: "fact-value", title: r.value }, r.value),
           r.chip || chip.cloneNode(true)
         )
       );
@@ -2138,6 +2144,12 @@
     updateFilterUi();
     updateRunButton();
     updateHeaderStats();
+    if (window.matchMedia) {
+      const mq = window.matchMedia("(max-width: 1500px)");
+      const onMq = function () { updateHeaderStats(); };
+      if (mq.addEventListener) mq.addEventListener("change", onMq);
+      else if (mq.addListener) mq.addListener(onMq);
+    }
     updateCounters();
     renderAll();
 
