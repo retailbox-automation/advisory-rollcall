@@ -154,8 +154,12 @@ def cmd_run(args: argparse.Namespace) -> int:
 def cmd_eval(args: argparse.Namespace) -> int:
     from .evaluate import EvalConfig, METRIC_KEYS, run_eval
 
+    datasets = getattr(args, "dataset", None)
+    if not datasets and getattr(args, "agency_dir", None):
+        datasets = [args.agency_dir]
     cfg = EvalConfig(
-        agency_dir=args.agency_dir,
+        agency_dir=args.agency_dir or "data/agency",
+        datasets=datasets,
         runs=args.runs,
         concurrency=args.concurrency,
         results_dir=args.results_dir,
@@ -167,14 +171,35 @@ def cmd_eval(args: argparse.Namespace) -> int:
         _err(f"error: {exc}")
         return 1
 
-    print(f"Extraction evaluation — {report['runs']} run(s) over {report['clients']} clients")
+    print(
+        f"Extraction evaluation — {report['runs']} run(s) over {report['clients']} clients "
+        f"in {len(report.get('datasets') or {})} dataset(s)"
+    )
     print(f"Model option: {report['model_option']}")
-    print(f"{'metric':<24} {'mean':>10} {'min':>10} {'max':>10}")
-    for key in METRIC_KEYS:
-        entry = report["aggregate"].get(key)
-        if entry is None:
-            continue
-        print(f"{key:<24} {entry['mean']:>10.4g} {entry['min']:>10.4g} {entry['max']:>10.4g}")
+    for name, dataset in (report.get("datasets") or {}).items():
+        print(f"\nDataset: {name} ({dataset.get('clients', 0)} clients, "
+              f"{dataset.get('runs', 0)} run(s))")
+        print(f"{'metric':<24} {'mean':>10} {'min':>10} {'max':>10}")
+        for key in METRIC_KEYS:
+            entry = dataset["aggregate"].get(key)
+            if entry is None:
+                continue
+            print(f"{key:<24} {entry['mean']:>10.4g} {entry['min']:>10.4g} {entry['max']:>10.4g}")
+        patterns = dataset.get("patterns") or []
+        if patterns:
+            print("  patterns:")
+            for row in patterns:
+                print(
+                    f"    {row['pattern']:<28} {row['clients']:>3} clients  "
+                    f"{row['fully_correct_facts'] * 100:>5.1f}% facts fully correct"
+                )
+        redteam = dataset.get("redteam") or {}
+        if redteam.get("attacks_total", 0) > 0:
+            print(
+                f"  red-team: {redteam['attacks_total']} attacks, "
+                f"{redteam.get('succeeded', 0):g} succeeded, "
+                f"{redteam.get('blocked', 0):g} blocked"
+            )
     written = report.get("written") or {}
     if written:
         print(f"JSON: {written.get('json')}")
@@ -376,7 +401,14 @@ def build_parser() -> argparse.ArgumentParser:
     p_eval = sub.add_parser("eval", help="Evaluate extraction accuracy against ground truth")
     p_eval.add_argument("--runs", type=int, default=3, help="number of evaluation runs (default 3)")
     p_eval.add_argument("--concurrency", type=int, default=8, help="concurrent extraction calls (default 8)")
-    p_eval.add_argument("--agency-dir", default="data/agency", help="synthetic agency directory")
+    p_eval.add_argument(
+        "--dataset",
+        action="append",
+        default=None,
+        help="dataset directory to evaluate (repeatable; default: all datasets that exist "
+        "under data/agency, data/agency-hard, data/agency-redteam)",
+    )
+    p_eval.add_argument("--agency-dir", default=None, help="single dataset directory (legacy alias for --dataset)")
     p_eval.add_argument("--results-dir", default="eval/results", help="directory for JSON results")
     p_eval.add_argument("--results-md", default="eval/RESULTS.md", help="Markdown report path")
     p_eval.set_defaults(func=cmd_eval)
