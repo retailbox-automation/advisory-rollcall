@@ -163,13 +163,15 @@ def test_health(monkeypatch, tmp_path):
     assert client.get("/api/health").json()["mode"] == "replay"
 
 
-def test_index_and_latest_404(tmp_path):
+def test_index_and_latest_empty(tmp_path):
     client = TestClient(create_app(make_settings(tmp_path)))
     page = client.get("/")
     assert page.status_code == 200
     assert "Run roll call" in page.text
     assert "sample data — fictional agency" in page.text
-    assert client.get("/api/runs/latest").status_code == 404
+    latest = client.get("/api/runs/latest")
+    assert latest.status_code == 200
+    assert latest.json() == {"run_id": None}
     assert client.get("/api/runs/nope").status_code == 404
     assert client.get("/api/runs/nope/events").status_code == 404
 

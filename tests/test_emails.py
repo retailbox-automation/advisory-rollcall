@@ -112,10 +112,13 @@ def test_build_messages_contains_client_issues_and_tone_rules():
     )
     assert [m["role"] for m in messages] == ["system", "user"]
     system, user = messages[0]["content"], messages[1]["content"]
-    assert "180 words" in system
+    assert "120 words" in system
+    assert "at most two advisory ids" in system
+    assert "and N more" in system
+    assert "Lead with what it means for this client" in system
+    assert "what we will do and when" in system
     assert "— Harbor & Pine Automation" in system
     assert "RCE" in system  # jargon example
-    assert "what happened" in system and "what it means for them" in system
     assert "Brightline Dental" in user
     assert "GHSA-2hp6-wg77-qcr7" in user
     assert "2.41.3" in user and "2.41.4" in user
@@ -169,6 +172,29 @@ def test_check_flags_unknown_ghsa_id():
 def test_check_accepts_short_two_part_version_from_fixed_in():
     allowed = allowed_tokens([make_fact()], [make_verdict()], [make_advisory()])
     draft = {"subject": "Update", "body": "We will move you to 2.41.4 soon."}
+    assert check(draft, allowed) == []
+
+
+def test_check_allows_summarising_unmentioned_advisory_ids_as_and_n_more():
+    advisories = [make_advisory()]
+    for suffix in ("aaaa-bbbb-cccc", "dddd-eeee-ffff", "gggg-hhhh-iiii"):
+        extra = make_advisory().model_copy(update={"ghsa_id": "GHSA-" + suffix})
+        advisories.append(extra)
+    verdicts = [
+        make_verdict(),
+        *[
+            make_verdict().model_copy(update={"ghsa_id": a.ghsa_id})
+            for a in advisories[1:]
+        ],
+    ]
+    allowed = allowed_tokens([make_fact()], verdicts, advisories)
+    draft = {
+        "subject": "Security update for Brightline Dental",
+        "body": (
+            "Your n8n 2.41.3 is affected by a security issue (GHSA-2hp6-wg77-qcr7) and 3 more. "
+            "We will update it to 2.41.4 this week."
+        ),
+    }
     assert check(draft, allowed) == []
 
 
