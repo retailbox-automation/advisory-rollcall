@@ -1,0 +1,18 @@
+From: Ana <ana@harbor-pine.test>
+To: Owen <owen@wrenfield-garden-centre.test>
+Date: 2026-03-24
+Subject: Re: monthly maintenance
+
+Hi Owen,
+
+bumped n8n to 2.49.0 on Tuesday
+
+n8n is hosted on our Hetzner box
+
+Best,
+Ana
+Harbor & Pine Automation
++1 (555) 010-1247
+
+> On 2026-03-22, Owen wrote:
+> Any news on the change we talked about?

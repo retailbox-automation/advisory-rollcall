@@ -1,0 +1,18 @@
+From: Dana <dana@harbor-pine.test>
+To: Theo <theo@redwood-studio.test>
+Date: 2026-07-09
+Subject: Re: automation check-in
+
+Hi Theo,
+
+upgraded n8n to 2.41.3 on Friday
+
+it's on our Hetzner box (ours)
+
+Best,
+Dana
+Harbor & Pine Automation
++1 (555) 010-6964
+
+> On 2026-07-02, Theo wrote:
+> Could we move the Friday sync to Thursday?

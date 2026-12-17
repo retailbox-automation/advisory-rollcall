@@ -1,0 +1,11 @@
+Quarry Hill Painting - weekly sync (2026-07-27)
+Attending: Priya, Luis (H&P), Sam (client)
+
+Notes:
+- Flowise is on their own VPS
+- Client asked for a small change to the contact form, approx 1 hr work
+
+Actions:
+- Priya to send July invoice reminder (acct still waiting)
+- Luis to check backups w/ client next wk
+- Sam to confirm access for the next change window (tbd)

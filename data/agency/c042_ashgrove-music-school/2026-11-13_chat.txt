@@ -1,0 +1,4 @@
+# H&P internal chat export - 2026-11-13 - Ashgrove Music School
+[13:44] Dana: still on some 11.x build
+[13:49] Priya: Directus sits behind their VPN, not public
+[13:52] Dana: yep, on it

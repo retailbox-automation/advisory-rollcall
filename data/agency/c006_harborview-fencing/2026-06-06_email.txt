@@ -1,0 +1,22 @@
+From: Luis <luis@harbor-pine.test>
+To: Nora <nora@harborview-fencing.test>
+Date: 2026-06-06
+Subject: Re: automation check-in
+
+Hi Nora,
+
+we updated n8n in September
+
+running v2026.10.2 of NocoDB
+
+n8n has a public webhook URL
+
+NocoDB sits behind their VPN, not public
+
+Best,
+Luis
+Harbor & Pine Automation
++1 (555) 010-5322
+
+> On 2026-05-30, Nora wrote:
+> Could we move the Friday sync to Thursday?

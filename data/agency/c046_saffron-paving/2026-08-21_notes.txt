@@ -1,0 +1,11 @@
+Saffron Paving - weekly sync (2026-08-21)
+Attending: Priya, Tom (H&P), Ivy (client)
+
+Notes:
+- running v12.3.0 of Directus
+- Ana flagged the seperate staging login is still active, clean it up
+
+Actions:
+- Priya to send August invoice reminder (acct still waiting)
+- Tom to check backups w/ client next wk
+- Ivy to confirm access for the next change window (tbd)

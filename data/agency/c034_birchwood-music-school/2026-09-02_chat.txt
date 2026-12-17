@@ -1,0 +1,4 @@
+# H&P internal chat export - 2026-09-02 - Birchwood Music School
+[13:20] Tom: Flowise is hosted on our Hetzner box (box-01)
+[13:25] Priya: Flowise has a public webhook URL
+[13:32] Tom: cool, ping me when it's done

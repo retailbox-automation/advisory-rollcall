@@ -1,0 +1,4 @@
+# H&P internal chat export - 2026-10-26 - Quarry Hill Painting
+[12:03] Priya: Flowise stayed on 3.1.4 after the Monday restart
+[12:06] Tom: Flowise has a public webhook URL
+[12:10] Priya: client ok with that?

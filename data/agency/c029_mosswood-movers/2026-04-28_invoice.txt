@@ -1,0 +1,9 @@
+HARBOR & PINE AUTOMATION
+Invoice #9642 – 2026-04-28
+Bill to: Mosswood Movers
+Terms: Net 14
+
+Managed hosting – n8n (our Hetzner box (box-02)) ... $40.00
+Automation changes – 3 hrs ... $225.00
+
+Total due: $265.00

@@ -1,0 +1,9 @@
+HARBOR & PINE AUTOMATION
+Invoice #9671 – 2026-10-03
+Bill to: Silverleaf Flooring
+Terms: Net 14
+
+Support retainer – n8n (their DigitalOcean droplet) ... $60.00
+Automation changes – 1 hr ... $75.00
+
+Total due: $135.00

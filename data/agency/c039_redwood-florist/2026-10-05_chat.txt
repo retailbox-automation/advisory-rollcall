@@ -1,0 +1,6 @@
+# H&P internal chat export - 2026-10-05 - Redwood Florist
+[13:38] Dana: should be on the latest Flowise build
+[13:44] Priya: it's on our Hetzner box (box-01) (ours)
+[13:46] Dana: Flowise has a public webhook URL
+[13:49] Priya: NocoDB came up in the call but we're not using it
+[13:51] Dana: sounds good, I'll update the sheet

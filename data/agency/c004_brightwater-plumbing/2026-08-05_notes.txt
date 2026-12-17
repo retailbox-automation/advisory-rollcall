@@ -1,0 +1,15 @@
+Brightwater Plumbing - weekly sync (2026-08-05)
+Attending: Luis, Ana (H&P), Dev (client)
+
+Notes:
+- checked Directus - it's on 12.6.1
+- somewhere around 2.4 I think
+- only Priya logs in to Directus
+- 2 people edit n8n workflows
+- we never finished the owner setup
+- Client says they recieve a lot of spam form submissions - keep an eye on it
+
+Actions:
+- Luis to send August invoice reminder (acct still waiting)
+- Ana to check backups w/ client next wk
+- Dev to confirm access for the next change window (tbd)

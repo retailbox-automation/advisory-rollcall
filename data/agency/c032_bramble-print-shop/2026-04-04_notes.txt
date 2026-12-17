@@ -1,0 +1,12 @@
+Bramble Print Shop - weekly sync (2026-04-04)
+Attending: Luis, Priya (H&P), Lena (client)
+
+Notes:
+- it's on our Hetzner box (box-02) (ours)
+- n8n sits behind their VPN, not public
+- btw the weekly report has a typo in the header, low priority
+
+Actions:
+- Luis to send April invoice reminder (acct still waiting)
+- Priya to check backups w/ client next wk
+- Lena to confirm access for the next change window (tbd)

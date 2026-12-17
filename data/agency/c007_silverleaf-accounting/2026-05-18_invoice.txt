@@ -1,0 +1,10 @@
+HARBOR & PINE AUTOMATION
+Invoice #2162 – 2026-05-18
+Bill to: Silverleaf Accounting
+Terms: Net 14
+
+Support retainer – Budibase (their DigitalOcean droplet) ... $45.00
+Support retainer – n8n (their Mac mini in the office) ... $60.00
+Automation changes – 3 hrs ... $225.00
+
+Total due: $330.00

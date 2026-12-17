@@ -1,0 +1,5 @@
+# H&P internal chat export - 2026-10-22 - Cedar & Co Physio
+[12:45] Dana: checked Flowise - it's on 3.1.2
+[12:47] Ana: only Priya logs in to Flowise
+[12:50] Dana: still deciding on n8n? No - parked it, not deployed
+[12:53] Ana: sounds good, I'll update the sheet

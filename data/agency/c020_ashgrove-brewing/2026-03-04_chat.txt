@@ -1,0 +1,4 @@
+# H&P internal chat export - 2026-03-04 - Ashgrove Brewing
+[15:44] Tom: n8n runs on their Synology NAS
+[15:48] Dana: n8n sits behind their VPN, not public
+[15:52] Tom: ok thanks, will do

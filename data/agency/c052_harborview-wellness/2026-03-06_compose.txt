@@ -1,0 +1,15 @@
+# Harborview Wellness - infra snapshot (2026-03-06)
+# Budibase is hosted on our Hetzner box
+services:
+  budibase:
+    image: budibase/budibase:4.5.0
+    restart: unless-stopped
+    ports:
+      - "10000:10000"
+    environment:
+      - PORT=10000
+    volumes:
+      - budibase_data:/data
+
+volumes:
+  budibase_data:

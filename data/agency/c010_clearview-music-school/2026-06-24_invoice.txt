@@ -1,0 +1,10 @@
+HARBOR & PINE AUTOMATION
+Invoice #3263 – 2026-06-24
+Bill to: Clearview Music School
+Terms: Net 14
+
+Managed hosting – Langflow (our Hetzner box (box-02)) ... $30.00
+Managed hosting – n8n (our Hetzner box (box-02)) ... $40.00
+Automation changes – 4 hrs ... $300.00
+
+Total due: $370.00

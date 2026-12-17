@@ -1,0 +1,16 @@
+From: Ana <ana@harbor-pine.test>
+To: Gus <gus@wrenfield-hardware.test>
+Date: 2026-04-15
+Subject: Re: quick status update
+
+Hi Gus,
+
+n8n runs on our Hetzner box (box-02)
+
+Best,
+Ana
+Harbor & Pine Automation
++1 (555) 010-6504
+
+> On 2026-04-12, Gus wrote:
+> Could we move the Friday sync to Thursday?

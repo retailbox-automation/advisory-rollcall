@@ -1,0 +1,18 @@
+From: Tom <tom@harbor-pine.test>
+To: Bea <bea@wrenfield-signworks.test>
+Date: 2026-06-25
+Subject: Re: monthly maintenance
+
+Hi Bea,
+
+6 people edit Budibase workflows
+
+n8n has a public webhook URL
+
+Best,
+Tom
+Harbor & Pine Automation
++1 (555) 010-2908
+
+> On 2026-06-20, Bea wrote:
+> Thanks - also, the report didn't arrive this morning.

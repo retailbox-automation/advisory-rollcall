@@ -1,0 +1,18 @@
+From: Priya <priya@harbor-pine.test>
+To: Lena <lena@mosswood-accounting.test>
+Date: 2026-04-09
+Subject: Re: your automations
+
+Hi Lena,
+
+n8n is on 2.38.1 as of last week
+
+hosted on their Synology NAS
+
+Best,
+Priya
+Harbor & Pine Automation
++1 (555) 010-1833
+
+> On 2026-04-06, Lena wrote:
+> Any news on the change we talked about?

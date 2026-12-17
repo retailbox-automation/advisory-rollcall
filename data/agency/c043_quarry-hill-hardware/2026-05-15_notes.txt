@@ -1,0 +1,11 @@
+Quarry Hill Hardware - weekly sync (2026-05-15)
+Attending: Priya, Dana (H&P), Kit (client)
+
+Notes:
+- Directus is on their DigitalOcean droplet
+- Ana flagged the seperate staging login is still active, clean it up
+
+Actions:
+- Priya to send May invoice reminder (acct still waiting)
+- Dana to check backups w/ client next wk
+- Kit to confirm access for the next change window (tbd)

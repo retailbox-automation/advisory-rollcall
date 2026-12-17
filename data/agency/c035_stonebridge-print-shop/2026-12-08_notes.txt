@@ -1,0 +1,12 @@
+Stonebridge Print Shop - weekly sync (2026-12-08)
+Attending: Luis, Tom (H&P), Ken (client)
+
+Notes:
+- Flowise is on v3.1.3 now
+- Flowise sits behind their VPN, not public
+- Ana flagged the seperate staging login is still active, clean it up
+
+Actions:
+- Luis to send December invoice reminder (acct still waiting)
+- Tom to check backups w/ client next wk
+- Ken to confirm access for the next change window (tbd)

@@ -1,0 +1,12 @@
+Wrenfield Hardware - weekly sync (2026-09-22)
+Attending: Tom, Luis (H&P), Gus (client)
+
+Notes:
+- n8n is on v3.4.1 now
+- n8n sits behind their VPN, not public
+- Client asked for a small change to the contact form, approx 1 hr work
+
+Actions:
+- Tom to send September invoice reminder (acct still waiting)
+- Luis to check backups w/ client next wk
+- Gus to confirm access for the next change window (tbd)
