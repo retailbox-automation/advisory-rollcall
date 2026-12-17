@@ -9,6 +9,7 @@ dependencies = [
     "uvicorn",
     "httpx",
     "pydantic>=2",
+    "mcp<2",
 ]
 
 [dependency-groups]

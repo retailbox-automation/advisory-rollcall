@@ -1,6 +1,6 @@
 """Command-line interface: ``python -m rollcall <command>``.
 
-Commands: ``synth``, ``fetch``, ``run``, ``eval``, ``savings``, ``probe``, ``serve``.
+Commands: ``synth``, ``fetch``, ``run``, ``eval``, ``savings``, ``probe``, ``serve``, ``mcp``.
 API keys are read from environment variables only (``FIREWORKS_API_KEY`` or the file
 named by ``ROLLCALL_FIREWORKS_KEY_FILE``) and are never printed.
 """
@@ -26,7 +26,7 @@ from .savings import SavingsReport, query_savings
 from .store import Store
 
 ACCOUNT_ENV = "ROLLCALL_FIREWORKS_ACCOUNT"
-SUBCOMMANDS = ("synth", "fetch", "run", "eval", "savings", "probe", "serve")
+SUBCOMMANDS = ("synth", "fetch", "run", "eval", "savings", "probe", "serve", "mcp")
 
 
 # --- shared helpers ------------------------------------------------------------------
@@ -366,6 +366,19 @@ def cmd_serve(args: argparse.Namespace) -> int:
     return 0
 
 
+# --- mcp -----------------------------------------------------------------------------
+
+
+def cmd_mcp(args: argparse.Namespace) -> int:
+    """Start the read-only MCP server over stdio (reads the SQLite store only)."""
+    try:
+        from .mcp_server import main as mcp_main
+    except ImportError as exc:
+        _err(f"error: the MCP server needs the 'mcp' package ({exc}); run `uv sync`")
+        return 1
+    return mcp_main()
+
+
 # --- parser --------------------------------------------------------------------------
 
 
@@ -428,6 +441,11 @@ def build_parser() -> argparse.ArgumentParser:
     p_serve.add_argument("--host", default="127.0.0.1", help="bind host (default 127.0.0.1)")
     p_serve.add_argument("--port", type=int, default=8000, help="bind port (default 8000)")
     p_serve.set_defaults(func=cmd_serve)
+
+    p_mcp = sub.add_parser(
+        "mcp", help="Start the read-only MCP server over stdio (reads ROLLCALL_DB, never sends)"
+    )
+    p_mcp.set_defaults(func=cmd_mcp)
 
     return parser
 
