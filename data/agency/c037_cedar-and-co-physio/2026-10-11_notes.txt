@@ -1,0 +1,16 @@
+Cedar & Co Physio - account notes (2026-10-11)
+Attending: Ana, Priya (H&P), Gus (client)
+
+Notes:
+- There's just one account in use — only Priya logs in to Flowise.
+- After the Thursday incident Priya bumped Flowise to 3.1.2 and the Monday report landed on time.
+- Gus mentioned n8n as a maybe for next year, not something we run.
+- They want the Friday check-in shifted to 9:30 because of the school run.
+- Someone changed the shared mailbox password, need the new one from the client.
+- Client says the printer is offline again, not really our problem.
+- Ana flagged that the separate staging login is still active, clean it up.
+
+Actions:
+- Priya to add the client's new starter to the handover notes
+- Priya to follow up on the broken Google Sheet sync
+- Gus to send over the new CSV export when it's ready

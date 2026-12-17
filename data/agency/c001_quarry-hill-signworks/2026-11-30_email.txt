@@ -1,0 +1,20 @@
+From: Ana <ana@harbor-pine.test>
+To: Ivy <ivy@quarry-hill-signworks.test>
+Date: 2026-11-30
+Subject: Re: Friday catch-up
+
+Hi Ivy,
+
+Hope things are going well on your side. CSV import ran fine after we stripped the duplicate headers. Booked the next review call for the first week of the month, invite sent. They keep editing the sheet while the sync runs, which causes duplicates. The invoice export to the shared sheet stopped overnight, needs a re-run. Reminder to send the welcome notes to the client's new starter.
+
+Flowise has been on v3.1.4 since the Wednesday maintenance window and the new starter can pick up purchase orders now. Luis upgraded n8n to v2.41.5 last night and the weekly digest is going out at 7am again. There's just one account in use — only Ana logs in to Flowise. n8n sits on their own VPS; access goes through Ivy when we need it. From outside you can't see n8n at all; it's behind their VPN.
+
+New office hours from next month: 8:30 to 5, closed for lunch 12 to 1. They hired a second bookkeeper, she starts after the holidays. Pls recieve the updated scedule, I seperate d the notes into two files. The shared drive is nearly full, client will clear out old exports. They're switching banks next month, so the payment details will change.
+
+Best,
+Ana
+Harbor & Pine Automation
++1 (555) 010-2374
+
+> On 2026-11-26, Ivy wrote:
+> The invoice came through fine, thanks. One question about the hosting line.

@@ -1,0 +1,20 @@
+From: Luis <luis@harbor-pine.test>
+To: Kit <kit@redwood-florist.test>
+Date: 2026-10-08
+Subject: Re: quick status update
+
+Hi Kit,
+
+Just checking in after the call on Friday. Client asked to move the weekly sync to Thursdays from next month. They said the invoice is with their bookkeeper and will be paid this week. Client asked for the invoice to be split across two cost centres.
+
+Flowise was set up from the current image at the time; nobody recorded the tag. The Flowise webhook URL is public — the lead form needs it that way. They asked about NocoDB on the call but we went with Flowise.
+
+Backup job ran fine over the weekend, logs look clean. They want the Friday check-in shifted to 9:30 because of the school run. Spam form submissions tripled this week, most of it is nonsense links.
+
+Best,
+Luis
+Harbor & Pine Automation
++1 (555) 010-1565
+
+> On 2026-09-30, Kit wrote:
+> The invoice came through fine, thanks. One question about the hosting line.

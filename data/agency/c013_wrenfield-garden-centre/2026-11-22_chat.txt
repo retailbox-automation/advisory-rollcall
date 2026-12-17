@@ -1,0 +1,6 @@
+# H&P internal chat export - 2026-11-22 - Wrenfield Garden Centre
+[13:26] Dana: Still deciding on Flowise? No, it was parked and never deployed.
+[13:32] Ana: The latest note from Dana says n8n is on 2.50.8 and the nightly sync has run clean ever since.
+[13:35] Dana: client ok with that?
+[13:40] Ana: can we push the call to thurs?
+[13:43] Dana: yep, all green

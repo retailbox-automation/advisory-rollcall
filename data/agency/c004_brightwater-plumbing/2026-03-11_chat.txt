@@ -1,5 +1,0 @@
-# H&P internal chat export - 2026-03-11 - Brightwater Plumbing
-[13:50] Priya: Directus is hosted on our Hetzner box (box-02)
-[13:54] Dana: it's on our Hetzner box (ours)
-[14:00] Priya: n8n sits behind their VPN, not public
-[14:06] Dana: yep, on it

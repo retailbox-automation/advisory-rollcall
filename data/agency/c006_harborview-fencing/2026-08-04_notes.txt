@@ -1,0 +1,22 @@
+Harborview Fencing - client call notes (2026-08-04)
+Attending: Tom, Ana (H&P), Nora (client)
+
+Notes:
+- Sheet sync is throwing a permissions error since Tuesday, still looking.
+- NocoDB was moved onto our Zeabur project when we rebuilt the stack.
+- Client asked why the sheet was missing a week of rows, looks like a failed sync.
+- Still waiting on the supplier CSV, they keep changing the column order.
+- The NocoDB instance is internal only — it sits behind their VPN, not public.
+- Luis says n8n gets updated automatically, so no idea what it's on today.
+- For now only Ana logs in to n8n; the rest of the team gets the emailed summary.
+- New hire on their side will be handling the daily admin, asked for a walkthrough.
+- Quick check: NocoDB is running v2026.10.2 and the client said the runs feel snappier.
+- Booked the next review call for the first week of the month, invite sent.
+- They asked for a copy of the handover document in plain language.
+- We should tidy up the old test records before the next review.
+- Half the CSV import rows have the wrong date format, fixing by hand.
+
+Actions:
+- Ana to follow up on the broken Google Sheet sync
+- Tom to chase the overdue invoice and confirm the payment date
+- Ana to add the client's new starter to the handover notes

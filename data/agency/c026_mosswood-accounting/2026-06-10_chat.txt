@@ -1,0 +1,6 @@
+# H&P internal chat export - 2026-06-10 - Mosswood Accounting
+[11:44] Priya: works for me
+[11:47] Dana: holiday hours start next week right?
+[11:51] Priya: n8n is exposed publicly because the booking widget calls its webhook.
+[11:57] Dana: can we push the call to thurs?
+[12:03] Priya: new hire starts monday apparently

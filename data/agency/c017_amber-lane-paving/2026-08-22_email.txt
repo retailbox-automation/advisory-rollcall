@@ -1,0 +1,20 @@
+From: Luis <luis@harbor-pine.test>
+To: Ivy <ivy@amber-lane-paving.test>
+Date: 2026-08-22
+Subject: Re: a few updates from us
+
+Hi Ivy,
+
+Hope things are going well on your side. Client wants all invoices sent to the shared mailbox from now on.
+
+Our side hosts n8n on our Hetzner box (box-01) and monitors it overnight.
+
+They want the reminder emails to go out an hour later. They're switching banks next month, so the payment details will change.
+
+Best,
+Luis
+Harbor & Pine Automation
++1 (555) 010-8425
+
+> On 2026-08-19, Ivy wrote:
+> The invoice came through fine, thanks. One question about the hosting line.

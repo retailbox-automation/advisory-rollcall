@@ -1,0 +1,20 @@
+From: Tom <tom@harbor-pine.test>
+To: Ivy <ivy@ashgrove-brewing.test>
+Date: 2026-11-17
+Subject: Re: a few updates from us
+
+Hi Ivy,
+
+Quick update from us this week. Client is closed for a staff training day on the 14th, so no change window then. Client says the printer is offline again, not really our problem. Finance queried a line on the last invoice, waiting on a breakdown. Client asked why the sheet was missing a week of rows, looks like a failed sync.
+
+n8n is an older 2.x build — Dana didn't want to touch it before the busy season. 5 people edit n8n workflows right now, across two teams. Budibase came up again in the meeting, but nothing is deployed there. We migrated them off Zapier onto n8n in the spring and they haven't looked back.
+
+The CSV import failed on row 42 because of a stray quote. The enquiry form sent 40 spam messages over the weekend. Sent a second reminder for the outstanding balance, due by Friday. New hire on their side will be handling the daily admin, asked for a walkthrough.
+
+Best,
+Tom
+Harbor & Pine Automation
++1 (555) 010-7484
+
+> On 2026-11-10, Ivy wrote:
+> Could we move the Friday sync to Thursday?

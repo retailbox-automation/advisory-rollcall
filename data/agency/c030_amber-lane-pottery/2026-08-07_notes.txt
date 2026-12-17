@@ -1,0 +1,19 @@
+Amber Lane Pottery - catch-up (2026-08-07)
+Attending: Luis, Tom (H&P), Dev (client)
+
+Notes:
+- We turned on the form's built-in captcha to cut down the spam.
+- Client asked us to block the spam coming through the contact form.
+- We migrated them off Zapier onto n8n in the spring and they haven't looked back.
+- Client asked for a small tweak to the contact form, about an hour of work.
+- Need to clean up the CSV export before importing the contact list.
+- Everything for n8n sits on our Zeabur project, so we can restart it remotely.
+- Small billing question from the client, Ana is handling it.
+- n8n got updated to v2.49.0 before the weekend and the client said the runs feel snappier.
+- The n8n instance is internal only — it sits behind their VPN, not public.
+- New office hours from next month: 8:30 to 5, closed for lunch 12 to 1.
+- The dashboard is showing last month's numbers, probably a cached view.
+
+Actions:
+- Tom to follow up on the broken Google Sheet sync
+- Luis to send the August invoice reminder (acct still waiting)

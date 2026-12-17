@@ -1,0 +1,20 @@
+From: Dana <dana@harbor-pine.test>
+To: Hana <hana@larkspur-auto-repair.test>
+Date: 2026-11-16
+Subject: Re: invoice and next steps
+
+Hi Hana,
+
+Just checking in after the call on Thursday. Client asked why the sheet was missing a week of rows, looks like a failed sync. New office hours from next month: 8:30 to 5, closed for lunch 12 to 1.
+
+n8n got updated to 2.38.0 before the weekend and the quote-request workflow stopped timing out. n8n is exposed publicly because the booking widget calls its webhook.
+
+The Google Sheet sync broke again after someone renamed a tab. We reconnected the Google Sheet sync after the client changed its sharing settings.
+
+Best,
+Dana
+Harbor & Pine Automation
++1 (555) 010-5558
+
+> On 2026-11-11, Hana wrote:
+> We have a new starter on Monday, can she get a login?

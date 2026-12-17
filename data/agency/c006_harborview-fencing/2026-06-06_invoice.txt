@@ -1,0 +1,11 @@
+HARBOR & PINE AUTOMATION
+Invoice #4810 – 2026-06-06
+Bill to: Harborview Fencing
+Terms: Net 14
+
+Managed hosting for NocoDB on our Zeabur project (monthly) ... $30.00
+Managed hosting for n8n on our Zeabur project (monthly) ... $40.00
+Form spam filter setup and captcha ... $65.00
+Monthly monitoring and health checks ... $35.00
+
+Total due: $170.00

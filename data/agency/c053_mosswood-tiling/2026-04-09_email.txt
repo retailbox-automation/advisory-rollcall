@@ -1,0 +1,20 @@
+From: Dana <dana@harbor-pine.test>
+To: Dev <dev@mosswood-tiling.test>
+Date: 2026-04-09
+Subject: Re: monthly maintenance
+
+Hi Dev,
+
+Quick update from us this week. New office hours from next month: 8:30 to 5, closed for lunch 12 to 1.
+
+Our side hosts Budibase on our Zeabur project and monitors it overnight.
+
+The invoice export to the shared sheet stopped overnight, needs a re-run. Client asked if we can add their logo to the report header.
+
+Best,
+Dana
+Harbor & Pine Automation
++1 (555) 010-1324
+
+> On 2026-04-02, Dev wrote:
+> Can you check the workflow that pushes invoices to the sheet? It stopped again.

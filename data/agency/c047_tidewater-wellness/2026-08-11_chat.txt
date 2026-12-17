@@ -1,3 +1,0 @@
-# H&P internal chat export - 2026-08-11 - Tidewater Wellness
-[15:23] Dana: Directus is hosted on our Hetzner box (box-02)
-[15:26] Ana: sounds good, I'll update the sheet

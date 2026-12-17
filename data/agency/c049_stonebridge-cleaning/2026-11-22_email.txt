@@ -1,0 +1,20 @@
+From: Luis <luis@harbor-pine.test>
+To: Kit <kit@stonebridge-cleaning.test>
+Date: 2026-11-22
+Subject: Re: a few updates from us
+
+Hi Kit,
+
+Thanks for the note earlier — sorry for the slow reply. Client wants the old contacts moved over by CSV rather than retyped. Form spam is mostly crypto junk, easy enough to filter. They asked for a copy of the handover document in plain language.
+
+The NocoDB stack is hosted on their Synology NAS, not by us. Right now 4 people edit NocoDB workflows, mostly the ops team. Yes, NocoDB is publicly exposed — the order form posts to its webhook URL.
+
+Sheet sync is throwing a permissions error since Tuesday, still looking. The Google Sheet sync broke again after someone renamed a tab. Client's new admin starts next week, we should add her to the handover notes.
+
+Best,
+Luis
+Harbor & Pine Automation
++1 (555) 010-5960
+
+> On 2026-11-20, Kit wrote:
+> Please send the updated quote when you get a moment.

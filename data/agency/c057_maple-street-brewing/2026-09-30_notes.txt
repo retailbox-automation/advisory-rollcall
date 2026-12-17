@@ -1,0 +1,16 @@
+Maple Street Brewing - account notes (2026-09-30)
+Attending: Priya, Luis (H&P), Fay (client)
+
+Notes:
+- Langflow has been on 1.11.0 since the Thursday maintenance window and the quote-request workflow stopped timing out.
+- Langflow is set up on our Hetzner box (box-02) with daily snapshots.
+- The weekly report pushes to a sheet that keeps hitting the row limit.
+- They're switching banks next month, so the payment details will change.
+- Client complained about spam in the form inbox, forwarded a few examples.
+- Client asked to move the weekly sync to Thursdays from next month.
+- We checked and only Luis logs in to Langflow — no shared accounts.
+
+Actions:
+- Luis to check backups with the client next week
+- Fay to send over the new CSV export when it's ready
+- Fay to share the updated office hours for the holiday period

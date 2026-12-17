@@ -1,0 +1,7 @@
+# H&P internal chat export - 2026-08-05 - Willowbrook Solar
+[12:14] Dana: The NocoDB instance is internal only — it sits behind their VPN, not public.
+[12:18] Luis: yep, on it
+[12:21] Priya: ok thanks, will do
+[12:23] Dana: i'll take a look after lunch
+[12:28] Luis: n8n is exposed publicly because the booking widget calls its webhook.
+[12:32] Dana: typo in the weekly report header, fixing

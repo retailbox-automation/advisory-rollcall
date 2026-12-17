@@ -1,0 +1,18 @@
+From: Luis <luis@harbor-pine.test>
+To: Kit <kit@quarry-hill-hardware.test>
+Date: 2026-09-16
+Subject: Re: a few updates from us
+
+Hi Kit,
+
+A few things to flag from our side this week. Client wants the old contacts moved over by CSV rather than retyped.
+
+Added a honeypot to the form, spam submissions dropped to almost nothing. They're on holiday from the 22nd to the 29th, so keep deploys out of that week.
+
+Best,
+Luis
+Harbor & Pine Automation
++1 (555) 010-6262
+
+> On 2026-09-12, Kit wrote:
+> Could we move the Friday sync to Thursday?

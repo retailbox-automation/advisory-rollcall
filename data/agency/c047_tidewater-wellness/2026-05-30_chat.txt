@@ -1,0 +1,7 @@
+# H&P internal chat export - 2026-05-30 - Tidewater Wellness
+[13:04] Dana: Quick check: Directus is running v12.7.0 and the lead intake form is writing to the CRM again.
+[13:07] Luis: did the backup run last night?
+[13:10] Dana: invoice still unpaid btw
+[13:13] Luis: About 3 people edit Directus workflows and Dev manages the logins.
+[13:15] Dana: chasing them again tomorrow
+[13:21] Luis: can we push the call to thurs?

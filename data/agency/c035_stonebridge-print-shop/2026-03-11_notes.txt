@@ -1,0 +1,12 @@
+Stonebridge Print Shop - weekly sync (2026-03-11)
+Attending: Ana, Tom (H&P), Ken (client)
+
+Notes:
+- Reminder to send the welcome notes to the client's new starter.
+- Ana flagged that the separate staging login is still active, clean it up.
+- We should update the contact list now that the client has a new hire.
+- The Flowise stack is hosted on their DigitalOcean droplet, not by us.
+
+Actions:
+- Tom to add the client's new starter to the handover notes
+- Ana to send the March invoice reminder (acct still waiting)

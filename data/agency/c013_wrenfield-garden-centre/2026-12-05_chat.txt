@@ -1,4 +1,0 @@
-# H&P internal chat export - 2026-12-05 - Wrenfield Garden Centre
-[15:06] Dana: n8n stayed on 2.50.8 after the Thursday restart
-[15:13] Ana: we looked at Flowise last year, nothing live there
-[15:16] Dana: yep, on it

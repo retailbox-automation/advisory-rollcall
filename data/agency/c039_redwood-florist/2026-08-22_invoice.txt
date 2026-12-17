@@ -1,9 +1,0 @@
-HARBOR & PINE AUTOMATION
-Invoice #3446 – 2026-08-22
-Bill to: Redwood Florist
-Terms: Net 14
-
-Managed hosting – Flowise (our Hetzner box (box-01)) ... $30.00
-Automation changes – 1 hr ... $75.00
-
-Total due: $105.00

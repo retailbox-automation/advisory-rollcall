@@ -1,0 +1,11 @@
+HARBOR & PINE AUTOMATION
+Invoice #5952 – 2026-10-20
+Bill to: Clearview Dental
+Terms: Net 14
+
+Backup check and runbook update ... $60.00
+Sheet sync fix and testing ... $75.00
+Form spam filter setup and captcha ... $65.00
+Monthly monitoring and health checks ... $35.00
+
+Total due: $235.00

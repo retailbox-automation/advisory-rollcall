@@ -1,0 +1,7 @@
+# H&P internal chat export - 2026-08-08 - Birchwood Music School
+[14:02] Luis: Flowise stayed on v3.1.4 after the Friday restart and the Monday report landed on time.
+[14:04] Priya: yep, all green
+[14:07] Luis: There's just one account in use — only Ana logs in to Flowise.
+[14:10] Priya: client ok with that?
+[14:12] Luis: yes, office closed fri
+[14:16] Priya: holiday hours start next week right?

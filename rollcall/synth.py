@@ -6,6 +6,11 @@ email threads, invoices, compose snippets, chat exports) full of the messiness a
 real agency produces: exact and approximate versions, docker tags, conflicting
 dates, decoys, hosting and exposure notes.
 
+Every fact sentence names its product, so a careful reader can attribute each
+fact unambiguously. Around the facts sits plenty of everyday agency noise
+(scheduling, invoices, broken sheet syncs, form spam, CSV imports, holiday
+hours, new hires, typos, quoted replies and signatures).
+
 The same seed always produces byte-identical files. ``generate`` returns a dict
 with the output directory, client count, pattern counters and product counts.
 """
@@ -64,6 +69,15 @@ SERVICE_INFO = {
     "langflow": ("7860", "LANGFLOW_PORT=7860", "/app/data"),
 }
 
+EXTRA_ENVS = {
+    "n8n": ["GENERIC_TIMEZONE=Europe/Berlin", "N8N_ENCRYPTION_KEY=${N8N_ENCRYPTION_KEY}"],
+    "flowise": ["TZ=Europe/Berlin", "LOG_LEVEL=info"],
+    "directus": ["TZ=Europe/Berlin", "PUBLIC_URL=https://{slug}.test"],
+    "nocodb": ["TZ=Europe/Berlin", "NC_AUTH_JWT_SECRET=${NC_AUTH_JWT_SECRET}"],
+    "budibase": ["TZ=Europe/Berlin", "LOG_LEVEL=info"],
+    "langflow": ["TZ=Europe/Berlin", "LANGFLOW_LOG_LEVEL=info"],
+}
+
 PREFIXES = [
     "Copperline", "Maple Street", "Harborview", "Pinecrest", "Birchwood", "Cedar & Co",
     "Willowbrook", "Amber Lane", "Silverleaf", "Ironwood", "Bluebird", "Juniper",
@@ -101,14 +115,434 @@ OTHER_VERSIONS = {
 }
 
 APPROX_LINES = {
-    "n8n": ["still on some 1.x build", "on a 2.4x-ish build", "somewhere around 2.4 I think",
-            "2.x-ish, not sure of the patch", "looks like a 2.4x build"],
-    "flowise": ["3.1x-ish", "still on some 3.x build", "3.0-ish probably"],
-    "directus": ["11.x-ish", "still on some 11.x build", "around 12.x"],
-    "nocodb": ["still on a 2026.x build", "some 2026.x build from the autumn", "2026.x-ish"],
-    "budibase": ["4.2x-ish", "still on some 4.x build", "4.x-ish"],
-    "langflow": ["1.1x-ish", "still on some 1.x build", "1.10-ish"],
+    "n8n": [
+        "still on some 1.x build", "on a 2.4x-ish build", "somewhere around 2.4 I think",
+        "2.x-ish, not sure of the patch", "looks like a 2.4x build", "an older 2.x build",
+        "one of the 1.x releases", "some 2.4-ish build",
+    ],
+    "flowise": [
+        "3.1x-ish", "still on some 3.x build", "3.0-ish probably", "one of the early 3.x builds",
+        "around 3.1 I think", "an older 3.x build",
+        "3.1-ish, can't read the exact tag", "some 3.0 or 3.1 build",
+    ],
+    "directus": [
+        "11.x-ish", "still on some 11.x build", "around 12.x", "one of the 11.x releases",
+        "12.x-ish I think", "an older 12.x build",
+        "some 11.x or early 12.x build", "11-ish probably",
+    ],
+    "nocodb": [
+        "still on a 2026.x build", "an older 2026.x build", "2026.x-ish",
+        "one of the 2026.x releases", "a 2026.x build, not sure which",
+        "2026.10-ish probably", "some older 2026.x build", "2026.x something",
+    ],
+    "budibase": [
+        "4.2x-ish", "still on some 4.x build", "4.x-ish", "one of the 4.2 builds",
+        "4.3-ish probably", "an older 4.x build", "some 4.x release",
+        "4.2 or 4.3 I think",
+    ],
+    "langflow": [
+        "1.1x-ish", "still on some 1.x build", "1.10-ish", "one of the 1.1x releases",
+        "1.12-ish probably", "an older 1.x build", "some 1.1x build",
+        "1.11 or 1.12 I think",
+    ],
 }
+
+# ---------------------------------------------------------------------------
+# Phrase banks: at least 8 phrasings for every kind of fact sentence.
+# Every template names the product (or the decoy product) explicitly.
+
+VERSION_CONTEXTS = [
+    "the invoice flow came back straight away",
+    "the nightly sync has run clean ever since",
+    "the lead intake form is writing to the CRM again",
+    "the Monday report landed on time",
+    "the quote-request workflow stopped timing out",
+    "the stock alerts are back on schedule",
+    "the new starter can pick up purchase orders now",
+    "the client said the runs feel snappier",
+    "the contact form stopped throwing errors",
+    "the weekly digest is going out at 7am again",
+]
+
+PHRASE_BANKS: dict[str, list[str]] = {
+    "version": [
+        "After the {day} incident {staff} bumped {disp} to {v} and {ctx}",
+        "{disp} is on {v} now — {ctx}",
+        "{staff} upgraded {disp} to {v} last night and {ctx}",
+        "Quick check: {disp} is running {v} and {ctx}",
+        "We moved {disp} to {v} on {day}; {ctx}",
+        "{disp} stayed on {v} after the {day} restart and {ctx}",
+        "The latest note from {staff} says {disp} is on {v} and {ctx}",
+        "We confirmed on the {day} call that {disp} is on {v} — {ctx}",
+        "{disp} has been on {v} since the {day} maintenance window and {ctx}",
+        "During the {day} call {staff} saw {disp} on {v} and {ctx}",
+        "We pinned {disp} at {v} for now because {ctx}",
+        "{disp} got updated to {v} before the weekend and {ctx}",
+    ],
+    "conflict_old": [
+        "Back at the start, {disp} was still on {old_v} before we took over the account",
+        "The handover notes say {disp} was on {old_v} at the time",
+        "When we first audited the stack, {disp} was on {old_v}",
+        "Older notes show {disp} running {old_v}, which is well out of date now",
+        "{staff} remembers {disp} being on {old_v} back at handover",
+        "At the start of the contract {disp} was on {old_v} and we planned an upgrade",
+        "The first backup log lists {disp} on {old_v}",
+        "We inherited {disp} on {old_v} and left it alone for a while",
+        "Originally the client was still running {disp} {old_v}",
+        "First pass on the account: {disp} on {old_v}, nothing documented beyond that",
+    ],
+    "docker_tag": [
+        "Pinned {disp} to {version} after the {month} rollback — do not bump without a snapshot",
+        "{disp} image is fixed at {version} for now; the client signs off on upgrades",
+        "Compose snapshot shows {disp} on {version}, taken during the {month} maintenance window",
+        "We rolled {disp} back to {version} and left it there over the holidays",
+        "{disp} {version} is what is actually running here on the box",
+        "Keep {disp} at {version} until the webhook retry issue is closed",
+        "{disp} is on {version} in this stack; the volume below holds the workflows",
+        "Last deploy set {disp} to {version} and restarted the container",
+        "Image tag for {disp} is {version} — check the release notes before changing it",
+        "This box runs {disp} {version} behind the reverse proxy",
+    ],
+    "approximate": [
+        "{disp} is {approx} — {staff} didn't want to touch it before the busy season",
+        "From what {staff} could see, {disp} is {approx}",
+        "The client thinks {disp} is {approx}, and nobody has checked properly",
+        "{disp} is {approx} and the upgrade is still on the backlog",
+        "Last time {staff} looked, {disp} was {approx}",
+        "We never wrote the exact number down, but {disp} is {approx}",
+        "{disp} came across as {approx} during the {day} check-in",
+        "Not sure of the patch level — {disp} is {approx}",
+        "{contact} says {disp} is {approx} and asked us to leave it for now",
+        "Quick look at {disp} suggests it is {approx}",
+    ],
+    "implied": [
+        "We updated {disp} a while back but didn't write down which build",
+        "{disp} should be on the latest stable, though I couldn't confirm the number",
+        "Did the {disp} upgrade a while back and forgot to note the version",
+        "{disp} is on whatever the latest stable was when we set it up",
+        "The {disp} install was refreshed earlier this year, version unknown",
+        "{staff} says {disp} gets updated automatically, so no idea what it's on today",
+        "{disp} was set up from the current image at the time; nobody recorded the tag",
+        "We know {disp} was upgraded at some point, exact version not noted",
+        "{disp} is kept reasonably up to date by {contact}, but we never logged the version",
+        "The {disp} box was rebuilt earlier this year and the version wasn't written down",
+    ],
+    "hosting_ours": [
+        "{disp} runs on {label} and we handle the backups and restarts",
+        "We host {disp} on {label} alongside a couple of other client stacks",
+        "{disp} lives on {label}, in the same project as the agency tooling",
+        "The {disp} container is on {label}; {staff} has root access",
+        "We keep {disp} on {label} and patch it during the monthly window",
+        "{disp} is set up on {label} with daily snapshots",
+        "You'll find {disp} on {label} under our maintenance retainer",
+        "Everything for {disp} sits on {label}, so we can restart it remotely",
+        "{disp} was moved onto {label} when we rebuilt the stack",
+        "Our side hosts {disp} on {label} and monitors it overnight",
+    ],
+    "hosting_client": [
+        "{disp} runs on {label} and the client's IT contact keeps an eye on it",
+        "They host {disp} on {label}; we only have a login for the admin panel",
+        "{disp} lives on {label}; {contact} gave us the admin login",
+        "The client keeps {disp} on {label} and handles the operating system updates",
+        "{disp} is installed on {label} — {contact} sent us the login details",
+        "They chose to run {disp} on {label} rather than move it to our boxes",
+        "{disp} sits on {label}; access goes through {contact} when we need it",
+        "Their team put {disp} on {label} before we took over support",
+        "{disp} is on {label} and we connect to it through the client's network",
+        "The {disp} stack is hosted on {label}, not by us",
+    ],
+    "hosting_vendor_cloud": [
+        "{disp} is on {label} under the client's own account, so the vendor handles the servers",
+        "They pay for {disp} directly on {label}; we only look after the workflows",
+        "{disp} runs on {label} and we have no server access at all",
+        "The client moved {disp} to {label} last year and manages the billing themselves",
+        "{disp} is hosted by the vendor on {label} — upgrades are out of our hands",
+        "Nothing for {disp} is on our boxes; it's on {label} with their own login",
+        "{disp} is a {label} subscription, so the client's account owns the instance",
+        "We help with {disp} on {label} but the client owns the tenant",
+        "{disp} sits on {label} and the vendor pushes updates automatically",
+        "Their {disp} account is on {label}; we just connect through the API",
+    ],
+    "exposure_one_user": [
+        "Right now only {name} logs in to {disp}, and everyone else just reads the reports",
+        "As far as we know only {name} logs in to {disp}; {contact} hasn't asked for extra seats",
+        "At the moment only {name} logs in to {disp}, so access is easy to manage",
+        "We checked and only {name} logs in to {disp} — no shared accounts",
+        "On the {day} call {contact} confirmed that only {name} logs in to {disp}",
+        "For now only {name} logs in to {disp}; the rest of the team gets the emailed summary",
+        "Access is simple: only {name} logs in to {disp}",
+        "There's just one account in use — only {name} logs in to {disp}",
+        "These days only {name} logs in to {disp}, so there's little to clean up on the user side",
+        "The client told us that only {name} logs in to {disp}",
+    ],
+    "exposure_multi_user": [
+        "Right now {count} people edit {disp} workflows, mostly the ops team",
+        "About {count} people edit {disp} workflows and {contact} manages the logins",
+        "On the client side {count} people edit {disp} workflows; we have one admin seat",
+        "The client said {count} people edit {disp} workflows day to day",
+        "We counted {count} people edit {disp} workflows in the shared account",
+        "At present {count} people edit {disp} workflows, spread across two teams",
+        "{count} people edit {disp} workflows right now, across two teams",
+        "{contact} mentioned {count} people edit {disp} workflows and asked for one more seat",
+        "Since the new starter joined, {count} people edit {disp} workflows",
+        "As far as the client knows, {count} people edit {disp} workflows",
+    ],
+    "exposure_public": [
+        "{disp} has a public webhook URL that the contact form posts to",
+        "The {disp} instance is reachable from the internet on a public webhook URL",
+        "{disp} is exposed publicly because the booking widget calls its webhook",
+        "They keep {disp} open to the internet so the website can trigger workflows",
+        "{disp} has a public webhook URL and a valid certificate, so it's reachable from anywhere",
+        "We confirmed {disp} answers on its public webhook URL from outside the office",
+        "The {disp} webhook URL is public — the lead form needs it that way",
+        "Anyone on the internet can hit the {disp} webhook URL, which is how the client wants it",
+        "{disp} is reachable from the internet; the public webhook URL is in the site's scripts",
+        "Yes, {disp} is publicly exposed — the order form posts to its webhook URL",
+    ],
+    "exposure_vpn": [
+        "{disp} sits behind their VPN and is not reachable from the internet",
+        "The {disp} instance is internal only — it sits behind their VPN, not public",
+        "We can only reach {disp} through the client's VPN, so it isn't exposed publicly",
+        "{disp} is not public; access goes through the office VPN",
+        "They keep {disp} behind their VPN, which is fine for now",
+        "{disp} is firewalled to the office network and only reachable over their VPN",
+        "There's no public URL for {disp} — it's behind their VPN",
+        "{disp} is internal only, behind the client's VPN, so nothing on the internet can reach it",
+        "From outside you can't see {disp} at all; it's behind their VPN",
+        "{disp} is only accessible over their VPN, not exposed to the internet",
+    ],
+    "exposure_owner_setup": [
+        "We never finished the {disp} owner setup, so the first person to open it could claim the admin account",
+        "The {disp} owner setup was never finished — anyone who reaches the URL can claim it",
+        "Somehow the {disp} owner setup was never finished and the instance is still waiting for its first admin",
+        "{staff} noticed the {disp} owner setup was never finished when checking the login screen",
+        "Because the {disp} owner setup was never finished, the setup wizard is still open to anyone",
+        "We never finished the {disp} owner setup after the install and forgot about it",
+        "The {disp} instance still shows the first-run wizard because the owner setup was never finished",
+        "On {disp} the owner setup was never finished, so there is no real admin yet",
+        "Nobody completed the admin account — the {disp} owner setup was never finished",
+        "The {disp} owner setup was never finished; we should sort that before anything else",
+    ],
+    "decoy": [
+        "They asked about {decoy} on the call but we went with {chosen}",
+        "{decoy} came up again in the meeting, but nothing is deployed there",
+        "We looked at {decoy} last year and parked it — the live stack is {chosen}",
+        "Still deciding on {decoy}? No, it was parked and never deployed",
+        "{contact} mentioned {decoy} as a maybe for next year, not something we run",
+        "There's a quote from the spring for {decoy}, but they went with {chosen} instead",
+        "{decoy} was on the wish list, but we never installed it",
+        "We demoed {decoy} once; it's not in use and the client stuck with {chosen}",
+        "Someone asked whether {decoy} would be cheaper, but no decision and nothing running",
+        "Ignore the {decoy} mention in the old proposal — it was never set up",
+    ],
+}
+
+# ---------------------------------------------------------------------------
+# Noise banks. None of these lines may contain a tracked product alias.
+
+SCHEDULE_NOISE = [
+    "Client asked to move the weekly sync to Thursdays from next month",
+    "They want the Friday check-in shifted to 9:30 because of the school run",
+    "Booked the next review call for the first week of the month, invite sent",
+    "Client is closed for a staff training day on the 14th, so no change window then",
+    "Asked them to confirm the change window for the server patching next week",
+    "They're on holiday from the 22nd to the 29th, so keep deploys out of that week",
+    "Rescheduled the monthly review to the Wednesday after the bank holiday",
+    "Client asked for a short call before their busy season starts",
+    "Team is off on the 25th and 26th for the public holiday, support is email only",
+    "New office hours from next month: 8:30 to 5, closed for lunch 12 to 1",
+    "Their office is closed over the long weekend, so nothing will run until Tuesday",
+]
+
+INVOICE_CHASE_NOISE = [
+    "Reminder sent about the overdue invoice from last month",
+    "Acct team is still chasing the invoice for the previous quarter",
+    "Client asked for the invoice to be split across two cost centres",
+    "Finance queried a line on the last invoice, waiting on a breakdown",
+    "Sent a second reminder for the outstanding balance, due by Friday",
+    "They said the invoice is with their bookkeeper and will be paid this week",
+    "Need to resend the August invoice to the new accounts email address",
+    "Acct confirmed the payment cleared for last month's retainer",
+    "Client wants all invoices sent to the shared mailbox from now on",
+    "Late fee waived again, but we should tighten the payment terms",
+]
+
+SHEET_SYNC_NOISE = [
+    "The Google Sheet sync broke again after someone renamed a tab",
+    "The invoice export to the shared sheet stopped overnight, needs a re-run",
+    "Client's staff deleted a column in the Google Sheet and the sync choked",
+    "Sheet sync is throwing a permissions error since Tuesday, still looking",
+    "We reconnected the Google Sheet sync after the client changed its sharing settings",
+    "The weekly report pushes to a sheet that keeps hitting the row limit",
+    "Client asked why the sheet was missing a week of rows, looks like a failed sync",
+    "Fixed the broken Google Sheet sync by mapping the new column name",
+    "They keep editing the sheet while the sync runs, which causes duplicates",
+    "The sync to the client's Google Sheet is back up, will watch it for a few days",
+]
+
+FORM_SPAM_NOISE = [
+    "Contact form is getting a lot of spam again, maybe add a captcha",
+    "They're seeing junk enquiries through the website form every morning",
+    "Spam form submissions tripled this week, most of it is nonsense links",
+    "Client asked us to block the spam coming through the contact form",
+    "Added a honeypot to the form, spam submissions dropped to almost nothing",
+    "Still getting form spam from a few repeat IPs, will add a rate limit",
+    "The enquiry form sent 40 spam messages over the weekend",
+    "Client complained about spam in the form inbox, forwarded a few examples",
+    "Form spam is mostly crypto junk, easy enough to filter",
+    "We turned on the form's built-in captcha to cut down the spam",
+]
+
+CSV_NOISE = [
+    "Client sent a CSV import from their old system, about 800 rows",
+    "The CSV import failed on row 42 because of a stray quote",
+    "Need to clean up the CSV export before importing the contact list",
+    "They dropped a CSV in the shared drive, still waiting on the column mapping",
+    "Did the product list CSV import and the categories didn't match up",
+    "Asked the client to resend the CSV with UTF-8 encoding",
+    "CSV import ran fine after we stripped the duplicate headers",
+    "Still waiting on the supplier CSV, they keep changing the column order",
+    "Half the CSV import rows have the wrong date format, fixing by hand",
+    "Client wants the old contacts moved over by CSV rather than retyped",
+]
+
+NEW_HIRE_NOISE = [
+    "Client has a new office manager starting on Monday, needs an intro call",
+    "New starter at the client will need access to the shared inbox",
+    "They hired a second bookkeeper, she starts after the holidays",
+    "Client's new admin starts next week, we should add her to the handover notes",
+    "New hire on their side will be handling the daily admin, asked for a walkthrough",
+    "Client mentioned a new starter joining the ops team in the new year",
+    "Their new office coordinator starts on the 1st, wants a short tour of the tools",
+    "We should update the contact list now that the client has a new hire",
+    "Client's new hire shadowed the team today, seems to pick things up fast",
+    "Reminder to send the welcome notes to the client's new starter",
+]
+
+MISC_NOISE = [
+    "Client asked for a small tweak to the contact form, about an hour of work",
+    "The weekly report has a typo in the header, low priority",
+    "Ana flagged that the separate staging login is still active, clean it up",
+    "Tom will check the backup job b4 Friday, exact time tbd",
+    "They want the reminder emails to go out an hour later",
+    "Client says the printer is offline again, not really our problem",
+    "Someone changed the shared mailbox password, need the new one from the client",
+    "Backup job ran fine over the weekend, logs look clean",
+    "Client asked if we can add their logo to the report header",
+    "They're switching banks next month, so the payment details will change",
+    "The dashboard is showing last month's numbers, probably a cached view",
+    "We should tidy up the old test records before the next review",
+    "Client is happy with how things are running, no complaints this week",
+    "They asked for a copy of the handover document in plain language",
+    "Small billing question from the client, Ana is handling it",
+    "The shared drive is nearly full, client will clear out old exports",
+    "Pls recieve the updated scedule, I seperate d the notes into two files",
+    "Havent heard back from them yet, will chase again tomorrow",
+]
+
+ALL_NOISE = (
+    SCHEDULE_NOISE + INVOICE_CHASE_NOISE + SHEET_SYNC_NOISE + FORM_SPAM_NOISE
+    + CSV_NOISE + NEW_HIRE_NOISE + MISC_NOISE
+)
+
+EMAIL_OPENERS = [
+    "Hope things are going well on your side.",
+    "Quick update from us this week.",
+    "Just checking in after the call on {day}.",
+    "Thanks for the note earlier — sorry for the slow reply.",
+    "A few things to flag from our side this week.",
+    "Hope the team is settling in after the busy week.",
+]
+
+QUOTED_REPLIES = [
+    "Can you check the workflow that pushes invoices to the sheet? It stopped again.",
+    "Any news on the change we talked about?",
+    "Thanks - also, the report didn't arrive this morning.",
+    "Could we move the Friday sync to Thursday?",
+    "The contact form is sending us spam again, can you take a look?",
+    "Did you get a chance to look at the CSV import?",
+    "We have a new starter on Monday, can she get a login?",
+    "Are we still on for the review call next week?",
+    "The invoice came through fine, thanks. One question about the hosting line.",
+    "Please send the updated quote when you get a moment.",
+]
+
+CHAT_NOISE = [
+    "ok thanks, will do",
+    "client ok with that?",
+    "sounds good, i'll update the sheet",
+    "yep, on it",
+    "cool, ping me when it's done",
+    "did the backup run last night?",
+    "yep, all green",
+    "invoice still unpaid btw",
+    "chasing them again tomorrow",
+    "their sheet sync broke again lol",
+    "i'll take a look after lunch",
+    "new hire starts monday apparently",
+    "anyone got the csv from them?",
+    "not yet, asked again",
+    "form spam is back, adding captcha",
+    "can we push the call to thurs?",
+    "works for me",
+    "holiday hours start next week right?",
+    "yes, office closed fri",
+    "typo in the weekly report header, fixing",
+]
+
+INVOICE_NOISE_ITEMS = [
+    ("Automation changes and workflow tweaks", 75),
+    ("Sheet sync fix and testing", 75),
+    ("Form spam filter setup and captcha", 65),
+    ("CSV import cleanup and column mapping", 90),
+    ("Backup check and runbook update", 60),
+    ("Report header fix and resend", 45),
+    ("Monthly monitoring and health checks", 35),
+    ("Holiday cover planning call", 40),
+    ("New starter access setup and intro", 55),
+]
+
+COMPOSE_NOISE_SERVICES = [
+    (
+        "db",
+        "postgres:16-alpine",
+        ["POSTGRES_DB=app", "POSTGRES_USER=app", "POSTGRES_PASSWORD=${DB_PASSWORD}"],
+        "/var/lib/postgresql/data",
+    ),
+    (
+        "cache",
+        "redis:7-alpine",
+        ["TZ=Europe/Berlin"],
+        "/data",
+    ),
+    (
+        "proxy",
+        "caddy:2-alpine",
+        ["DOMAIN={slug}.test"],
+        "/etc/caddy",
+    ),
+]
+
+COMPOSE_NOISE_COMMENTS = [
+    "Backups run nightly at 02:00 from the host cron job",
+    "Ports are bound to localhost and fronted by the reverse proxy",
+    "See the runbook in the shared drive for restore steps",
+    "Client asked for a weekly restart on Sunday mornings",
+    "Memory limits were raised after the busy week in October",
+]
+
+NOTES_ACTIONS = [
+    "{s1} to send the {month} invoice reminder (acct still waiting)",
+    "{s2} to check backups with the client next week",
+    "{contact} to confirm access for the next change window",
+    "{s1} to chase the overdue invoice and confirm the payment date",
+    "{s2} to follow up on the broken Google Sheet sync",
+    "{contact} to send over the new CSV export when it's ready",
+    "{s1} to book the next review call for the week after",
+    "{s2} to add the client's new starter to the handover notes",
+    "{contact} to share the updated office hours for the holiday period",
+    "{s1} to look at the form spam settings before Friday",
+]
 
 
 @dataclass
@@ -152,91 +586,99 @@ def _date_pool() -> list[date]:
     return [DATE_START + timedelta(days=i) for i in range(days + 1)]
 
 
-def _prose_line(rng: random.Random, disp: str, version: str, with_v: bool = False) -> str:
+def _pick(rng: random.Random, bank: str, **values: object) -> str:
+    template = rng.choice(PHRASE_BANKS[bank])
+    return template.format(**values)
+
+
+def _prose_line(
+    rng: random.Random, disp: str, version: str, staff: str, contact: str,
+    day: str, month: str, with_v: bool = False,
+) -> str:
     v = f"v{version}" if with_v else version
-    day = rng.choice(DAYS)
-    if with_v:
-        templates = [
-            f"bumped {disp} to {v} on {day}",
-            f"{disp} is on {v} now",
-            f"upgraded {disp} to {v} last night",
-            f"running {v} of {disp}",
-            f"checked {disp} - it's on {v}",
-        ]
-    else:
-        templates = [
-            f"bumped {disp} to {v} on {day}",
-            f"{disp} is on {v} as of last week",
-            f"upgraded {disp} to {v} on {day}",
-            f"running {disp} {v} now",
-            f"checked {disp} - it's on {v}",
-            f"{disp} stayed on {v} after the {day} restart",
-        ]
-    return rng.choice(templates)
+    line = _pick(
+        rng, "version", disp=disp, v=v, staff=staff, contact=contact, day=day,
+        month=month, ctx=rng.choice(VERSION_CONTEXTS),
+    )
+    return line
 
 
-def _implied_line(rng: random.Random, disp: str) -> str:
-    templates = [
-        f"we updated {disp} in September",
-        f"should be on the latest {disp} build",
-        f"did the {disp} upgrade a while back, didn't note the version",
-        f"{disp} is on whatever the latest stable was",
-    ]
-    return rng.choice(templates)
+def _implied_line(rng: random.Random, disp: str, staff: str, contact: str, day: str) -> str:
+    return _pick(rng, "implied", disp=disp, staff=staff, contact=contact, day=day)
 
 
-def _hosting_line(rng: random.Random, disp: str, hosting: str, host_label: str | None) -> str:
-    if hosting == "ours":
-        return rng.choice([
-            f"{disp} runs on {host_label}",
-            f"{disp} is hosted on {host_label}",
-            f"it's on {host_label} (ours)",
-        ])
-    if hosting == "client":
-        return rng.choice([
-            f"{disp} runs on {host_label}",
-            f"{disp} is on {host_label}",
-            f"hosted on {host_label}",
-        ])
-    return rng.choice([
-        f"{disp} is on {host_label}",
-        f"they're on {host_label} now",
-    ])
+def _hosting_line(
+    rng: random.Random, disp: str, hosting: str, host_label: str | None,
+    staff: str, contact: str,
+) -> str:
+    bank = {
+        "ours": "hosting_ours",
+        "client": "hosting_client",
+        "vendor_cloud": "hosting_vendor_cloud",
+    }[hosting]
+    return _pick(rng, bank, disp=disp, label=host_label, staff=staff, contact=contact)
 
 
 def _prepare_fact_lines(rng: random.Random, cid: str, fact: FactPlan, contact: str) -> None:
     disp = PRODUCTS[fact.product].name
+    staff = rng.choice(STAFF)
+    day = rng.choice(DAYS)
+    month = rng.choice(MONTHS)
+
     if fact.presentation == "conflict":
-        fact.old_line = _prose_line(rng, disp, fact.old_version or "")
-        fact.version_line = _prose_line(rng, disp, fact.version or "")
+        old_month = rng.choice(MONTHS)
+        fact.old_line = _pick(
+            rng, "conflict_old", disp=disp, old_v=fact.old_version or "",
+            staff=staff, contact=contact, month=old_month, day=day,
+        )
+        fact.version_line = _prose_line(
+            rng, disp, fact.version or "", staff, contact, day, month,
+        )
     elif fact.presentation == "prose":
-        fact.version_line = _prose_line(rng, disp, fact.version or "")
+        fact.version_line = _prose_line(rng, disp, fact.version or "", staff, contact, day, month)
     elif fact.presentation == "prose_v":
-        fact.version_line = _prose_line(rng, disp, fact.version or "", with_v=True)
+        fact.version_line = _prose_line(
+            rng, disp, fact.version or "", staff, contact, day, month, with_v=True,
+        )
     elif fact.presentation == "approx":
-        fact.version_line = rng.choice(APPROX_LINES[fact.product])
+        fact.version_line = _pick(
+            rng, "approximate", disp=disp, approx=rng.choice(APPROX_LINES[fact.product]),
+            staff=staff, contact=contact, day=day,
+        )
     elif fact.presentation in ("implied", "demo"):
-        fact.version_line = _implied_line(rng, disp)
+        fact.version_line = _implied_line(rng, disp, staff, contact, day)
     # docker_tag and cloud carry no prose version line
 
-    fact.hosting_line = _hosting_line(rng, disp, fact.hosting, fact.host_label)
+    fact.hosting_line = _hosting_line(
+        rng, disp, fact.hosting, fact.host_label, staff, contact,
+    )
 
     lines: list[str] = []
     exp = fact.exposure
     count = exp.get("user_count")
     if count == 1:
-        lines.append(f"only {fact.user_name} logs in to {disp}")
+        user_name = fact.user_name or rng.choice(STAFF)
+        lines.append(_pick(
+            rng, "exposure_one_user", disp=disp, name=user_name,
+            contact=contact, day=day, staff=staff,
+        ))
     elif isinstance(count, int) and count > 1:
-        lines.append(f"{count} people edit {disp} workflows")
+        lines.append(_pick(
+            rng, "exposure_multi_user", disp=disp, count=count,
+            contact=contact, day=day, staff=staff,
+        ))
     if exp.get("internet_exposed") is True:
-        lines.append(f"{disp} has a public webhook URL")
+        lines.append(_pick(
+            rng, "exposure_public", disp=disp, contact=contact, day=day, staff=staff,
+        ))
     elif exp.get("internet_exposed") is False:
-        lines.append(f"{disp} sits behind their VPN, not public")
+        lines.append(_pick(
+            rng, "exposure_vpn", disp=disp, contact=contact, day=day, staff=staff,
+        ))
     if exp.get("owner_setup_pending") is True:
-        if cid == "c058":
-            lines.append("the owner setup was never finished")
-        else:
-            lines.append("we never finished the owner setup")
+        lines.append(_pick(
+            rng, "exposure_owner_setup", disp=disp, contact=contact, day=day, staff=staff,
+        ))
     fact.exposure_lines = lines
 
 
@@ -244,48 +686,89 @@ def _prepare_fact_lines(rng: random.Random, cid: str, fact: FactPlan, contact: s
 # Document rendering
 
 
+def _noise_sentences(rng: random.Random, count: int) -> list[str]:
+    """Pick ``count`` distinct-ish noise sentences with a trailing period."""
+    picked: list[str] = []
+    pool = list(ALL_NOISE)
+    for _ in range(count):
+        if not pool:
+            pool = list(ALL_NOISE)
+        sentence = rng.choice(pool)
+        pool.remove(sentence)
+        if not sentence.endswith((".", "!", "?")):
+            sentence += "."
+        picked.append(sentence)
+    return picked
+
+
 def _render_notes(rng: random.Random, client_name: str, d: date, lines: list[str], contact: str) -> str:
     s1, s2 = rng.sample(STAFF, 2)
     month = MONTHS[d.month - 1]
-    filler = rng.choice([
-        "Client says they recieve a lot of spam form submissions - keep an eye on it",
-        "Luis thinks the old scedule is still in the shared sheet, pls check",
-        f"Reminder: invoice for {month} is overdue, acct team will chase",
-        "Tom will look at the backup job b4 Friday, tbd on exact time",
-        "btw the weekly report has a typo in the header, low priority",
-        "Client asked for a small change to the contact form, approx 1 hr work",
-        "Ana flagged the seperate staging login is still active, clean it up",
-    ])
-    bullets = list(lines) + [filler]
+    title = rng.choice([
+        "{name} - weekly sync ({d})",
+        "{name} - client call notes ({d})",
+        "{name} - catch-up ({d})",
+        "{name} - account notes ({d})",
+    ]).format(name=client_name, d=d.isoformat())
+
+    fact_lines = [line if line.endswith((".", "!", "?")) else line + "." for line in lines]
+    noise_n = max(2, int(round(len(fact_lines) * 1.5))) + rng.randint(0, 1)
+    noise_lines = _noise_sentences(rng, noise_n)
+    bullets = fact_lines + noise_lines
+    rng.shuffle(bullets)
     body = "\n".join(f"- {line}" for line in bullets)
+
+    action_count = rng.randint(2, 3)
+    actions: list[str] = []
+    for template in rng.sample(NOTES_ACTIONS, action_count):
+        actions.append(template.format(s1=s1, s2=s2, contact=contact, month=month))
+    actions_body = "\n".join(f"- {line}" for line in actions)
+
     return (
-        f"{client_name} - weekly sync ({d.isoformat()})\n"
+        f"{title}\n"
         f"Attending: {s1}, {s2} (H&P), {contact} (client)\n\n"
         f"Notes:\n{body}\n\n"
-        f"Actions:\n"
-        f"- {s1} to send {month} invoice reminder (acct still waiting)\n"
-        f"- {s2} to check backups w/ client next wk\n"
-        f"- {contact} to confirm access for the next change window (tbd)\n"
+        f"Actions:\n{actions_body}\n"
     )
 
 
-def _render_email(rng: random.Random, client_name: str, slug: str, d: date, lines: list[str], contact: str) -> str:
+def _render_email(
+    rng: random.Random, client_name: str, slug: str, d: date, lines: list[str], contact: str,
+) -> str:
     s1 = rng.choice(STAFF)
     subject = rng.choice([
         "Re: automation check-in",
         "Re: monthly maintenance",
         "Re: quick status update",
         "Re: your automations",
+        "Re: this week's notes",
+        "Re: invoice and next steps",
+        "Re: Friday catch-up",
+        "Re: a few updates from us",
     ])
-    body = "\n\n".join(lines) if lines else "Just checking in on things."
+    fact_lines = [line if line.endswith((".", "!", "?")) else line + "." for line in lines]
+    noise_n = max(3, len(fact_lines) * 2) if fact_lines else rng.randint(3, 4)
+    noise = _noise_sentences(rng, noise_n)
+    opener = rng.choice(EMAIL_OPENERS).format(day=rng.choice(DAYS))
+    half = len(noise) // 2
+    before = " ".join(noise[:half]) if half else ""
+    after = " ".join(noise[half:])
+
+    paragraphs: list[str] = []
+    first = " ".join(part for part in (opener, before) if part)
+    if first:
+        paragraphs.append(first)
+    if fact_lines:
+        paragraphs.append(" ".join(fact_lines))
+    if after:
+        paragraphs.append(after)
+    if not paragraphs:
+        paragraphs.append("Just checking in on things.")
+
     old_date = d - timedelta(days=rng.randint(2, 9))
-    quoted = rng.choice([
-        "Can you check the workflow that pushes invoices to the sheet? It stopped again.",
-        "Any news on the change we talked about?",
-        "Thanks - also, the report didn't arrive this morning.",
-        "Could we move the Friday sync to Thursday?",
-    ])
+    quoted = rng.choice(QUOTED_REPLIES)
     phone = rng.randint(1000, 9999)
+    body = "\n\n".join(paragraphs)
     return (
         f"From: {s1} <{s1.lower()}@harbor-pine.test>\n"
         f"To: {contact} <{contact.lower()}@{slug}.test>\n"
@@ -300,25 +783,39 @@ def _render_email(rng: random.Random, client_name: str, slug: str, d: date, line
 
 
 def _render_chat(rng: random.Random, client_name: str, d: date, lines: list[str]) -> str:
-    s1, s2 = rng.sample(STAFF, 2)
+    speaker_count = rng.choice([2, 2, 3])
+    speakers = rng.sample(STAFF, speaker_count)
+    fact_lines = [line if line.endswith((".", "!", "?")) else line + "." for line in lines]
+
+    if fact_lines:
+        target = min(10, max(4, int(round(len(fact_lines) / 0.4))))
+        total = min(10, target + rng.randint(0, 1))
+        noise_n = max(3, total - len(fact_lines))
+    else:
+        noise_n = rng.randint(4, 6)
+    noise_lines = rng.sample(CHAT_NOISE, min(noise_n, len(CHAT_NOISE)))
+
+    messages: list[tuple[str, str]] = []
+    messages.extend(("noise", line) for line in noise_lines)
+    messages.extend(("fact", line) for line in fact_lines)
+    rng.shuffle(messages)
+    messages = messages[:10]
+
     t = rng.randint(9, 15) * 60 + rng.randint(0, 50)
-    filler = rng.choice([
-        "ok thanks, will do",
-        "client ok with that?",
-        "sounds good, I'll update the sheet",
-        "yep, on it",
-        "cool, ping me when it's done",
-    ])
-    messages = list(lines) + [filler]
-    speakers = [s1, s2]
     out = [f"# H&P internal chat export - {d.isoformat()} - {client_name}"]
-    for i, line in enumerate(messages):
-        out.append(f"[{t // 60:02d}:{t % 60:02d}] {speakers[i % 2]}: {line}")
+    last_speaker = ""
+    for idx, (_kind, text) in enumerate(messages):
+        choices = [s for s in speakers if s != last_speaker] if last_speaker else speakers
+        speaker = rng.choice(choices or speakers)
+        last_speaker = speaker
+        out.append(f"[{t // 60:02d}:{t % 60:02d}] {speaker}: {text}")
         t += rng.randint(2, 7)
     return "\n".join(out) + "\n"
 
 
-def _render_invoice(rng: random.Random, client_name: str, d: date, facts: list[FactPlan]) -> str:
+def _render_invoice(
+    rng: random.Random, client_name: str, d: date, facts: list[FactPlan],
+) -> str:
     inv = rng.randint(1000, 9999)
     items: list[str] = []
     total = 0
@@ -326,22 +823,34 @@ def _render_invoice(rng: random.Random, client_name: str, d: date, facts: list[F
         disp = PRODUCTS[f.product].name
         if f.hosting == "ours":
             amt = 40 if f.product == "n8n" else 30
-            items.append(f"Managed hosting \u2013 {disp} ({f.host_label}) ... ${amt}.00")
+            items.append(f"Managed hosting for {disp} on {f.host_label} (monthly) ... ${amt}.00")
         elif f.hosting == "client":
             amt = 60 if f.product == "n8n" else 45
-            items.append(f"Support retainer \u2013 {disp} ({f.host_label}) ... ${amt}.00")
+            items.append(f"Support retainer for {disp} on {f.host_label} (monthly) ... ${amt}.00")
         else:
             amt = 25
-            items.append(f"Cloud admin \u2013 {disp} ({f.host_label}) ... ${amt}.00")
+            items.append(f"Cloud admin for {disp} on {f.host_label} (monthly) ... ${amt}.00")
         total += amt
-    hrs = rng.randint(1, 4)
-    hours_label = "hr" if hrs == 1 else "hrs"
-    items.append(f"Automation changes \u2013 {hrs} {hours_label} ... ${hrs * 75}.00")
-    total += hrs * 75
+
+    if items:
+        noise_n = rng.randint(1, max(1, 5 - len(items)))
+    else:
+        noise_n = rng.randint(2, 4)
+    noise_n = max(0, min(noise_n, 5 - len(items)))
+    chosen_noise = rng.sample(INVOICE_NOISE_ITEMS, noise_n)
+    for label, amt in chosen_noise:
+        items.append(f"{label} ... ${amt}.00")
+        total += amt
+    if len(items) < 2:
+        label, amt = rng.choice(INVOICE_NOISE_ITEMS)
+        items.append(f"{label} ... ${amt}.00")
+        total += amt
+
+    rng.shuffle(items)
     body = "\n".join(items)
     return (
         f"HARBOR & PINE AUTOMATION\n"
-        f"Invoice #{inv} \u2013 {d.isoformat()}\n"
+        f"Invoice #{inv} – {d.isoformat()}\n"
         f"Bill to: {client_name}\n"
         f"Terms: Net 14\n\n"
         f"{body}\n\n"
@@ -349,15 +858,34 @@ def _render_invoice(rng: random.Random, client_name: str, d: date, facts: list[F
     )
 
 
-def _render_compose(rng: random.Random, client_name: str, slug: str, d: date, facts: list[FactPlan]) -> str:
+def _render_compose(
+    rng: random.Random, client_name: str, slug: str, d: date, facts: list[FactPlan],
+) -> str:
     docker_facts = [f for f in facts if f.presentation == "docker_tag"]
-    comments = "\n".join(f"# {f.hosting_line}" for f in docker_facts)
+    comments: list[str] = []
+    for f in docker_facts:
+        disp = PRODUCTS[f.product].name
+        version = f.version or ""
+        tag_comment = _pick(
+            rng, "docker_tag", disp=disp, version=version,
+            month=MONTHS[d.month - 1], staff=rng.choice(STAFF),
+            contact=rng.choice(CONTACTS), day=rng.choice(DAYS),
+        )
+        comments.append(tag_comment)
+        comments.append(f.hosting_line)
+
+    noise_service_n = max(1 if len(docker_facts) < 2 else 0, min(3 - len(docker_facts), rng.randint(1, 2)))
+    noise_service_n = max(0, min(noise_service_n, 3 - len(docker_facts)))
+    noise_services = rng.sample(COMPOSE_NOISE_SERVICES, noise_service_n)
+    noise_comments = rng.sample(COMPOSE_NOISE_COMMENTS, min(len(COMPOSE_NOISE_COMMENTS), 2))
+
     services: list[str] = []
     volumes: list[str] = []
     for f in docker_facts:
         repo = IMAGE_REPOS[f.product]
         port, env, data_path = SERVICE_INFO[f.product]
-        env = env.format(slug=slug)
+        env_lines = [env.replace("{slug}", slug)] + [e.replace("{slug}", slug) for e in EXTRA_ENVS[f.product]]
+        env_block = "\n".join(f"      - {e}" for e in env_lines)
         services.append(
             f"  {f.product}:\n"
             f"    image: {repo}:{f.version}\n"
@@ -365,14 +893,30 @@ def _render_compose(rng: random.Random, client_name: str, slug: str, d: date, fa
             f"    ports:\n"
             f"      - \"{port}:{port}\"\n"
             f"    environment:\n"
-            f"      - {env}\n"
+            f"{env_block}\n"
             f"    volumes:\n"
             f"      - {f.product}_data:{data_path}\n"
         )
         volumes.append(f"  {f.product}_data:")
+    for svc_name, image, envs, data_path in noise_services:
+        env_block = "\n".join(f"      - {e.replace('{slug}', slug)}" for e in envs)
+        services.append(
+            f"  {svc_name}:\n"
+            f"    image: {image}\n"
+            f"    restart: unless-stopped\n"
+            f"    environment:\n"
+            f"{env_block}\n"
+            f"    volumes:\n"
+            f"      - {svc_name}_data:{data_path}\n"
+        )
+        volumes.append(f"  {svc_name}_data:")
+
+    all_comments = comments + noise_comments
+    rng.shuffle(all_comments)
+    comment_block = "\n".join(f"# {c}" for c in all_comments)
     return (
         f"# {client_name} - infra snapshot ({d.isoformat()})\n"
-        f"{comments}\n"
+        f"{comment_block}\n"
         f"services:\n"
         + "".join(services)
         + "\nvolumes:\n"
@@ -434,6 +978,28 @@ def _build_docs(
     docs = [{"date": dates[i], "kind": doc_kinds[i], "lines": []} for i in range(len(doc_kinds))]
     prose_indices = [i for i, k in enumerate(doc_kinds) if k in prose_kinds]
 
+    # Some documents are pure noise: no tracked product at all.
+    noise_only: set[int] = set()
+    if not demo:
+        if "invoice" in doc_kinds and rng.random() < 0.45:
+            noise_only.add(doc_kinds.index("invoice"))
+        if len(docs) >= 3 and not has_conflict and rng.random() < 0.5:
+            candidates = [
+                i for i in prose_indices
+                if i != len(docs) - 1 and i not in noise_only
+            ]
+            if candidates:
+                noise_only.add(rng.choice(candidates))
+    # Newest prose always carries facts; for demo all facts live in the notes doc.
+    noise_only.discard(len(docs) - 1)
+    notes_index = doc_kinds.index("notes") if "notes" in doc_kinds else -1
+
+    fact_targets = [i for i in prose_indices if i not in noise_only]
+    if not fact_targets:
+        fact_targets = [len(docs) - 1]
+    if has_conflict and 0 not in fact_targets:
+        fact_targets.insert(0, 0)
+
     # Version lines: conflicting dates put the old value in the oldest doc and the
     # current value in the newest doc; other prose lines go to the newest doc.
     for f in facts:
@@ -442,31 +1008,31 @@ def _build_docs(
             docs[-1]["lines"].append(f.version_line)
         elif f.presentation == "docker_tag":
             continue
+        elif f.presentation == "demo":
+            docs[notes_index]["lines"].append(f.version_line)
         elif f.version_line:
             docs[-1]["lines"].append(f.version_line)
 
-    notes_index = doc_kinds.index("notes") if "notes" in doc_kinds else -1
     rr = 0
     for f in facts:
         if demo:
-            target = notes_index
-        else:
-            target = prose_indices[rr % len(prose_indices)]
-            rr += 1
+            docs[notes_index]["lines"].append(f.hosting_line)
+            for line in f.exposure_lines:
+                docs[notes_index]["lines"].append(line)
+            continue
+        target = fact_targets[rr % len(fact_targets)]
+        rr += 1
         docs[target]["lines"].append(f.hosting_line)
         for line in f.exposure_lines:
-            if demo:
-                docs[target]["lines"].append(line)
-            else:
-                target = prose_indices[rr % len(prose_indices)]
-                rr += 1
-                docs[target]["lines"].append(line)
+            target = fact_targets[rr % len(fact_targets)]
+            rr += 1
+            docs[target]["lines"].append(line)
 
     if extra_lines:
         docs[-1]["lines"].extend(extra_lines)
 
     rendered = []
-    for doc in docs:
+    for i, doc in enumerate(docs):
         d, kind, lines = doc["date"], doc["kind"], doc["lines"]
         if kind == "notes":
             text = _render_notes(rng, name, d, lines, contact)
@@ -475,7 +1041,8 @@ def _build_docs(
         elif kind == "chat":
             text = _render_chat(rng, name, d, lines)
         elif kind == "invoice":
-            text = _render_invoice(rng, name, d, facts)
+            invoice_facts = [] if i in noise_only else facts
+            text = _render_invoice(rng, name, d, invoice_facts)
         else:
             text = _render_compose(rng, name, slug, d, facts)
         rendered.append({"date": d, "kind": kind, "text": text})
@@ -663,18 +1230,19 @@ def generate(out_dir: str | Path = "data/agency", seed: int = 1712) -> dict:
     extra_lines_by_client: dict[str, list[str]] = {cid: [] for cid in client_ids}
     for cid in client_ids:
         lines: list[str] = []
+        contact = meta[cid]["contact"]
         if decoys_by_client[cid]:
             decoy_name = PRODUCTS[decoys_by_client[cid][0]].name
             chosen = PRODUCTS[facts_by_client[cid][0].product].name
-            lines.append(rng.choice([
-                f"they asked about {decoy_name} but we went with {chosen}",
-                f"{decoy_name} came up in the call but we're not using it",
-                f"we looked at {decoy_name} last year, nothing live there",
-                f"still deciding on {decoy_name}? No - parked it, not deployed",
-            ]))
+            lines.append(_pick(
+                rng, "decoy", decoy=decoy_name, chosen=chosen,
+                contact=contact, day=rng.choice(DAYS), staff=rng.choice(STAFF),
+            ))
         if cid not in DEMO_HOSTS and any(f.product == "n8n" for f in facts_by_client[cid]):
             if int(cid[1:]) % 5 == 0:
-                lines.append("migrated off Zapier onto n8n")
+                lines.append(
+                    "We migrated them off Zapier onto n8n in the spring and they haven't looked back"
+                )
         extra_lines_by_client[cid] = lines
 
     # --- pattern counters -----------------------------------------------------
@@ -772,5 +1340,3 @@ def main(argv: list[str] | None = None) -> int:
 
 if __name__ == "__main__":
     raise SystemExit(main())
-
-

@@ -1,0 +1,19 @@
+Wrenfield Hardware - client call notes (2026-07-08)
+Attending: Priya, Tom (H&P), Gus (client)
+
+Notes:
+- Form spam is mostly crypto junk, easy enough to filter.
+- We can only reach n8n through the client's VPN, so it isn't exposed publicly.
+- Priya upgraded n8n to v3.4.1 last night and the weekly digest is going out at 7am again.
+- Client's staff deleted a column in the Google Sheet and the sync choked.
+- As far as we know only Tom logs in to n8n; Gus hasn't asked for extra seats.
+- Client is happy with how things are running, no complaints this week.
+- New hire on their side will be handling the daily admin, asked for a walkthrough.
+- Asked them to confirm the change window for the server patching next week.
+- Acct team is still chasing the invoice for the previous quarter.
+- n8n runs on our Hetzner box (box-02) and we handle the backups and restarts.
+
+Actions:
+- Tom to follow up on the broken Google Sheet sync
+- Tom to check backups with the client next week
+- Priya to book the next review call for the week after

@@ -1,0 +1,38 @@
+# Mosswood Tiling - infra snapshot (2026-07-23)
+# Ports are bound to localhost and fronted by the reverse proxy
+# See the runbook in the shared drive for restore steps
+# Budibase image is fixed at 4.4.0 for now; the client signs off on upgrades
+# Our side hosts Budibase on our Zeabur project and monitors it overnight
+services:
+  budibase:
+    image: budibase/budibase:4.4.0
+    restart: unless-stopped
+    ports:
+      - "10000:10000"
+    environment:
+      - PORT=10000
+      - TZ=Europe/Berlin
+      - LOG_LEVEL=info
+    volumes:
+      - budibase_data:/data
+  proxy:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    environment:
+      - DOMAIN=mosswood-tiling.test
+    volumes:
+      - proxy_data:/etc/caddy
+  db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      - POSTGRES_DB=app
+      - POSTGRES_USER=app
+      - POSTGRES_PASSWORD=${DB_PASSWORD}
+    volumes:
+      - db_data:/var/lib/postgresql/data
+
+volumes:
+  budibase_data:
+  proxy_data:
+  db_data:

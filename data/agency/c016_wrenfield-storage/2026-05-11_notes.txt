@@ -1,0 +1,12 @@
+Wrenfield Storage - catch-up (2026-05-11)
+Attending: Ana, Luis (H&P), Marta (client)
+
+Notes:
+- Booked the next review call for the first week of the month, invite sent.
+- Client wants all invoices sent to the shared mailbox from now on.
+- Our side hosts n8n on our Hetzner box and monitors it overnight.
+
+Actions:
+- Ana to send the May invoice reminder (acct still waiting)
+- Luis to add the client's new starter to the handover notes
+- Marta to confirm access for the next change window

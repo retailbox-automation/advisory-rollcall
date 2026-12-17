@@ -1,0 +1,10 @@
+HARBOR & PINE AUTOMATION
+Invoice #2231 – 2026-12-02
+Bill to: Willowbrook Solar
+Terms: Net 14
+
+Support retainer for NocoDB on their DigitalOcean droplet (monthly) ... $45.00
+New starter access setup and intro ... $55.00
+Managed hosting for n8n on our Hetzner box (box-01) (monthly) ... $40.00
+
+Total due: $140.00

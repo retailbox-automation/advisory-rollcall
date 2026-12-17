@@ -1,9 +1,0 @@
-HARBOR & PINE AUTOMATION
-Invoice #2141 – 2026-06-02
-Bill to: Birchwood Music School
-Terms: Net 14
-
-Managed hosting – Flowise (our Hetzner box (box-01)) ... $30.00
-Automation changes – 4 hrs ... $300.00
-
-Total due: $330.00

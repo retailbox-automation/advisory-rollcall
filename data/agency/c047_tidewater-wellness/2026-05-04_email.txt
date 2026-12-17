@@ -1,0 +1,20 @@
+From: Ana <ana@harbor-pine.test>
+To: Dev <dev@tidewater-wellness.test>
+Date: 2026-05-04
+Subject: Re: your automations
+
+Hi Dev,
+
+Quick update from us this week. They said the invoice is with their bookkeeper and will be paid this week.
+
+Directus was moved onto our Hetzner box (box-02) when we rebuilt the stack.
+
+The CSV import failed on row 42 because of a stray quote. Havent heard back from them yet, will chase again tomorrow.
+
+Best,
+Ana
+Harbor & Pine Automation
++1 (555) 010-1271
+
+> On 2026-04-30, Dev wrote:
+> Could we move the Friday sync to Thursday?

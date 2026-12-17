@@ -1,0 +1,20 @@
+From: Tom <tom@harbor-pine.test>
+To: Jo <jo@clearview-music-school.test>
+Date: 2026-09-25
+Subject: Re: a few updates from us
+
+Hi Jo,
+
+Hope the team is settling in after the busy week. Form spam is mostly crypto junk, easy enough to filter. Havent heard back from them yet, will chase again tomorrow. Client wants the old contacts moved over by CSV rather than retyped. Acct confirmed the payment cleared for last month's retainer. Client asked for a small tweak to the contact form, about an hour of work. The enquiry form sent 40 spam messages over the weekend. Did the product list CSV import and the categories didn't match up.
+
+Langflow was set up from the current image at the time; nobody recorded the tag. Our side hosts Langflow on our Hetzner box (box-02) and monitors it overnight. About 4 people edit Langflow workflows and Jo manages the logins. Langflow is exposed publicly because the booking widget calls its webhook. The n8n container is on our Hetzner box (box-02); Ana has root access. There's no public URL for n8n — it's behind their VPN. We migrated them off Zapier onto n8n in the spring and they haven't looked back.
+
+Asked them to confirm the change window for the server patching next week. Small billing question from the client, Ana is handling it. Added a honeypot to the form, spam submissions dropped to almost nothing. Client mentioned a new starter joining the ops team in the new year. Reminder to send the welcome notes to the client's new starter. They dropped a CSV in the shared drive, still waiting on the column mapping. Need to resend the August invoice to the new accounts email address.
+
+Best,
+Tom
+Harbor & Pine Automation
++1 (555) 010-1285
+
+> On 2026-09-22, Jo wrote:
+> The contact form is sending us spam again, can you take a look?

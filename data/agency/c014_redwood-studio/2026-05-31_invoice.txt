@@ -1,0 +1,10 @@
+HARBOR & PINE AUTOMATION
+Invoice #3685 – 2026-05-31
+Bill to: Redwood Studio
+Terms: Net 14
+
+Managed hosting for n8n on our Hetzner box (monthly) ... $40.00
+Holiday cover planning call ... $40.00
+Sheet sync fix and testing ... $75.00
+
+Total due: $155.00

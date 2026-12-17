@@ -1,0 +1,11 @@
+Saffron Paving - account notes (2026-05-20)
+Attending: Tom, Dana (H&P), Ivy (client)
+
+Notes:
+- They keep editing the sheet while the sync runs, which causes duplicates.
+- Half the CSV import rows have the wrong date format, fixing by hand.
+- Directus was moved onto our Hetzner box (box-02) when we rebuilt the stack.
+
+Actions:
+- Ivy to share the updated office hours for the holiday period
+- Dana to add the client's new starter to the handover notes

@@ -1,0 +1,5 @@
+# H&P internal chat export - 2026-05-06 - Stonebridge Roofing
+[10:20] Luis: typo in the weekly report header, fixing
+[10:23] Priya: client ok with that?
+[10:29] Luis: anyone got the csv from them?
+[10:31] Priya: did the backup run last night?

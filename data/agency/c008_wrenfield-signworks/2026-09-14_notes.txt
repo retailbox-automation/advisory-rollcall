@@ -1,0 +1,18 @@
+Wrenfield Signworks - client call notes (2026-09-14)
+Attending: Luis, Dana (H&P), Bea (client)
+
+Notes:
+- Need to clean up the CSV export before importing the contact list.
+- Everything for n8n sits on our Zeabur project, so we can restart it remotely.
+- We pinned Budibase at 4.5.0 for now because the new starter can pick up purchase orders now.
+- Sheet sync is throwing a permissions error since Tuesday, still looking.
+- Client's new hire shadowed the team today, seems to pick things up fast.
+- They hired a second bookkeeper, she starts after the holidays.
+- The Google Sheet sync broke again after someone renamed a tab.
+- They said the invoice is with their bookkeeper and will be paid this week.
+- We confirmed on the Thursday call that n8n is on 2.50.9 — the client said the runs feel snappier.
+- Since the new starter joined, 6 people edit Budibase workflows.
+
+Actions:
+- Dana to add the client's new starter to the handover notes
+- Luis to look at the form spam settings before Friday

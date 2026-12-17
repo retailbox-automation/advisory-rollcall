@@ -1,0 +1,18 @@
+From: Tom <tom@harbor-pine.test>
+To: Lena <lena@clearview-print-shop.test>
+Date: 2026-04-18
+Subject: Re: Friday catch-up
+
+Hi Lena,
+
+Quick update from us this week. Form spam is mostly crypto junk, easy enough to filter. Need to clean up the CSV export before importing the contact list.
+
+Backup job ran fine over the weekend, logs look clean. Client asked for the invoice to be split across two cost centres.
+
+Best,
+Tom
+Harbor & Pine Automation
++1 (555) 010-8422
+
+> On 2026-04-13, Lena wrote:
+> Any news on the change we talked about?

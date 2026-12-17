@@ -1,9 +1,0 @@
-HARBOR & PINE AUTOMATION
-Invoice #2126 – 2026-10-25
-Bill to: Juniper Accounting
-Terms: Net 14
-
-Support retainer – n8n (their own VPS) ... $60.00
-Automation changes – 4 hrs ... $300.00
-
-Total due: $360.00

@@ -1,0 +1,20 @@
+From: Dana <dana@harbor-pine.test>
+To: Ravi <ravi@willowbrook-solar.test>
+Date: 2026-07-10
+Subject: Re: monthly maintenance
+
+Hi Ravi,
+
+Thanks for the note earlier — sorry for the slow reply. Added a honeypot to the form, spam submissions dropped to almost nothing. The dashboard is showing last month's numbers, probably a cached view.
+
+You'll find n8n on our Hetzner box (box-01) under our maintenance retainer. 5 people edit NocoDB workflows right now, across two teams.
+
+Late fee waived again, but we should tighten the payment terms. Did the product list CSV import and the categories didn't match up.
+
+Best,
+Dana
+Harbor & Pine Automation
++1 (555) 010-2658
+
+> On 2026-07-03, Ravi wrote:
+> Any news on the change we talked about?

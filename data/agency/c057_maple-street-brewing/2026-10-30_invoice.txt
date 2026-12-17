@@ -1,9 +1,0 @@
-HARBOR & PINE AUTOMATION
-Invoice #1536 – 2026-10-30
-Bill to: Maple Street Brewing
-Terms: Net 14
-
-Managed hosting – Langflow (our Hetzner box (box-02)) ... $30.00
-Automation changes – 1 hr ... $75.00
-
-Total due: $105.00

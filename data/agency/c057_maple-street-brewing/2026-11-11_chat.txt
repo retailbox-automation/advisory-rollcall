@@ -1,4 +1,0 @@
-# H&P internal chat export - 2026-11-11 - Maple Street Brewing
-[11:42] Dana: upgraded Langflow to 1.11.0 on Wednesday
-[11:45] Tom: only Luis logs in to Langflow
-[11:49] Dana: ok thanks, will do

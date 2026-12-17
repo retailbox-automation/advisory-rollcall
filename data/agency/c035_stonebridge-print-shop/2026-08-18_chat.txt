@@ -1,0 +1,7 @@
+# H&P internal chat export - 2026-08-18 - Stonebridge Print Shop
+[15:00] Tom: form spam is back, adding captcha
+[15:04] Luis: anyone got the csv from them?
+[15:11] Tom: We pinned Flowise at v3.1.3 for now because the invoice flow came back straight away.
+[15:17] Luis: We can only reach Flowise through the client's VPN, so it isn't exposed publicly.
+[15:23] Tom: not yet, asked again
+[15:26] Luis: new hire starts monday apparently

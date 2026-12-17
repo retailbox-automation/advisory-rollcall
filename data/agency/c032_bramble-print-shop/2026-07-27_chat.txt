@@ -1,4 +1,0 @@
-# H&P internal chat export - 2026-07-27 - Bramble Print Shop
-[15:14] Ana: should be on the latest n8n build
-[15:16] Tom: 4 people edit n8n workflows
-[15:22] Ana: ok thanks, will do

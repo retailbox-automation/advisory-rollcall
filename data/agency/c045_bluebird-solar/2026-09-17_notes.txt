@@ -1,0 +1,14 @@
+Bluebird Solar - account notes (2026-09-17)
+Attending: Priya, Tom (H&P), Ravi (client)
+
+Notes:
+- Directus is only accessible over their VPN, not exposed to the internet.
+- Contact form is getting a lot of spam again, maybe add a captcha.
+- Client asked for a small tweak to the contact form, about an hour of work.
+- Finance queried a line on the last invoice, waiting on a breakdown.
+- Client's new admin starts next week, we should add her to the handover notes.
+- Quick check: Directus is running 12.4.0 and the contact form stopped throwing errors.
+
+Actions:
+- Priya to book the next review call for the week after
+- Ravi to share the updated office hours for the holiday period

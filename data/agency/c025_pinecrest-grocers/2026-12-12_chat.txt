@@ -1,0 +1,11 @@
+# H&P internal chat export - 2026-12-12 - Pinecrest Grocers
+[11:50] Ana: anyone got the csv from them?
+[11:55] Tom: typo in the weekly report header, fixing
+[12:01] Ana: You'll find n8n on our Hetzner box (box-02) under our maintenance retainer.
+[12:05] Tom: On the client side 6 people edit n8n workflows; we have one admin seat.
+[12:11] Ana: n8n has been on v2.41.3 since the Thursday maintenance window and the weekly digest is going out at 7am again.
+[12:18] Tom: not yet, asked again
+[12:21] Ana: We migrated them off Zapier onto n8n in the spring and they haven't looked back.
+[12:28] Tom: their sheet sync broke again lol
+[12:34] Ana: cool, ping me when it's done
+[12:38] Tom: We can only reach n8n through the client's VPN, so it isn't exposed publicly.

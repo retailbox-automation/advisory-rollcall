@@ -1,0 +1,15 @@
+Stonebridge Cycle Works - client call notes (2026-08-13)
+Attending: Dana, Luis (H&P), Owen (client)
+
+Notes:
+- Client says the printer is offline again, not really our problem.
+- Client is happy with how things are running, no complaints this week.
+- Budibase is exposed publicly because the booking widget calls its webhook.
+- They're seeing junk enquiries through the website form every morning.
+- Reminder to send the welcome notes to the client's new starter.
+- Budibase lives on our Hetzner box, in the same project as the agency tooling.
+
+Actions:
+- Luis to check backups with the client next week
+- Dana to send the August invoice reminder (acct still waiting)
+- Owen to send over the new CSV export when it's ready

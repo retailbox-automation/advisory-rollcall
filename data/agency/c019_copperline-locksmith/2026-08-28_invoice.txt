@@ -1,9 +1,0 @@
-HARBOR & PINE AUTOMATION
-Invoice #9184 – 2026-08-28
-Bill to: Copperline Locksmith
-Terms: Net 14
-
-Managed hosting – n8n (our Zeabur project) ... $40.00
-Automation changes – 1 hr ... $75.00
-
-Total due: $115.00

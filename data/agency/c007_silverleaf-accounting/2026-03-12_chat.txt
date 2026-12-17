@@ -1,0 +1,6 @@
+# H&P internal chat export - 2026-03-12 - Silverleaf Accounting
+[14:13] Ana: form spam is back, adding captcha
+[14:20] Tom: typo in the weekly report header, fixing
+[14:26] Ana: Budibase lives on their DigitalOcean droplet; Hana gave us the admin login.
+[14:32] Tom: new hire starts monday apparently
+[14:37] Ana: Access is simple: only Luis logs in to n8n.

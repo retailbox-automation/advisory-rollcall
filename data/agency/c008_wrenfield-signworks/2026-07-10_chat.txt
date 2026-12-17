@@ -1,0 +1,10 @@
+# H&P internal chat export - 2026-07-10 - Wrenfield Signworks
+[15:40] Luis: their sheet sync broke again lol
+[15:44] Ana: new hire starts monday apparently
+[15:46] Luis: Everything for Budibase sits on our Hetzner box, so we can restart it remotely.
+[15:53] Ana: yes, office closed fri
+[15:58] Luis: can we push the call to thurs?
+[16:00] Ana: not yet, asked again
+[16:03] Luis: n8n is exposed publicly because the booking widget calls its webhook.
+[16:09] Ana: invoice still unpaid btw
+[16:16] Luis: Budibase is only accessible over their VPN, not exposed to the internet.

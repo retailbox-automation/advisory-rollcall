@@ -1,0 +1,16 @@
+Juniper Accounting - client call notes (2026-10-30)
+Attending: Tom, Dana (H&P), Fay (client)
+
+Notes:
+- They asked about NocoDB on the call but we went with n8n.
+- Client is closed for a staff training day on the 14th, so no change window then.
+- We should tidy up the old test records before the next review.
+- On the client side 2 people edit n8n workflows; we have one admin seat.
+- Client asked if we can add their logo to the report header.
+- Need to resend the August invoice to the new accounts email address.
+- n8n is on 3.6.1 now — the Monday report landed on time.
+
+Actions:
+- Dana to check backups with the client next week
+- Dana to add the client's new starter to the handover notes
+- Fay to confirm access for the next change window

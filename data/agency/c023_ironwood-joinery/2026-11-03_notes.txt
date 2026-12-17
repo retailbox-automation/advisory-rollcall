@@ -1,0 +1,17 @@
+Ironwood Joinery - account notes (2026-11-03)
+Attending: Ana, Priya (H&P), Fay (client)
+
+Notes:
+- n8n runs on their Synology NAS and the client's IT contact keeps an eye on it.
+- Added a honeypot to the form, spam submissions dropped to almost nothing.
+- They said the invoice is with their bookkeeper and will be paid this week.
+- Client's new admin starts next week, we should add her to the handover notes.
+- Flowise came up again in the meeting, but nothing is deployed there.
+- n8n is on a 2.4x-ish build — Priya didn't want to touch it before the busy season.
+- They're on holiday from the 22nd to the 29th, so keep deploys out of that week.
+- Pls recieve the updated scedule, I seperate d the notes into two files.
+
+Actions:
+- Fay to confirm access for the next change window
+- Priya to add the client's new starter to the handover notes
+- Ana to send the November invoice reminder (acct still waiting)

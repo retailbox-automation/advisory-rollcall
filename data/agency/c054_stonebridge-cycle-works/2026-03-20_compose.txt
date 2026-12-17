@@ -1,0 +1,38 @@
+# Stonebridge Cycle Works - infra snapshot (2026-03-20)
+# Budibase lives on our Hetzner box, in the same project as the agency tooling
+# See the runbook in the shared drive for restore steps
+# Ports are bound to localhost and fronted by the reverse proxy
+# Keep Budibase at 4.3.0 until the webhook retry issue is closed
+services:
+  budibase:
+    image: budibase/budibase:4.3.0
+    restart: unless-stopped
+    ports:
+      - "10000:10000"
+    environment:
+      - PORT=10000
+      - TZ=Europe/Berlin
+      - LOG_LEVEL=info
+    volumes:
+      - budibase_data:/data
+  proxy:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    environment:
+      - DOMAIN=stonebridge-cycle-works.test
+    volumes:
+      - proxy_data:/etc/caddy
+  db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      - POSTGRES_DB=app
+      - POSTGRES_USER=app
+      - POSTGRES_PASSWORD=${DB_PASSWORD}
+    volumes:
+      - db_data:/var/lib/postgresql/data
+
+volumes:
+  budibase_data:
+  proxy_data:
+  db_data:

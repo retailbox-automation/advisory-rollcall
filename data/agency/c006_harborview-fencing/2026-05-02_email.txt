@@ -1,0 +1,20 @@
+From: Priya <priya@harbor-pine.test>
+To: Nora <nora@harborview-fencing.test>
+Date: 2026-05-02
+Subject: Re: monthly maintenance
+
+Hi Nora,
+
+Hope things are going well on your side. The Google Sheet sync broke again after someone renamed a tab. Client's new admin starts next week, we should add her to the handover notes. Small billing question from the client, Ana is handling it.
+
+We host n8n on our Zeabur project alongside a couple of other client stacks. n8n is reachable from the internet; the public webhook URL is in the site's scripts. We counted 2 people edit NocoDB workflows in the shared account.
+
+Ana flagged that the separate staging login is still active, clean it up. Reminder to send the welcome notes to the client's new starter. Client asked if we can add their logo to the report header.
+
+Best,
+Priya
+Harbor & Pine Automation
++1 (555) 010-2114
+
+> On 2026-04-30, Nora wrote:
+> The contact form is sending us spam again, can you take a look?

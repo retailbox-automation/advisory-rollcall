@@ -1,0 +1,20 @@
+From: Luis <luis@harbor-pine.test>
+To: Gus <gus@cedar-and-co-pet-care.test>
+Date: 2026-11-04
+Subject: Re: Friday catch-up
+
+Hi Gus,
+
+Quick update from us this week. Fixed the broken Google Sheet sync by mapping the new column name. We should update the contact list now that the client has a new hire.
+
+We confirmed on the Friday call that n8n is on 2.49.7 — the invoice flow came back straight away. They chose to run n8n on their Synology NAS rather than move it to our boxes.
+
+The Google Sheet sync broke again after someone renamed a tab. Did the product list CSV import and the categories didn't match up.
+
+Best,
+Luis
+Harbor & Pine Automation
++1 (555) 010-2237
+
+> On 2026-10-28, Gus wrote:
+> We have a new starter on Monday, can she get a login?

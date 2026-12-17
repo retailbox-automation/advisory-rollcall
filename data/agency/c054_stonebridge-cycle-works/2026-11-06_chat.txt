@@ -1,0 +1,5 @@
+# H&P internal chat export - 2026-11-06 - Stonebridge Cycle Works
+[13:47] Ana: yep, on it
+[13:51] Luis: can we push the call to thurs?
+[13:57] Tom: sounds good, i'll update the sheet
+[14:03] Luis: At the moment only Priya logs in to Budibase, so access is easy to manage.

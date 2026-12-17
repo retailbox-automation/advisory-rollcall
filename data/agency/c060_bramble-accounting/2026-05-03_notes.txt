@@ -1,0 +1,20 @@
+Bramble Accounting - account notes (2026-05-03)
+Attending: Dana, Tom (H&P), Theo (client)
+
+Notes:
+- Did the product list CSV import and the categories didn't match up.
+- Client asked to move the weekly sync to Thursdays from next month.
+- Booked the next review call for the first week of the month, invite sent.
+- We turned on the form's built-in captcha to cut down the spam.
+- CSV import ran fine after we stripped the duplicate headers.
+- Yes, n8n is publicly exposed — the order form posts to its webhook URL.
+- Client asked for a short call before their busy season starts.
+- The n8n install was refreshed earlier this year, version unknown.
+- On the client side 4 people edit n8n workflows; we have one admin seat.
+- The sync to the client's Google Sheet is back up, will watch it for a few days.
+- Our side hosts n8n on n8n-c.harborpine.test and monitors it overnight.
+
+Actions:
+- Tom to add the client's new starter to the handover notes
+- Dana to look at the form spam settings before Friday
+- Dana to book the next review call for the week after

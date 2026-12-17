@@ -1,0 +1,20 @@
+From: Priya <priya@harbor-pine.test>
+To: Lena <lena@bramble-print-shop.test>
+Date: 2026-09-04
+Subject: Re: quick status update
+
+Hi Lena,
+
+Hope the team is settling in after the busy week. They're switching banks next month, so the payment details will change. Team is off on the 25th and 26th for the public holiday, support is email only.
+
+The n8n box was rebuilt earlier this year and the version wasn't written down. At present 4 people edit n8n workflows, spread across two teams.
+
+Client sent a CSV import from their old system, about 800 rows. The weekly report pushes to a sheet that keeps hitting the row limit.
+
+Best,
+Priya
+Harbor & Pine Automation
++1 (555) 010-9621
+
+> On 2026-08-27, Lena wrote:
+> Thanks - also, the report didn't arrive this morning.

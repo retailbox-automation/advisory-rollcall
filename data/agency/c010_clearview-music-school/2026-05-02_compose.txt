@@ -1,0 +1,36 @@
+# Clearview Music School - infra snapshot (2026-05-02)
+# Ports are bound to localhost and fronted by the reverse proxy
+# Pinned n8n to 2.50.9 after the May rollback — do not bump without a snapshot
+# The n8n container is on our Hetzner box (box-02); Ana has root access
+# Client asked for a weekly restart on Sunday mornings
+services:
+  n8n:
+    image: n8nio/n8n:2.50.9
+    restart: unless-stopped
+    ports:
+      - "5678:5678"
+    environment:
+      - N8N_HOST=n8n.clearview-music-school.test
+      - GENERIC_TIMEZONE=Europe/Berlin
+      - N8N_ENCRYPTION_KEY=${N8N_ENCRYPTION_KEY}
+    volumes:
+      - n8n_data:/home/node/.n8n
+  proxy:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    environment:
+      - DOMAIN=clearview-music-school.test
+    volumes:
+      - proxy_data:/etc/caddy
+  cache:
+    image: redis:7-alpine
+    restart: unless-stopped
+    environment:
+      - TZ=Europe/Berlin
+    volumes:
+      - cache_data:/data
+
+volumes:
+  n8n_data:
+  proxy_data:
+  cache_data:

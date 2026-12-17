@@ -1,4 +1,0 @@
-# H&P internal chat export - 2026-04-14 - Saffron Surveying
-[11:23] Dana: NocoDB is on their own VPS
-[11:27] Luis: NocoDB has a public webhook URL
-[11:34] Dana: cool, ping me when it's done

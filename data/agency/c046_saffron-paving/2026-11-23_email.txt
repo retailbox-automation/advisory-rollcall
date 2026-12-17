@@ -1,0 +1,20 @@
+From: Priya <priya@harbor-pine.test>
+To: Ivy <ivy@saffron-paving.test>
+Date: 2026-11-23
+Subject: Re: monthly maintenance
+
+Hi Ivy,
+
+Hope things are going well on your side. New hire on their side will be handling the daily admin, asked for a walkthrough.
+
+We pinned Directus at v12.3.0 for now because the invoice flow came back straight away.
+
+Sent a second reminder for the outstanding balance, due by Friday. The invoice export to the shared sheet stopped overnight, needs a re-run.
+
+Best,
+Priya
+Harbor & Pine Automation
++1 (555) 010-5949
+
+> On 2026-11-15, Ivy wrote:
+> The invoice came through fine, thanks. One question about the hosting line.

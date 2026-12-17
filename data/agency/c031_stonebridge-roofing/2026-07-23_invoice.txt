@@ -1,9 +1,0 @@
-HARBOR & PINE AUTOMATION
-Invoice #7868 – 2026-07-23
-Bill to: Stonebridge Roofing
-Terms: Net 14
-
-Cloud admin – n8n (n8n Cloud) ... $25.00
-Automation changes – 3 hrs ... $225.00
-
-Total due: $250.00

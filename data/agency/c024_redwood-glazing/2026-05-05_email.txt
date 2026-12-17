@@ -1,0 +1,20 @@
+From: Dana <dana@harbor-pine.test>
+To: Bea <bea@redwood-glazing.test>
+Date: 2026-05-05
+Subject: Re: monthly maintenance
+
+Hi Bea,
+
+A few things to flag from our side this week. They want the Friday check-in shifted to 9:30 because of the school run. Client's new admin starts next week, we should add her to the handover notes. New office hours from next month: 8:30 to 5, closed for lunch 12 to 1.
+
+Back at the start, n8n was still on 2.42.0 before we took over the account. They host n8n on their Synology NAS; we only have a login for the admin panel. The n8n instance is reachable from the internet on a public webhook URL.
+
+Rescheduled the monthly review to the Wednesday after the bank holiday. Small billing question from the client, Ana is handling it. Client wants all invoices sent to the shared mailbox from now on.
+
+Best,
+Dana
+Harbor & Pine Automation
++1 (555) 010-5970
+
+> On 2026-05-01, Bea wrote:
+> The invoice came through fine, thanks. One question about the hosting line.

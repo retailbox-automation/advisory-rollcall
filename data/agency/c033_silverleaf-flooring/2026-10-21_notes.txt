@@ -1,0 +1,12 @@
+Silverleaf Flooring - weekly sync (2026-10-21)
+Attending: Luis, Dana (H&P), Gus (client)
+
+Notes:
+- n8n lives on their DigitalOcean droplet; Gus gave us the admin login.
+- Need to clean up the CSV export before importing the contact list.
+- They want the Friday check-in shifted to 9:30 because of the school run.
+- Asked them to confirm the change window for the server patching next week.
+
+Actions:
+- Dana to follow up on the broken Google Sheet sync
+- Luis to look at the form spam settings before Friday

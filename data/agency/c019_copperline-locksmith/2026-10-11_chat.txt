@@ -1,3 +1,0 @@
-# H&P internal chat export - 2026-10-11 - Copperline Locksmith
-[14:47] Dana: n8n has a public webhook URL
-[14:53] Tom: sounds good, I'll update the sheet

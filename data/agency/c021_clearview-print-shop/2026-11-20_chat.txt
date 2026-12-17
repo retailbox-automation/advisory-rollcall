@@ -1,0 +1,6 @@
+# H&P internal chat export - 2026-11-20 - Clearview Print Shop
+[12:33] Dana: As far as we know only Dana logs in to n8n; Lena hasn't asked for extra seats.
+[12:39] Luis: their sheet sync broke again lol
+[12:41] Dana: invoice still unpaid btw
+[12:45] Luis: works for me
+[12:47] Dana: client ok with that?

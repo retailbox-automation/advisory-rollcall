@@ -1,0 +1,6 @@
+# H&P internal chat export - 2026-12-11 - Tidewater Roofing
+[10:05] Ana: cool, ping me when it's done
+[10:09] Priya: n8n is firewalled to the office network and only reachable over their VPN.
+[10:12] Ana: ok thanks, will do
+[10:14] Priya: We migrated them off Zapier onto n8n in the spring and they haven't looked back.
+[10:16] Ana: their sheet sync broke again lol

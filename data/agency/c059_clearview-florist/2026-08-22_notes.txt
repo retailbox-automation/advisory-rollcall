@@ -1,0 +1,22 @@
+Clearview Florist - weekly sync (2026-08-22)
+Attending: Ana, Luis (H&P), Cody (client)
+
+Notes:
+- Still deciding on NocoDB? No, it was parked and never deployed.
+- They dropped a CSV in the shared drive, still waiting on the column mapping.
+- Need to clean up the CSV export before importing the contact list.
+- We keep n8n on n8n-b.harborpine.test and patch it during the monthly window.
+- Client is closed for a staff training day on the 14th, so no change window then.
+- n8n is only accessible over their VPN, not exposed to the internet.
+- Client asked for a short call before their busy season starts.
+- Client asked to move the weekly sync to Thursdays from next month.
+- Still getting form spam from a few repeat IPs, will add a rate limit.
+- The shared drive is nearly full, client will clear out old exports.
+- We know n8n was upgraded at some point, exact version not noted.
+- Client asked why the sheet was missing a week of rows, looks like a failed sync.
+- New office hours from next month: 8:30 to 5, closed for lunch 12 to 1.
+- These days only Priya logs in to n8n, so there's little to clean up on the user side.
+
+Actions:
+- Luis to check backups with the client next week
+- Cody to send over the new CSV export when it's ready

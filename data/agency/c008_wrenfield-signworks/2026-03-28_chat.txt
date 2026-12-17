@@ -1,4 +1,0 @@
-# H&P internal chat export - 2026-03-28 - Wrenfield Signworks
-[11:00] Priya: Budibase is hosted on our Hetzner box
-[11:07] Luis: it's on our Zeabur project (ours)
-[11:12] Priya: ok thanks, will do

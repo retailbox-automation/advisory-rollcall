@@ -1,0 +1,6 @@
+# H&P internal chat export - 2026-09-19 - Wrenfield Motors
+[13:50] Dana: chasing them again tomorrow
+[13:57] Luis: can we push the call to thurs?
+[14:02] Dana: At present 4 people edit n8n workflows, spread across two teams.
+[14:07] Luis: form spam is back, adding captcha
+[14:10] Dana: invoice still unpaid btw

@@ -1,0 +1,6 @@
+# H&P internal chat export - 2026-08-22 - Cedar & Co Pet Care
+[10:11] Ana: anyone got the csv from them?
+[10:13] Luis: 3 people edit Langflow workflows right now, across two teams.
+[10:19] Ana: yep, all green
+[10:25] Priya: We can only reach n8n through the client's VPN, so it isn't exposed publicly.
+[10:31] Luis: form spam is back, adding captcha

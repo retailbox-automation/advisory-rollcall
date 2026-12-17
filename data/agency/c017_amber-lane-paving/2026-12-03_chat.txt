@@ -1,0 +1,7 @@
+# H&P internal chat export - 2026-12-03 - Amber Lane Paving
+[14:18] Dana: did the backup run last night?
+[14:22] Priya: Right now only Luis logs in to n8n, and everyone else just reads the reports.
+[14:29] Dana: n8n has been on 3.5.6 since the Wednesday maintenance window and the new starter can pick up purchase orders now.
+[14:35] Tom: anyone got the csv from them?
+[14:37] Dana: new hire starts monday apparently
+[14:40] Tom: client ok with that?

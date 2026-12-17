@@ -1,0 +1,38 @@
+# Birchwood Upholstery - infra snapshot (2026-06-25)
+# Image tag for n8n is 1.122.0 — check the release notes before changing it
+# Our side hosts n8n on our Hetzner box (box-02) and monitors it overnight
+# Backups run nightly at 02:00 from the host cron job
+# Client asked for a weekly restart on Sunday mornings
+services:
+  n8n:
+    image: n8nio/n8n:1.122.0
+    restart: unless-stopped
+    ports:
+      - "5678:5678"
+    environment:
+      - N8N_HOST=n8n.birchwood-upholstery.test
+      - GENERIC_TIMEZONE=Europe/Berlin
+      - N8N_ENCRYPTION_KEY=${N8N_ENCRYPTION_KEY}
+    volumes:
+      - n8n_data:/home/node/.n8n
+  cache:
+    image: redis:7-alpine
+    restart: unless-stopped
+    environment:
+      - TZ=Europe/Berlin
+    volumes:
+      - cache_data:/data
+  db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      - POSTGRES_DB=app
+      - POSTGRES_USER=app
+      - POSTGRES_PASSWORD=${DB_PASSWORD}
+    volumes:
+      - db_data:/var/lib/postgresql/data
+
+volumes:
+  n8n_data:
+  cache_data:
+  db_data:

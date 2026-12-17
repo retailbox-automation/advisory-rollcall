@@ -1,0 +1,14 @@
+Birchwood Music School - catch-up (2026-07-28)
+Attending: Ana, Priya (H&P), Ivy (client)
+
+Notes:
+- Sheet sync is throwing a permissions error since Tuesday, still looking.
+- Their office is closed over the long weekend, so nothing will run until Tuesday.
+- We host Flowise on our Hetzner box (box-01) alongside a couple of other client stacks.
+- They keep Flowise open to the internet so the website can trigger workflows.
+- New starter at the client will need access to the shared inbox.
+- Client asked for a small tweak to the contact form, about an hour of work.
+
+Actions:
+- Priya to follow up on the broken Google Sheet sync
+- Priya to check backups with the client next week

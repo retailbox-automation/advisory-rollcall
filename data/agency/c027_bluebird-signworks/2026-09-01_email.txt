@@ -1,0 +1,20 @@
+From: Luis <luis@harbor-pine.test>
+To: Cody <cody@bluebird-signworks.test>
+Date: 2026-09-01
+Subject: Re: your automations
+
+Hi Cody,
+
+Hope the team is settling in after the busy week. They hired a second bookkeeper, she starts after the holidays. We reconnected the Google Sheet sync after the client changed its sharing settings. Asked them to confirm the change window for the server patching next week.
+
+n8n is on 1.123.106 now — the lead intake form is writing to the CRM again. n8n runs on their Mac mini in the office and the client's IT contact keeps an eye on it. At present 3 people edit n8n workflows, spread across two teams.
+
+Client asked us to block the spam coming through the contact form. Small billing question from the client, Ana is handling it. The CSV import failed on row 42 because of a stray quote.
+
+Best,
+Luis
+Harbor & Pine Automation
++1 (555) 010-2225
+
+> On 2026-08-25, Cody wrote:
+> Did you get a chance to look at the CSV import?

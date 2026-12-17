@@ -1,0 +1,20 @@
+From: Priya <priya@harbor-pine.test>
+To: Cody <cody@clearview-dental.test>
+Date: 2026-11-11
+Subject: Re: Friday catch-up
+
+Hi Cody,
+
+Thanks for the note earlier — sorry for the slow reply. Late fee waived again, but we should tighten the payment terms. Their office is closed over the long weekend, so nothing will run until Tuesday.
+
+Directus has been on v12.5.0 since the Monday maintenance window and the invoice flow came back straight away. For now only Ana logs in to Directus; the rest of the team gets the emailed summary.
+
+Still waiting on the supplier CSV, they keep changing the column order. They want the reminder emails to go out an hour later.
+
+Best,
+Priya
+Harbor & Pine Automation
++1 (555) 010-7831
+
+> On 2026-11-02, Cody wrote:
+> The contact form is sending us spam again, can you take a look?

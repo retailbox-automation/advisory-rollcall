@@ -1,0 +1,20 @@
+From: Ana <ana@harbor-pine.test>
+To: Marta <marta@wrenfield-storage.test>
+Date: 2026-08-21
+Subject: Re: your automations
+
+Hi Marta,
+
+Thanks for the note earlier — sorry for the slow reply. Client's new admin starts next week, we should add her to the handover notes. The Google Sheet sync broke again after someone renamed a tab.
+
+n8n was set up from the current image at the time; nobody recorded the tag. n8n has a public webhook URL and a valid certificate, so it's reachable from anywhere.
+
+Need to clean up the CSV export before importing the contact list. New office hours from next month: 8:30 to 5, closed for lunch 12 to 1.
+
+Best,
+Ana
+Harbor & Pine Automation
++1 (555) 010-5153
+
+> On 2026-08-15, Marta wrote:
+> Did you get a chance to look at the CSV import?

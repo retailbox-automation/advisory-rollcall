@@ -1,0 +1,20 @@
+From: Priya <priya@harbor-pine.test>
+To: Hana <hana@cedar-and-co-cleaning.test>
+Date: 2026-10-14
+Subject: Re: a few updates from us
+
+Hi Hana,
+
+A few things to flag from our side this week. Tom will check the backup job b4 Friday, exact time tbd. Need to clean up the CSV export before importing the contact list. The shared drive is nearly full, client will clear out old exports.
+
+n8n is set up on our Hetzner box (box-02) with daily snapshots. About 2 people edit n8n workflows and Hana manages the logins. n8n is not public; access goes through the office VPN.
+
+Still getting form spam from a few repeat IPs, will add a rate limit. Asked them to confirm the change window for the server patching next week. Client asked for a small tweak to the contact form, about an hour of work.
+
+Best,
+Priya
+Harbor & Pine Automation
++1 (555) 010-1312
+
+> On 2026-10-08, Hana wrote:
+> Could we move the Friday sync to Thursday?

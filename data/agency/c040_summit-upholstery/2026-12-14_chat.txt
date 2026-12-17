@@ -1,0 +1,11 @@
+# H&P internal chat export - 2026-12-14 - Summit Upholstery
+[15:39] Priya: works for me
+[15:42] Tom: Flowise is not public; access goes through the office VPN.
+[15:45] Priya: invoice still unpaid btw
+[15:52] Tom: We counted 5 people edit Flowise workflows in the shared account.
+[15:57] Priya: yep, on it
+[16:03] Tom: form spam is back, adding captcha
+[16:10] Priya: We host Flowise on our Hetzner box alongside a couple of other client stacks.
+[16:16] Tom: ok thanks, will do
+[16:22] Priya: Directus came up again in the meeting, but nothing is deployed there.
+[16:28] Tom: did the backup run last night?

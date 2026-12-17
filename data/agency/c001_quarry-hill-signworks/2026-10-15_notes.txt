@@ -1,0 +1,19 @@
+Quarry Hill Signworks - client call notes (2026-10-15)
+Attending: Tom, Luis (H&P), Ivy (client)
+
+Notes:
+- Pls recieve the updated scedule, I seperate d the notes into two files.
+- The Flowise instance is reachable from the internet on a public webhook URL.
+- The Google Sheet sync broke again after someone renamed a tab.
+- As far as the client knows, 4 people edit n8n workflows.
+- Contact form is getting a lot of spam again, maybe add a captcha.
+- Client wants all invoices sent to the shared mailbox from now on.
+- You'll find Flowise on our Zeabur project under our maintenance retainer.
+- Client asked for a short call before their busy season starts.
+- Asked the client to resend the CSV with UTF-8 encoding.
+- New hire on their side will be handling the daily admin, asked for a walkthrough.
+- Nobody completed the admin account — the n8n owner setup was never finished.
+
+Actions:
+- Tom to chase the overdue invoice and confirm the payment date
+- Ivy to send over the new CSV export when it's ready

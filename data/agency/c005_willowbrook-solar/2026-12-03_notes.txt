@@ -1,0 +1,19 @@
+Willowbrook Solar - weekly sync (2026-12-03)
+Attending: Ana, Tom (H&P), Ravi (client)
+
+Notes:
+- New hire on their side will be handling the daily admin, asked for a walkthrough.
+- Acct team is still chasing the invoice for the previous quarter.
+- They're seeing junk enquiries through the website form every morning.
+- NocoDB stayed on 2026.08.1 after the Tuesday restart and the client said the runs feel snappier.
+- We migrated them off Zapier onto n8n in the spring and they haven't looked back.
+- Client's new hire shadowed the team today, seems to pick things up fast.
+- They're on holiday from the 22nd to the 29th, so keep deploys out of that week.
+- New starter at the client will need access to the shared inbox.
+- Client wants all invoices sent to the shared mailbox from now on.
+- Dana upgraded n8n to 3.5.6 last night and the nightly sync has run clean ever since.
+- NocoDB runs on their DigitalOcean droplet and the client's IT contact keeps an eye on it.
+
+Actions:
+- Tom to add the client's new starter to the handover notes
+- Ana to chase the overdue invoice and confirm the payment date
