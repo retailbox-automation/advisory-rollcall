@@ -4,6 +4,18 @@ When a security advisory drops, Rollcall tells an automation agency which of its
 
 Built for the Fireworks Ultra-fast Buildathon (Dec 14–20, 2026), Startup track, Nexus Auto — open-weight models only. All data in this repo is fictional.
 
+## Who it is for and what they get
+
+**Buyer:** a small automation agency that self-hosts n8n, Flowise, Directus, NocoDB, Budibase or Langflow for its
+clients. **Today:** when a vendor publishes a batch of advisories (n8n published eight on 2026-12-10), someone reads
+notes, invoices and email threads client by client to find who is on what version, and most versions were never
+written down. **With Rollcall (measured on our 60-client synthetic agency, Dec 20, 2026):** every client checked
+against the live advisories, with a quote behind every fact, a risk level, and a ready client note, in 19–26 seconds
+for $0.17–0.20 of model usage per full run (three consecutive live runs, 0 errors). **Adopt today:** point
+`ROLLCALL_AGENCY_DIR` at the folder of client notes you already keep, run `uv run python -m rollcall serve`, press
+*Run roll call*; optionally list the servers you own in `demo/probe-targets.json` and connect the read-only MCP server
+to your assistant (`docs/AGENTS.md`). Nothing is ever sent automatically.
+
 ## Judge it in 90 seconds
 
 | Claim | How to check | What you will see |
